@@ -1,0 +1,360 @@
+.pf-section[data-astro-cid-3orcpbjq] {
+    width: 100%;
+    background: #fafafa;
+    padding: 100px 0 110px;
+    font-family: Matter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: #111
+}
+
+.pf-inner[data-astro-cid-3orcpbjq] {
+    width: min(1200px, calc(100% - 80px));
+    margin: 0 auto
+}
+
+.pf-header[data-astro-cid-3orcpbjq] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 64px
+}
+
+.pf-eyebrow[data-astro-cid-3orcpbjq] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #f97316;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    margin-bottom: 20px
+}
+
+.pf-eyebrow[data-astro-cid-3orcpbjq] span[data-astro-cid-3orcpbjq] {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #f97316;
+    flex-shrink: 0
+}
+
+.pf-title[data-astro-cid-3orcpbjq] {
+    margin: 0 0 20px;
+    font-family: Season Mix, sans-serif;
+    font-weight: 400;
+    font-size: clamp(36px, 4vw, 60px);
+    line-height: 1.05;
+    letter-spacing: -.03em;
+    color: #111
+}
+
+.pf-desc[data-astro-cid-3orcpbjq] {
+    margin: 0;
+    max-width: 560px;
+    color: #888;
+    font-size: 17px;
+    line-height: 1.65
+}
+
+.pf-tabs-wrapper[data-astro-cid-3orcpbjq] {
+    border-bottom: 1px solid #EBEBEB;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, black 20px, black calc(100% - 20px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, black 20px, black calc(100% - 20px), transparent 100%)
+}
+
+.pf-tabs-wrapper[data-astro-cid-3orcpbjq]::-webkit-scrollbar {
+    display: none
+}
+
+.pf-tabs[data-astro-cid-3orcpbjq] {
+    display: flex;
+    justify-content: center;
+    min-width: max-content;
+    margin: 0 auto
+}
+
+.pf-tab[data-astro-cid-3orcpbjq] {
+    position: relative;
+    height: 60px;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: #999;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .2s ease, border-color .2s ease
+}
+
+.pf-tab[data-astro-cid-3orcpbjq]:hover {
+    color: #111
+}
+
+.pf-tab[data-astro-cid-3orcpbjq].active {
+    color: #f97316;
+    border-bottom-color: #f97316
+}
+
+.pf-tab-icon[data-astro-cid-3orcpbjq] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0
+}
+
+.pf-content[data-astro-cid-3orcpbjq] {
+    margin-top: 48px
+}
+
+.pf-panel[data-astro-cid-3orcpbjq] {
+    display: none;
+    width: 100%;
+    border-radius: 28px;
+    background: #f3cd83;
+    border: 1px solid #e8b85a;
+    overflow: hidden
+}
+
+.pf-panel[data-astro-cid-3orcpbjq].active {
+    display: block
+}
+
+.panel-header[data-astro-cid-3orcpbjq] {
+    padding: 66px 80px 0
+}
+
+.panel-header[data-astro-cid-3orcpbjq] h2[data-astro-cid-3orcpbjq] {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.15;
+    letter-spacing: -.03em;
+    font-weight: 400;
+    font-family: Season Mix, sans-serif;
+    color: #0a0a0a
+}
+
+.panel-header[data-astro-cid-3orcpbjq] p[data-astro-cid-3orcpbjq] {
+    margin: 20px 0 0;
+    color: #3a3020;
+    font-size: 17px;
+    line-height: 1.6
+}
+
+.buttons[data-astro-cid-3orcpbjq] {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 34px;
+    padding-bottom: 0
+}
+
+.primary-button[data-astro-cid-3orcpbjq],
+.secondary-button[data-astro-cid-3orcpbjq] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 52px;
+    padding: 0 28px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: transform .2s ease, box-shadow .2s ease;
+    white-space: nowrap
+}
+
+.primary-button[data-astro-cid-3orcpbjq]:hover,
+.secondary-button[data-astro-cid-3orcpbjq]:hover {
+    transform: translateY(-2px)
+}
+
+.primary-button[data-astro-cid-3orcpbjq] {
+    background: #0a0a0a;
+    color: #fff;
+    box-shadow: none
+}
+
+.primary-button[data-astro-cid-3orcpbjq]:hover {
+    box-shadow: 0 6px 20px #0003
+}
+
+.secondary-button[data-astro-cid-3orcpbjq] {
+    background: #fff9;
+    color: #0a0a0a;
+    border: 1px solid rgba(0, 0, 0, .12)
+}
+
+.membership-visual[data-astro-cid-3orcpbjq] {
+    margin: 35px 0 0;
+    overflow: hidden
+}
+
+.image-placeholder[data-astro-cid-3orcpbjq] {
+    border-radius: 20px;
+    background: #fff;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    width: fit-content;
+    margin: 0 auto 40px;
+    padding: 16px
+}
+
+.image-placeholder[data-astro-cid-3orcpbjq] img[data-astro-cid-3orcpbjq] {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 400px;
+    border-radius: 12px
+}
+
+@media(max-width:1024px) {
+    .pf-inner[data-astro-cid-3orcpbjq] {
+        width: calc(100% - 48px)
+    }
+    .panel-header[data-astro-cid-3orcpbjq] {
+        padding: 50px 50px 0
+    }
+    .image-placeholder[data-astro-cid-3orcpbjq] {
+        margin: 0 30px 30px;
+        height: 320px
+    }
+}
+
+@media(max-width:768px) {
+    .pf-section[data-astro-cid-3orcpbjq] {
+        padding: 72px 0 80px
+    }
+    .pf-inner[data-astro-cid-3orcpbjq] {
+        width: calc(100% - 32px)
+    }
+    .pf-header[data-astro-cid-3orcpbjq] {
+        margin-bottom: 44px
+    }
+    .pf-desc[data-astro-cid-3orcpbjq] {
+        font-size: 15px
+    }
+    .pf-tab[data-astro-cid-3orcpbjq] {
+        height: 52px;
+        padding: 0 18px;
+        font-size: 13px;
+        gap: 7px
+    }
+    .pf-tab-icon[data-astro-cid-3orcpbjq] {
+        width: 16px;
+        height: 16px
+    }
+    .pf-content[data-astro-cid-3orcpbjq] {
+        margin-top: 28px
+    }
+    .pf-panel[data-astro-cid-3orcpbjq] {
+        border-radius: 20px
+    }
+    .panel-header[data-astro-cid-3orcpbjq] {
+        padding: 36px 32px 0
+    }
+    .panel-header[data-astro-cid-3orcpbjq] h2[data-astro-cid-3orcpbjq] {
+        font-size: 26px
+    }
+    .panel-header[data-astro-cid-3orcpbjq] p[data-astro-cid-3orcpbjq] {
+        font-size: 15px
+    }
+    .image-placeholder[data-astro-cid-3orcpbjq] {
+        margin: 0 20px 24px;
+        height: 260px
+    }
+}
+
+@media(max-width:560px) {
+    .pf-section[data-astro-cid-3orcpbjq] {
+        padding: 56px 0 64px
+    }
+    .pf-inner[data-astro-cid-3orcpbjq] {
+        width: calc(100% - 24px)
+    }
+    .pf-header[data-astro-cid-3orcpbjq] {
+        margin-bottom: 36px
+    }
+    .pf-tabs-wrapper[data-astro-cid-3orcpbjq] {
+        margin: 0 -12px
+    }
+    .pf-tab[data-astro-cid-3orcpbjq] {
+        padding: 0 14px;
+        font-size: 12px;
+        height: 48px
+    }
+    .pf-panel[data-astro-cid-3orcpbjq] {
+        border-radius: 16px
+    }
+    .panel-header[data-astro-cid-3orcpbjq] {
+        padding: 28px 20px 0
+    }
+    .panel-header[data-astro-cid-3orcpbjq] h2[data-astro-cid-3orcpbjq] {
+        font-size: 22px
+    }
+    .panel-header[data-astro-cid-3orcpbjq] p[data-astro-cid-3orcpbjq] {
+        font-size: 14px
+    }
+    .buttons[data-astro-cid-3orcpbjq] {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-top: 20px
+    }
+    .primary-button[data-astro-cid-3orcpbjq],
+    .secondary-button[data-astro-cid-3orcpbjq] {
+        height: 48px;
+        font-size: 14px;
+        justify-content: center
+    }
+    .image-placeholder[data-astro-cid-3orcpbjq] {
+        margin: 0 16px 20px;
+        height: 200px
+    }
+}
+
+@media(max-width:380px) {
+    .pf-inner[data-astro-cid-3orcpbjq] {
+        width: calc(100% - 16px)
+    }
+    .pf-title[data-astro-cid-3orcpbjq] {
+        font-size: 32px
+    }
+    .pf-tab[data-astro-cid-3orcpbjq] {
+        padding: 0 11px;
+        font-size: 11px
+    }
+    .pf-tab-icon[data-astro-cid-3orcpbjq] {
+        display: none
+    }
+    .panel-header[data-astro-cid-3orcpbjq] {
+        padding: 24px 16px 0
+    }
+    .panel-header[data-astro-cid-3orcpbjq] h2[data-astro-cid-3orcpbjq] {
+        font-size: 20px
+    }
+    .image-placeholder[data-astro-cid-3orcpbjq] {
+        height: 170px
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translate(-100%)
+    }
+    to {
+        transform: translate(100%)
+    }
+}

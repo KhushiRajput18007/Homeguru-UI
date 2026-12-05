@@ -1,0 +1,21 @@
+{
+  "name": "HomeGuru - Learn Anything 1 on 1",
+  "short_name": "HomeGuru",
+  "description": "India's #1 One-on-One Learning Platform. Connect with 10,000+ verified tutors.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#F97316",
+  "icons": [
+    {
+      "src": "/hg.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/hg.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
