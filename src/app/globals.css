@@ -1,2 +1,91 @@
-export default "ecf44b4a423d"
-if (module.hot) { module.hot.accept() }
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Matter";
+  src: url("/fonts/MatterRegular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Matter";
+  src: url("/fonts/MatterMedium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Matter";
+  src: url("/fonts/MatterSemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Matter";
+  src: url("/fonts/MatterBold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Season Mix";
+  src: url("/fonts/SeasonMix-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Season Mix";
+  src: url("/fonts/SeasonMix-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  --hg-ink: #171717;
+  --hg-muted: #6b6b6b;
+  --hg-orange: #f97316;
+  --hg-cream: #fafafa;
+  --hg-border: #e7e7e7;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--hg-cream);
+  color: var(--hg-ink);
+  font-family: "Matter", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button, input, textarea, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+
+::selection { background: #fed7aa; color: var(--hg-ink); }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #f3f3f3; }
+::-webkit-scrollbar-thumb {
+  border: 3px solid #f3f3f3;
+  border-radius: 999px;
+  background: #c7c7c7;
+}
+
+@keyframes hg-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes hg-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+.hg-float { animation: hg-float 4s ease-in-out infinite; }
+.hg-pulse { animation: hg-pulse 2.5s ease-in-out infinite; }
