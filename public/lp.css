@@ -1,5 +1,0 @@
-/* Compatibility stylesheet for the original HomeGuru landing-page shell. */
-.lp-shell,
-.lp-shell * { box-sizing: border-box; }
-
-.lp-shell a { color: inherit; }
