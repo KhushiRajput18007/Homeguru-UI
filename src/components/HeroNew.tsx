@@ -46,7 +46,7 @@ function FlipWords({
           position: "absolute",
         }}
         className={`inline-block relative ${className}`}
-        style={{ color: "#F97316", marginLeft: "0.25em" }}
+        style={{ color: "#5B47D6", marginLeft: "0.25em" }}
       >
         {currentWord}
       </motion.span>
@@ -233,8 +233,8 @@ export default function HeroNew() {
             display: "inline-flex",
             alignItems: "center",
             gap: 8,
-            border: "1px solid rgba(249,115,22,0.2)",
-            background: "#FFF7ED",
+            border: "1px solid rgba(91, 71, 214,0.2)",
+            background: "#EEEAFB",
             borderRadius: 999,
             padding: "7px 16px",
             marginBottom: 28,
@@ -245,7 +245,7 @@ export default function HeroNew() {
               width: 18,
               height: 18,
               borderRadius: "50%",
-              background: "#F97316",
+              background: "#5B47D6",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -287,7 +287,7 @@ export default function HeroNew() {
             <FlipWords words={words} duration={2500} />
           </span>
           <span style={{ display: "block" }}>
-            1 <span style={{ color: "#F97316" }}>on</span> 1 With the Right Tutor.
+            1 <span style={{ color: "#5B47D6" }}>on</span> 1 With the Right Tutor.
           </span>
         </h1>
 
@@ -327,12 +327,12 @@ export default function HeroNew() {
                 padding: "14px 28px",
                 borderRadius: 999,
                 border: "none",
-                background: "#F97316",
+                background: "#5B47D6",
                 color: "#fff",
                 fontSize: "clamp(13px, 2vw, 15px)",
                 fontWeight: 700,
                 cursor: "pointer",
-                boxShadow: "0 4px 20px rgba(249,115,22,0.35)",
+                boxShadow: "0 4px 20px rgba(91, 71, 214,0.35)",
                 whiteSpace: "nowrap",
               }}
             >
@@ -442,7 +442,7 @@ export default function HeroNew() {
                   borderRadius: "16px",
                   overflow: "visible",
                   boxShadow: "0 40px 80px -20px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.06)",
-                  background: "#f0f0f0",
+                  background: "#ECE8F3",
                   transform: "perspective(1200px) rotateX(18deg)",
                   transformOrigin: "50% 0%",
                   willChange: "transform",
@@ -465,7 +465,7 @@ export default function HeroNew() {
                   borderRadius: "28px",
                   overflow: "visible",
                   boxShadow: "0 40px 80px -20px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.06)",
-                  background: "#f0f0f0",
+                  background: "#ECE8F3",
                   transform: "perspective(1200px) rotateX(18deg)",
                   transformOrigin: "50% 0%",
                   willChange: "transform",

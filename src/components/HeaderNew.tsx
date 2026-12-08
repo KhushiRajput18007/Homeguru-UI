@@ -292,14 +292,7 @@ export default function HeaderNew({
       <style>{`
         .hg-shell {
           position: relative; z-index: 10000;
-          transition: border-radius 0.4s cubic-bezier(0.16,1,0.3,1),
-                      margin 0.4s cubic-bezier(0.16,1,0.3,1),
-                      max-width 0.4s cubic-bezier(0.16,1,0.3,1),
-                      border-color 0.4s cubic-bezier(0.16,1,0.3,1),
-                      box-shadow 0.4s cubic-bezier(0.16,1,0.3,1),
-                      background 0.4s cubic-bezier(0.16,1,0.3,1),
-                      backdrop-filter 0.4s cubic-bezier(0.16,1,0.3,1),
-                      border-bottom-color 0.4s cubic-bezier(0.16,1,0.3,1);
+          transition: background 0.3s, box-shadow 0.3s, border-color 0.3s;
         }
         .hg-backdrop {
           position: fixed; inset: 0;
@@ -313,26 +306,25 @@ export default function HeaderNew({
           padding: 6px 14px; border-radius: 999px; border: none;
           background: transparent; cursor: pointer;
           font-family: Matter, sans-serif; font-weight: 500;
-          font-size: 11.5px; letter-spacing: 0.06em;
-          text-transform: uppercase;
-          transition: background 0.15s, color 0.3s; white-space: nowrap;
+          font-size: 13px; letter-spacing: 0;
+          text-transform: none; color: #5d5562;
+          transition: background 0.15s, color 0.15s; white-space: nowrap;
         }
-        .hg-nav-btn:hover, .hg-nav-btn.active { background: rgba(128,128,128,0.12); }
+        .hg-nav-btn:hover, .hg-nav-btn.active { background: #f4f3f1; color: #231c26; }
         .hg-nav-btn .chevron { opacity: 0.55; transition: transform 0.2s, opacity 0.2s; }
         .hg-nav-btn.active .chevron { transform: rotate(180deg); opacity: 0.8; }
         .hg-nav-link {
           display: inline-flex; align-items: center;
           padding: 6px 14px; border-radius: 999px;
           font-family: Matter, sans-serif; font-weight: 500;
-          font-size: 11.5px; letter-spacing: 0.06em;
-          text-transform: uppercase;
-          text-decoration: none; transition: background 0.15s, color 0.3s; white-space: nowrap;
+          font-size: 13px; letter-spacing: 0; text-transform: none; color: #5d5562;
+          text-decoration: none; transition: background 0.15s, color 0.15s; white-space: nowrap;
         }
-        .hg-nav-link:hover { background: rgba(128,128,128,0.12); }
+        .hg-nav-link:hover { background: #f4f3f1; color: #231c26; }
         .hg-unscrolled .hg-nav-btn,
-        .hg-unscrolled .hg-nav-link { color: #fff; }
+        .hg-unscrolled .hg-nav-link { color: #5d5562; }
         .hg-scrolled .hg-nav-btn,
-        .hg-scrolled .hg-nav-link { color: #1d1d1f; }
+        .hg-scrolled .hg-nav-link { color: #5d5562; }
         .hg-hamburger { display: flex; }
         @media (min-width: 768px) {
           .hg-hamburger { display: none !important; }
@@ -379,22 +371,20 @@ export default function HeaderNew({
           onMouseLeave={scheduleClose}
           style={{
             background: scrolled
-              ? "rgba(255,255,255,0.72)"
+              ? "rgba(255,255,255,0.92)"
               : transparentLogo
               ? "transparent"
               : "#fff",
-            backdropFilter: scrolled ? "blur(20px) saturate(180%)" : "none",
-            WebkitBackdropFilter: scrolled ? "blur(20px) saturate(180%)" : "none",
-            borderTop: scrolled ? "1px solid rgba(255,255,255,0.5)" : "1px solid transparent",
-            borderLeft: scrolled ? "1px solid rgba(255,255,255,0.5)" : "1px solid transparent",
-            borderRight: scrolled ? "1px solid rgba(255,255,255,0.5)" : "1px solid transparent",
-            borderBottom: "1px solid rgba(0,0,0,0.06)",
-            borderRadius: activeMenu ? "24px 24px 0 0" : scrolled ? 28 : 0,
-            boxShadow: scrolled
-              ? "0 4px 30px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.04)"
-              : "none",
-            marginTop: scrolled ? 14 : 0,
-            maxWidth: scrolled ? undefined : "100%",
+            backdropFilter: scrolled ? "blur(16px)" : "none",
+            WebkitBackdropFilter: scrolled ? "blur(16px)" : "none",
+            borderTop: "none",
+            borderLeft: "none",
+            borderRight: "none",
+            borderBottom: "1px solid #e4e1dd",
+            borderRadius: 0,
+            boxShadow: scrolled ? "0 1px 0 #e4e1dd" : "none",
+            marginTop: 0,
+            maxWidth: "100%",
           }}
         >
           <nav
@@ -469,7 +459,7 @@ export default function HeaderNew({
                         width: 32,
                         height: 32,
                         borderRadius: "50%",
-                        background: "#F97316",
+                        background: "#d9911e",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -499,7 +489,7 @@ export default function HeaderNew({
                           width: 14,
                           height: 14,
                           borderRadius: "50%",
-                          background: "#F97316",
+                          background: "#d9911e",
                           flexShrink: 0,
                         }}
                       />
@@ -542,7 +532,7 @@ export default function HeaderNew({
                                 width: 38,
                                 height: 38,
                                 borderRadius: "50%",
-                                background: "#F97316",
+                                background: "#d9911e",
                                 display: "flex",
                                 alignItems: "center",
                                 justifyContent: "center",
@@ -594,7 +584,7 @@ export default function HeaderNew({
                               fontFamily: fontMatter,
                               fontSize: 15,
                               fontWeight: 700,
-                              color: "#F97316",
+                              color: "#d9911e",
                             }}
                           >
                             <span
@@ -602,7 +592,7 @@ export default function HeaderNew({
                                 width: 14,
                                 height: 14,
                                 borderRadius: "50%",
-                                background: "#F97316",
+                                background: "#d9911e",
                                 flexShrink: 0,
                               }}
                             />
@@ -652,22 +642,15 @@ export default function HeaderNew({
                         fontSize: 13,
                         padding: "9px 22px",
                         borderRadius: 999,
-                        background: "#F97316",
+                        background: "#231c26",
                         color: "#fff",
                         border: "none",
                         cursor: "pointer",
                         letterSpacing: "-0.01em",
-                        transition: "all 0.3s",
-                        boxShadow: "0 2px 10px rgba(249,115,22,0.25)",
+                        transition: "background 0.2s",
                       }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.boxShadow = "0 4px 16px rgba(249,115,22,0.35)";
-                        e.currentTarget.style.transform = "scale(1.02)";
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.boxShadow = "0 2px 10px rgba(249,115,22,0.25)";
-                        e.currentTarget.style.transform = "scale(1)";
-                      }}
+                      onMouseEnter={(e) => { e.currentTarget.style.background = "#3a313f"; }}
+                      onMouseLeave={(e) => { e.currentTarget.style.background = "#231c26"; }}
                     >
                       Get Started
                     </button>
@@ -681,18 +664,14 @@ export default function HeaderNew({
                         padding: "9px 22px",
                         borderRadius: 999,
                         background: "transparent",
-                        color: scrolled ? "#1d1d1f" : "#fff",
-                        border: `1px solid ${scrolled ? "rgba(0,0,0,0.12)" : "rgba(255,255,255,0.5)"}`,
+                        color: "#231c26",
+                        border: "1px solid #e4e1dd",
                         cursor: "pointer",
                         letterSpacing: "-0.01em",
                         transition: "all 0.2s",
                       }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.background = scrolled ? "#f5f5f7" : "rgba(255,255,255,0.15)";
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.background = "transparent";
-                      }}
+                      onMouseEnter={(e) => { e.currentTarget.style.background = "#f4f3f1"; e.currentTarget.style.borderColor = "#8c8591"; }}
+                      onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.borderColor = "#e4e1dd"; }}
                     >
                       Login
                     </button>
@@ -974,7 +953,7 @@ export default function HeaderNew({
                             style={{
                               ...labelStyle,
                               cursor: "pointer",
-                              color: "#F97316",
+                              color: "#d9911e",
                               padding: 0,
                               marginBottom: 0,
                             }}
@@ -1018,7 +997,7 @@ export default function HeaderNew({
                             flexDirection: "column",
                             gap: 14,
                             width: "100%",
-                            background: "#fafafa",
+                            background: "#FFFCF9",
                             borderRadius: 16,
                             padding: "20px",
                             border: "1px solid rgba(0,0,0,0.07)",
@@ -1141,7 +1120,7 @@ export default function HeaderNew({
                             flexDirection: "column",
                             gap: 14,
                             width: "100%",
-                            background: "#fafafa",
+                            background: "#FFFCF9",
                             borderRadius: 16,
                             padding: "20px",
                             border: "1px solid rgba(0,0,0,0.07)",
@@ -1243,7 +1222,7 @@ export default function HeaderNew({
                             flexDirection: "column",
                             gap: 14,
                             width: "100%",
-                            background: "#fafafa",
+                            background: "#FFFCF9",
                             borderRadius: 16,
                             padding: "20px",
                             border: "1px solid rgba(0,0,0,0.07)",
@@ -1318,7 +1297,7 @@ export default function HeaderNew({
                             flexDirection: "column",
                             gap: 14,
                             width: "100%",
-                            background: "#fafafa",
+                            background: "#FFFCF9",
                             borderRadius: 16,
                             padding: "20px",
                             border: "1px solid rgba(0,0,0,0.07)",
@@ -1470,7 +1449,7 @@ export default function HeaderNew({
                             flexDirection: "column",
                             gap: 14,
                             width: "100%",
-                            background: "#fafafa",
+                            background: "#FFFCF9",
                             borderRadius: 16,
                             padding: "20px",
                             border: "1px solid rgba(0,0,0,0.07)",
@@ -1610,7 +1589,7 @@ export default function HeaderNew({
                             fontFamily: fontMatter,
                             fontSize: 13,
                             fontWeight: 500,
-                            color: "#F97316",
+                            color: "#d9911e",
                             textDecoration: "none",
                             padding: "8px 12px",
                           }}
@@ -1641,7 +1620,7 @@ export default function HeaderNew({
                             flexDirection: "column",
                             gap: 12,
                             width: "100%",
-                            background: "#fafafa",
+                            background: "#FFFCF9",
                             borderRadius: 16,
                             padding: "20px",
                             border: "1px solid rgba(0,0,0,0.07)",
@@ -1653,8 +1632,8 @@ export default function HeaderNew({
                               fontFamily: fontMatter,
                               fontSize: 10.5,
                               fontWeight: 600,
-                              color: "#F97316",
-                              background: "#FFF3E8",
+                              color: "#d9911e",
+                              background: "#fdf1d8",
                               padding: "3px 9px",
                               borderRadius: 999,
                               width: "fit-content",
@@ -1723,8 +1702,8 @@ export default function HeaderNew({
                                     fontWeight: 500,
                                     padding: "2px 8px",
                                     borderRadius: 6,
-                                    color: "#F97316",
-                                    background: "#FFF3E8",
+                                    color: "#d9911e",
+                                    background: "#fdf1d8",
                                   }}
                                 >
                                   {news.tag}
@@ -1751,7 +1730,7 @@ export default function HeaderNew({
                             fontFamily: fontMatter,
                             fontSize: 13,
                             fontWeight: 500,
-                            color: "#F97316",
+                            color: "#d9911e",
                             textDecoration: "none",
                             padding: "8px 12px",
                           }}
@@ -2051,7 +2030,7 @@ export default function HeaderNew({
                                   style={{
                                     ...labelStyle,
                                     cursor: "pointer",
-                                    color: "#F97316",
+                                    color: "#d9911e",
                                     padding: 0,
                                     marginBottom: 0,
                                   }}
@@ -2134,7 +2113,7 @@ export default function HeaderNew({
                                   fontSize: 13,
                                   fontWeight: 600,
                                   color: "#fff",
-                                  background: "#F97316",
+                                  background: "#d9911e",
                                   padding: "9px 18px",
                                   borderRadius: 999,
                                   textDecoration: "none",
@@ -2218,7 +2197,7 @@ export default function HeaderNew({
                             fontSize: 13.5,
                             fontWeight: 600,
                             color: "#fff",
-                            background: "#F97316",
+                            background: "#d9911e",
                             padding: "10px 22px",
                             borderRadius: 999,
                             textDecoration: "none",
@@ -2345,7 +2324,7 @@ export default function HeaderNew({
                               width: 34,
                               height: 34,
                               borderRadius: "50%",
-                              background: "#F97316",
+                              background: "#d9911e",
                               display: "flex",
                               alignItems: "center",
                               justifyContent: "center",
@@ -2379,7 +2358,7 @@ export default function HeaderNew({
                               fontFamily: fontMatter,
                               fontSize: 13,
                               fontWeight: 700,
-                              color: "#F97316",
+                              color: "#d9911e",
                             }}
                           >
                             <span
@@ -2387,7 +2366,7 @@ export default function HeaderNew({
                                 width: 12,
                                 height: 12,
                                 borderRadius: "50%",
-                                background: "#F97316",
+                                background: "#d9911e",
                               }}
                             />
                             {userPoints.toLocaleString()}

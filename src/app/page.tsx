@@ -1,14 +1,15 @@
 import HeaderNew from "@/components/HeaderNew";
-import HeroNew from "@/components/HeroNew";
-import LogoTicker from "@/components/LogoTicker";
-import AboutSection from "@/components/AboutSection";
-import WhyHomeGuruSection from "@/components/WhyHomeGuruSection";
-import PlaygroundShowcase from "@/components/PlaygroundShowcase";
+import HeroPlenora from "@/components/landing/HeroPlenora";
+import TrustStrip from "@/components/landing/TrustStrip";
+import StorySection from "@/components/landing/StorySection";
+import RoofSection from "@/components/landing/RoofSection";
+import FlowSection from "@/components/landing/FlowSection";
 import HowItWorksSection from "@/components/HowItWorksSection";
+import PrinciplesSection from "@/components/landing/PrinciplesSection";
+import TutorSection from "@/components/landing/TutorSection";
 import TestimonialSection from "@/components/TestimonialSection";
-import SecuritySection from "@/components/SecuritySection";
-import FAQSection from "@/components/FAQSection";
-import FinalCTA from "@/components/FinalCTA";
+import FaqSection from "@/components/landing/FaqSection";
+import ClosingCta from "@/components/landing/ClosingCta";
 import FooterNew from "@/components/FooterNew";
 import GuruAiChat from "@/components/GuruAiChat";
 
@@ -38,39 +39,33 @@ export default function HomePage() {
         India&apos;s #1 One-on-One Online Tutoring Platform — Learn Maths, Science, English &amp;
         More 1 on 1 With Verified Tutors
       </h1>
-      <main
-        className="z-100 flex-1 bg-[#fafafa] relative flex flex-col"
-        style={{ fontFamily: "Matter, sans-serif" }}
-      >
-        <div className="flex flex-col gap-32 md:gap-56 mx-auto w-full overflow-x-clip">
-          <HeroNew />
-          <LogoTicker />
-          <section className="relative mx-auto w-[85%] md:w-9/12 max-w-[1400px]">
-            <AboutSection />
-          </section>
-          <section className="relative mx-auto w-[85%] md:w-9/12 max-w-[1400px]">
-            <WhyHomeGuruSection />
-          </section>
-          <section className="relative mx-auto w-full" style={{ marginBottom: "-80px" }}>
-            <PlaygroundShowcase />
-          </section>
-          <section className="relative mx-auto w-full" style={{ marginTop: "-80px" }}>
+
+      <main className="pl flex-1" style={{ background: "var(--pl-paper)" }}>
+        <HeroPlenora />
+        <TrustStrip />
+        <StorySection />
+        <RoofSection />
+        <FlowSection />
+
+        <div style={{ background: "var(--pl-paper)" }}>
+          <div className="pl-container" style={{ paddingBlock: "clamp(72px, 9vw, 128px)" }}>
             <HowItWorksSection />
-          </section>
-          <section className="relative mx-auto w-[85%] md:w-9/12 max-w-[1400px]">
-            <TestimonialSection />
-          </section>
-          <section className="relative mx-auto w-[85%] md:w-9/12 max-w-[1400px]">
-            <SecuritySection />
-          </section>
-          <section className="relative mx-auto w-[85%] md:w-9/12 max-w-[1400px]">
-            <FAQSection />
-          </section>
-          <section className="relative mx-auto mb-16 md:mb-24 w-[85%] md:w-9/12 max-w-[1400px]">
-            <FinalCTA />
-          </section>
+          </div>
         </div>
+
+        <PrinciplesSection />
+        <TutorSection />
+
+        <div style={{ background: "var(--pl-paper)" }}>
+          <div className="pl-container" style={{ paddingBlock: "clamp(72px, 9vw, 128px)" }}>
+            <TestimonialSection />
+          </div>
+        </div>
+
+        <FaqSection />
+        <ClosingCta />
       </main>
+
       <FooterNew />
       <GuruAiChat />
     </>

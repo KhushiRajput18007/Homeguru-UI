@@ -1,0 +1,9 @@
+   ▲ Next.js 15.5.29
+   - Local:        http://localhost:3099
+   - Network:      http://172.25.64.1:3099
+
+ ✓ Starting...
+ ✓ Ready in 4.4s
+ ○ Compiling /teach ...
+ ✓ Compiled /teach in 6.4s (1363 modules)
+ GET /teach 200 in 7255ms

@@ -155,7 +155,7 @@ function Stars({ count }: { count: number }) {
           width="14"
           height="14"
           viewBox="0 0 24 24"
-          fill={i < count ? "#F97316" : "#E5E7EB"}
+          fill={i < count ? "#5B47D6" : "#ECE8F3"}
         >
           <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
         </svg>
@@ -302,7 +302,7 @@ export default function TestimonialSection() {
       <div className="flex flex-col items-center text-center gap-4">
         <div
           className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full"
-          style={{ background: "#FFF7ED", border: "1px solid #FDDCBB" }}
+          style={{ background: "#EEEAFB", border: "1px solid #FDDCBB" }}
         >
           <Stars count={5} />
           <span className="font-matter text-xs font-semibold text-orange-500">4.6 / 5 on Google</span>
@@ -489,7 +489,7 @@ export default function TestimonialSection() {
                   height: isMobile ? "340px" : "380px",
                   background: "#fff",
                   borderRadius: "24px",
-                  border: "1px solid #EBEBEB",
+                  border: "1px solid #ECE8F3",
                   padding: isMobile ? "24px 20px 20px" : "32px 28px 28px",
                   display: "flex",
                   flexDirection: "column",
@@ -528,7 +528,7 @@ export default function TestimonialSection() {
                     alignItems: "center",
                     gap: "12px",
                     paddingTop: "20px",
-                    borderTop: "1px solid #F0F0F0",
+                    borderTop: "1px solid #ECE8F3",
                   }}
                 >
                   {review.avatar ? (
@@ -549,7 +549,7 @@ export default function TestimonialSection() {
                         width: "40px",
                         height: "40px",
                         borderRadius: "50%",
-                        background: "linear-gradient(135deg, #E07B2A, #F97316)",
+                        background: "linear-gradient(135deg, #E07B2A, #5B47D6)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -635,7 +635,7 @@ export default function TestimonialSection() {
             padding: "10px 24px",
             borderRadius: "999px",
             background: "#fff",
-            border: "1px solid #E5E7EB",
+            border: "1px solid #ECE8F3",
             fontSize: "13px",
             fontWeight: 500,
             color: "#555",
@@ -643,11 +643,11 @@ export default function TestimonialSection() {
             transition: "all 0.2s",
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.borderColor = "#F97316";
-            e.currentTarget.style.color = "#F97316";
+            e.currentTarget.style.borderColor = "#5B47D6";
+            e.currentTarget.style.color = "#5B47D6";
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.borderColor = "#E5E7EB";
+            e.currentTarget.style.borderColor = "#ECE8F3";
             e.currentTarget.style.color = "#555";
           }}
         >

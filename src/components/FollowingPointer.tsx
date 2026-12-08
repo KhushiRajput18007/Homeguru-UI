@@ -70,15 +70,15 @@ export function FollowerPointerCard({
           <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
             <path
               d="M3 2L17 9L10 11L7 18L3 2Z"
-              fill="#F97316"
-              stroke="#c2410c"
+              fill="#5B47D6"
+              stroke="#4A38BD"
               strokeWidth="1.2"
               strokeLinejoin="round"
             />
           </svg>
           <span
             style={{
-              backgroundColor: "#F97316",
+              backgroundColor: "#5B47D6",
               color: "#fff",
               borderRadius: 999,
               padding: "2px 10px",
@@ -141,8 +141,8 @@ function FollowPointer({
         >
           <path
             d="M3 2L17 9L10 11L7 18L3 2Z"
-            fill="#F97316"
-            stroke="#c2410c"
+            fill="#5B47D6"
+            stroke="#4A38BD"
             strokeWidth="1.2"
             strokeLinejoin="round"
           />
@@ -150,7 +150,7 @@ function FollowPointer({
         <div
           style={{
             marginLeft: 8,
-            backgroundColor: "#F97316",
+            backgroundColor: "#5B47D6",
             color: "#fff",
             whiteSpace: "nowrap",
             borderRadius: 999,

@@ -4,14 +4,14 @@ export default function FinalCTA() {
   return (
     <div
       className="w-full overflow-hidden relative"
-      style={{ borderRadius: "36px", background: "#FAFAFA", border: "1px solid #EBEBEB" }}
+      style={{ borderRadius: "36px", background: "#FFFCF9", border: "1px solid #ECE8F3" }}
     >
       <div
         style={{
           position: "absolute",
           inset: 0,
           background:
-            "radial-gradient(ellipse 70% 65% at 50% 110%, rgba(249,115,22,0.18) 0%, rgba(249,115,22,0.08) 25%, transparent 60%)",
+            "radial-gradient(ellipse 70% 65% at 50% 110%, rgba(91, 71, 214,0.18) 0%, rgba(91, 71, 214,0.08) 25%, transparent 60%)",
           pointerEvents: "none",
         }}
       />
@@ -40,7 +40,7 @@ export default function FinalCTA() {
       >
         <defs>
           <pattern id="cta-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M40 0H0V40" fill="none" stroke="#E5E7EB" strokeWidth="0.5" />
+            <path d="M40 0H0V40" fill="none" stroke="#ECE8F3" strokeWidth="0.5" />
           </pattern>
         </defs>
         <rect width="100%" height="100%" fill="url(#cta-grid)" />
@@ -50,10 +50,10 @@ export default function FinalCTA() {
         <span
           className="font-matter text-[11px] font-bold uppercase tracking-[3px] px-5 py-2 rounded-full"
           style={{
-            color: "#F97316",
-            background: "rgba(249,115,22,0.08)",
-            border: "1px solid rgba(249,115,22,0.15)",
-            boxShadow: "0 2px 8px rgba(249,115,22,0.06)",
+            color: "#5B47D6",
+            background: "rgba(91, 71, 214,0.08)",
+            border: "1px solid rgba(91, 71, 214,0.15)",
+            boxShadow: "0 2px 8px rgba(91, 71, 214,0.06)",
           }}
         >
           Start Today
@@ -68,8 +68,8 @@ export default function FinalCTA() {
         <div className="flex flex-col sm:flex-row gap-3 mt-4">
           <a href="/find-tutor">
             <button
-              className="group inline-flex items-center justify-center gap-2 font-matter font-semibold rounded-full px-8 py-4 text-base text-white shadow-[0_4px_16px_rgba(249,115,22,0.3)] transition-all duration-300 hover:shadow-[0_6px_24px_rgba(249,115,22,0.4)] hover:scale-[1.02] active:scale-[0.97]"
-              style={{ background: "#F97316" }}
+              className="group inline-flex items-center justify-center gap-2 font-matter font-semibold rounded-full px-8 py-4 text-base text-white shadow-[0_4px_16px_rgba(91, 71, 214,0.3)] transition-all duration-300 hover:shadow-[0_6px_24px_rgba(91, 71, 214,0.4)] hover:scale-[1.02] active:scale-[0.97]"
+              style={{ background: "#5B47D6" }}
             >
               Find Your Tutor
               <svg
@@ -92,7 +92,7 @@ export default function FinalCTA() {
           <a href="/become-a-tutor">
             <button
               className="inline-flex items-center justify-center font-matter font-semibold rounded-full px-8 py-4 text-base transition-all duration-300 hover:bg-[#f5f5f7] hover:border-[#ccc] hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)] active:scale-[0.97]"
-              style={{ color: "#111", border: "1px solid #E5E7EB", background: "#fff" }}
+              style={{ color: "#111", border: "1px solid #ECE8F3", background: "#fff" }}
             >
               Become a Tutor
             </button>

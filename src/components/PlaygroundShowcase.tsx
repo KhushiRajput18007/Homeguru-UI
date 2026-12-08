@@ -105,7 +105,7 @@ const SHOWCASE_TOPICS: Record<string, { row1: TopicItem[]; row2: TopicItem[] }> 
     row1: [
       { name: "Calculus & Derivatives", subject: "Maths", color: "#6366F1" },
       { name: "Organic Chemistry", subject: "Chemistry", color: "#10B981" },
-      { name: "Thermodynamics", subject: "Physics", color: "#3B82F6" },
+      { name: "Thermodynamics", subject: "Physics", color: "#5B47D6" },
       { name: "Cell Biology & Genetics", subject: "Biology", color: "#22C55E" },
       { name: "Indian Freedom Movement", subject: "History", color: "#A855F7" },
       { name: "Linear Algebra", subject: "Maths", color: "#6366F1" },
@@ -118,16 +118,16 @@ const SHOWCASE_TOPICS: Record<string, { row1: TopicItem[]; row2: TopicItem[] }> 
       { name: "Data Structures & Algorithms", subject: "CS", color: "#6366F1" },
       { name: "The Indian Constitution", subject: "Pol. Sci.", color: "#8B5CF6" },
       { name: "Periodic Table & Bonding", subject: "Chemistry", color: "#10B981" },
-      { name: "Electromagnetic Waves", subject: "Physics", color: "#3B82F6" },
+      { name: "Electromagnetic Waves", subject: "Physics", color: "#5B47D6" },
     ],
   },
   "Coding & AI": {
     row1: [
-      { name: "Python for Beginners", subject: "Python", color: "#3B82F6" },
+      { name: "Python for Beginners", subject: "Python", color: "#5B47D6" },
       { name: "React & Component Design", subject: "JavaScript", color: "#EAB308" },
       { name: "Neural Networks from Scratch", subject: "ML", color: "#8B5CF6" },
       { name: "SQL Joins & Queries", subject: "Databases", color: "#F59E0B" },
-      { name: "REST API Development", subject: "Backend", color: "#F97316" },
+      { name: "REST API Development", subject: "Backend", color: "#5B47D6" },
       { name: "Git & Version Control", subject: "DevOps", color: "#EF4444" },
     ],
     row2: [
@@ -136,12 +136,12 @@ const SHOWCASE_TOPICS: Record<string, { row1: TopicItem[]; row2: TopicItem[] }> 
       { name: "CSS Grid & Flexbox", subject: "Frontend", color: "#06B6D4" },
       { name: "TensorFlow & Keras", subject: "Deep Learning", color: "#A855F7" },
       { name: "Flutter Mobile Apps", subject: "App Dev", color: "#10B981" },
-      { name: "Linux & Shell Scripting", subject: "Sysadmin", color: "#3B82F6" },
+      { name: "Linux & Shell Scripting", subject: "Sysadmin", color: "#5B47D6" },
     ],
   },
   "Music & Dance": {
     row1: [
-      { name: "Fingerstyle Guitar", subject: "Guitar", color: "#F97316" },
+      { name: "Fingerstyle Guitar", subject: "Guitar", color: "#5B47D6" },
       { name: "Sight Reading & Scales", subject: "Piano", color: "#6366F1" },
       { name: "Raga Fundamentals", subject: "Vocal", color: "#EC4899" },
       { name: "Bowing Techniques", subject: "Violin", color: "#8B5CF6" },
@@ -151,7 +151,7 @@ const SHOWCASE_TOPICS: Record<string, { row1: TopicItem[]; row2: TopicItem[] }> 
     row2: [
       { name: "Adavus & Mudras", subject: "Bharatanatyam", color: "#D946EF" },
       { name: "Kathak Tatkaar", subject: "Kathak", color: "#EC4899" },
-      { name: "Popping & Locking", subject: "Hip Hop", color: "#3B82F6" },
+      { name: "Popping & Locking", subject: "Hip Hop", color: "#5B47D6" },
       { name: "Ableton & FL Studio", subject: "Production", color: "#14B8A6" },
       { name: "Carnatic Notation", subject: "Flute", color: "#10B981" },
       { name: "Sargam & Alankaar", subject: "Classical", color: "#A855F7" },
@@ -159,8 +159,8 @@ const SHOWCASE_TOPICS: Record<string, { row1: TopicItem[]; row2: TopicItem[] }> 
   },
   Languages: {
     row1: [
-      { name: "IELTS Writing Task 2", subject: "English", color: "#3B82F6" },
-      { name: "Hindi Vyakaran & Sahitya", subject: "Hindi", color: "#F97316" },
+      { name: "IELTS Writing Task 2", subject: "English", color: "#5B47D6" },
+      { name: "Hindi Vyakaran & Sahitya", subject: "Hindi", color: "#5B47D6" },
       { name: "French Conversational A2", subject: "French", color: "#EF4444" },
       { name: "Spanish Verb Conjugation", subject: "Spanish", color: "#F59E0B" },
       { name: "German Grammar B1", subject: "German", color: "#6366F1" },
@@ -172,7 +172,7 @@ const SHOWCASE_TOPICS: Record<string, { row1: TopicItem[]; row2: TopicItem[] }> 
       { name: "Sanskrit Shloka Reading", subject: "Sanskrit", color: "#F59E0B" },
       { name: "Arabic Script & Basics", subject: "Arabic", color: "#10B981" },
       { name: "Tamil Prose & Poetry", subject: "Tamil", color: "#D946EF" },
-      { name: "Business English Speaking", subject: "English", color: "#3B82F6" },
+      { name: "Business English Speaking", subject: "English", color: "#5B47D6" },
     ],
   },
   Exams: {
@@ -180,14 +180,14 @@ const SHOWCASE_TOPICS: Record<string, { row1: TopicItem[]; row2: TopicItem[] }> 
       { name: "JEE Coordinate Geometry", subject: "JEE", color: "#6366F1" },
       { name: "NEET Human Physiology", subject: "NEET", color: "#10B981" },
       { name: "UPSC Modern History", subject: "UPSC", color: "#F59E0B" },
-      { name: "CAT Quantitative Aptitude", subject: "CAT", color: "#3B82F6" },
+      { name: "CAT Quantitative Aptitude", subject: "CAT", color: "#5B47D6" },
       { name: "CLAT Legal Reasoning", subject: "CLAT", color: "#8B5CF6" },
       { name: "SAT Critical Reading", subject: "SAT", color: "#EF4444" },
     ],
     row2: [
-      { name: "GATE Signal Processing", subject: "GATE", color: "#3B82F6" },
+      { name: "GATE Signal Processing", subject: "GATE", color: "#5B47D6" },
       { name: "IELTS Listening Practice", subject: "IELTS", color: "#14B8A6" },
-      { name: "NDA Maths & GAT", subject: "NDA", color: "#F97316" },
+      { name: "NDA Maths & GAT", subject: "NDA", color: "#5B47D6" },
       { name: "CA Accounting Standards", subject: "CA", color: "#F59E0B" },
       { name: "Olympiad Number Theory", subject: "Olympiad", color: "#A855F7" },
       { name: "CUET English & GK", subject: "CUET", color: "#EC4899" },
@@ -230,7 +230,7 @@ function TopicPill({
         padding: "14px 26px",
         borderRadius: "9999px",
         border: `1px solid ${hovered ? "#D1D5DB" : "rgba(0,0,0,0.06)"}`,
-        background: hovered ? "#fff" : "#FAFAFA",
+        background: hovered ? "#fff" : "#FFFCF9",
         cursor: "none",
         userSelect: "none",
         flexShrink: 0,
@@ -310,7 +310,7 @@ function TopicRow({
           inset: 0,
           zIndex: 15,
           background:
-            "linear-gradient(to right, #fafafa 0%, transparent 7%, transparent 93%, #fafafa 100%)",
+            "linear-gradient(to right, #FFFCF9 0%, transparent 7%, transparent 93%, #FFFCF9 100%)",
           pointerEvents: "none",
         }}
       />
@@ -387,7 +387,7 @@ export default function PlaygroundShowcase() {
               pointerClassName="text-orange-400"
               containerClassName="inline-block"
             >
-              <span style={{ color: "#F97316", position: "relative", zIndex: 10 }}>Learn?</span>
+              <span style={{ color: "#5B47D6", position: "relative", zIndex: 10 }}>Learn?</span>
             </PointerHighlight>
           </h2>
           <p
