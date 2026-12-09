@@ -1,17 +1,11 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import MirroredPage from "@/components/MirroredPage";
-import { fetchMirroredPage } from "@/lib/liveMirror";
+import StudentSignupClient from "./StudentSignupClient";
 
-export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Start Learning Today | HomeGuru",
+  description: "Create your free student account and book your first 1-on-1 session with a verified tutor on HomeGuru.",
+};
 
-export async function generateMetadata(): Promise<Metadata> {
-  const data = await fetchMirroredPage("/student-signup");
-  return { title: data?.title || "Student Signup | HomeGuru", description: data?.description };
-}
-
-export default async function StudentSignupPage() {
-  const data = await fetchMirroredPage("/student-signup");
-  if (!data) notFound();
-  return <MirroredPage data={data} hideHeader hideFooter />;
+export default function StudentSignupPage() {
+  return <StudentSignupClient />;
 }
