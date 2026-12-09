@@ -2,6 +2,7 @@ import HeaderNew from "@/components/HeaderNew";
 import HeroPlenora from "@/components/landing/HeroPlenora";
 import TrustStrip from "@/components/landing/TrustStrip";
 import StorySection from "@/components/landing/StorySection";
+import PillarsSection from "@/components/landing/PillarsSection";
 import RoofSection from "@/components/landing/RoofSection";
 import FlowSection from "@/components/landing/FlowSection";
 import HowItWorksSection from "@/components/HowItWorksSection";
@@ -44,6 +45,7 @@ export default function HomePage() {
         <HeroPlenora />
         <TrustStrip />
         <StorySection />
+        <PillarsSection />
         <RoofSection />
         <FlowSection />
 
