@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
-import FocusTimerWorkspace from "@/components/focus/FocusTimerWorkspace";
+import PageShell from "@/components/PageShell";
+import PomodoroTimer from "@/components/focus/PomodoroTimer";
 
 export const metadata: Metadata = {
-  title: "Focus Timer & Study Studio | HomeGuru",
+  title: "Pomodoro Timer | Focus. Learn. Achieve. | HomeGuru",
   description:
-    "Customisable Pomodoro & Deep Work study timer with aesthetic themes, ambient soundscapes, focus music, and study tasks.",
+    "Stay focused with HomeGuru's Pomodoro timer — circular progress ring, study tasks, focus sounds and session stats.",
 };
 
-export default function FocusTimeAliasPage() {
-  return <FocusTimerWorkspace />;
+export default function FocusTimePage() {
+  return (
+    <PageShell>
+      <PomodoroTimer />
+    </PageShell>
+  );
 }
