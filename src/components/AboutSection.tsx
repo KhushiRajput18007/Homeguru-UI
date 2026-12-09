@@ -27,7 +27,7 @@ export default function AboutSection() {
         <div className="flex flex-col gap-5">
           {/* Eyebrow */}
           <div className="inline-flex items-center gap-2.5 w-fit">
-            <span className="w-7 h-7 rounded-full bg-[#EEEAFB] border border-[#5B47D6]/15 flex items-center justify-center text-[#5B47D6] shrink-0">
+            <span className="w-7 h-7 rounded-full bg-[#fdf1d8] border border-[#231c26]/15 flex items-center justify-center text-[#231c26] shrink-0">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="14"
@@ -40,8 +40,8 @@ export default function AboutSection() {
               </svg>
             </span>
             <span className="font-matter text-[11px] font-semibold tracking-[3px] uppercase text-[#666]">
-              About <span className="text-[#1F1B2E]">Home</span>
-              <span className="text-[#5B47D6]">Guru</span>
+              About <span className="text-[#231c26]">Home</span>
+              <span className="text-[#231c26]">Guru</span>
             </span>
           </div>
 
@@ -49,7 +49,7 @@ export default function AboutSection() {
           <h2 className="font-season-mix text-[36px] sm:text-[44px] xl:text-[50px] text-[#111] leading-[1.08] tracking-tight m-0">
             Not just tutoring,
             <br />
-            <span className="relative inline-block text-[#5B47D6]">
+            <span className="relative inline-block text-[#231c26]">
               Personalised
               <svg
                 aria-hidden="true"
@@ -60,7 +60,7 @@ export default function AboutSection() {
               >
                 <path
                   d="M2 9.5C62 2.5 148 2 218 7.5"
-                  stroke="#5B47D6"
+                  stroke="#231c26"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   opacity="0.7"
@@ -88,10 +88,10 @@ export default function AboutSection() {
             {STATS.map(({ value, label, Icon }) => (
               <div
                 key={label}
-                className="flex flex-col items-center text-center justify-center gap-1.5 px-2.5 py-3.5 rounded-2xl bg-white border border-[#ECE8F3] transition-all duration-200 hover:border-[#ddd] hover:shadow-[0_6px_20px_rgba(0,0,0,0.05)] hover:-translate-y-0.5"
+                className="flex flex-col items-center text-center justify-center gap-1.5 px-2.5 py-3.5 rounded-2xl bg-white border border-[#e4e1dd] transition-all duration-200 hover:border-[#ddd] hover:shadow-[0_6px_20px_rgba(0,0,0,0.05)] hover:-translate-y-0.5"
               >
                 <div className="flex items-center justify-center gap-1.5">
-                  <span className="w-6 h-6 rounded-full bg-[#EEEAFB] text-[#5B47D6] flex items-center justify-center shrink-0">
+                  <span className="w-6 h-6 rounded-full bg-[#fdf1d8] text-[#231c26] flex items-center justify-center shrink-0">
                     <Icon className="w-3 h-3" strokeWidth={2.2} />
                   </span>
                   <span className="font-season-mix text-[19px] xl:text-[21px] text-[#111] leading-none tracking-tight whitespace-nowrap">
@@ -118,7 +118,7 @@ export default function AboutSection() {
             >
               <defs>
                 <linearGradient id="hgAboutPeach" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#5B47D6" stopOpacity="0.12" />
+                  <stop offset="0%" stopColor="#231c26" stopOpacity="0.12" />
                   <stop offset="100%" stopColor="#D9D3F8" stopOpacity="0.05" />
                 </linearGradient>
               </defs>
@@ -128,7 +128,7 @@ export default function AboutSection() {
               />
             </svg>
 
-            <div className="relative w-full aspect-[460/360] overflow-hidden rounded-[28px] border border-[#ECE8F3] bg-[#EEEAFB] shadow-[0_12px_32px_rgba(0,0,0,0.06)]">
+            <div className="relative w-full aspect-[460/360] overflow-hidden rounded-[28px] border border-[#e4e1dd] bg-[#fdf1d8] shadow-[0_12px_32px_rgba(0,0,0,0.06)]">
               <img
                 src="/videocall-new.png"
                 alt="HomeGuru tutor guiding a student during a personalised 1-on-1 session"
@@ -141,7 +141,7 @@ export default function AboutSection() {
           <div className="w-full max-w-[380px] flex justify-center lg:justify-end pr-2">
             <Link
               href="/about-us"
-              className="inline-flex items-center gap-2 bg-[#5B47D6] hover:bg-[#4A38BD] text-white font-matter font-semibold text-sm px-6 py-3 rounded-full shadow-[0_6px_20px_rgba(91, 71, 214,0.22)] transition-all duration-200 hover:-translate-y-0.5 no-underline"
+              className="inline-flex items-center gap-2 bg-[#231c26] hover:bg-[#4A38BD] text-white font-matter font-semibold text-sm px-6 py-3 rounded-full shadow-[0_6px_20px_rgba(91, 71, 214,0.22)] transition-all duration-200 hover:-translate-y-0.5 no-underline"
             >
               <span>Know more about us</span>
               <ArrowRight className="w-4 h-4" strokeWidth={2.2} />

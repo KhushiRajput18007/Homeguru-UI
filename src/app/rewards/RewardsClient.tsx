@@ -55,10 +55,10 @@ export default function RewardsClient() {
     filter === "All" ? REWARDS : REWARDS.filter((r) => r.category === filter);
 
   return (
-    <main style={{ fontFamily: "Matter, sans-serif", background: "#FFFCF9", minHeight: "100vh" }}>
+    <main style={{ fontFamily: "Matter, sans-serif", background: "#ffffff", minHeight: "100vh" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "112px 20px 0" }}>
-        <nav style={{ fontSize: 12, color: "#BDBDBD", display: "flex", gap: 6 }}>
-          <a href="/" style={{ color: "#BDBDBD", textDecoration: "none" }}>
+        <nav style={{ fontSize: 12, color: "#8c8591", display: "flex", gap: 6 }}>
+          <a href="/" style={{ color: "#8c8591", textDecoration: "none" }}>
             Home
           </a>
           <span>/</span>
@@ -69,7 +69,7 @@ export default function RewardsClient() {
       <section
         style={{
           background: "#fff",
-          borderBottom: "1px solid #ECE8F3",
+          borderBottom: "1px solid #e4e1dd",
           padding: "40px 20px 36px",
           textAlign: "center",
           marginTop: 12,
@@ -83,8 +83,8 @@ export default function RewardsClient() {
               fontWeight: 600,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
-              color: "#5B47D6",
-              background: "#EEEAFB",
+              color: "#231c26",
+              background: "#fdf1d8",
               padding: "5px 12px",
               borderRadius: 999,
               marginBottom: 12,
@@ -96,14 +96,14 @@ export default function RewardsClient() {
             style={{
               fontFamily: "'Season Mix', Georgia, serif",
               fontSize: "clamp(28px, 4vw, 46px)",
-              color: "#1F1B2E",
+              color: "#231c26",
               margin: "0 0 12px",
               fontWeight: 400,
             }}
           >
-            HG <span style={{ color: "#5B47D6" }}>Store</span>
+            HG <span style={{ color: "#231c26" }}>Store</span>
           </h1>
-          <p style={{ fontSize: 15, color: "#6B6880", margin: "0 0 20px", lineHeight: 1.7 }}>
+          <p style={{ fontSize: 15, color: "#5d5562", margin: "0 0 20px", lineHeight: 1.7 }}>
             Earn GuruCoins every time you attend a class, complete a Cosmic Practice streak, or
             refer a friend. Redeem them for free sessions and exclusive rewards.
           </p>
@@ -119,9 +119,9 @@ export default function RewardsClient() {
                   fontSize: 13,
                   fontWeight: 500,
                   cursor: "pointer",
-                  border: filter === cat ? "1px solid #5B47D6" : "1px solid #E2E8F0",
-                  background: filter === cat ? "#EEEAFB" : "#fff",
-                  color: filter === cat ? "#5B47D6" : "#475569",
+                  border: filter === cat ? "1px solid #231c26" : "1px solid #e4e1dd",
+                  background: filter === cat ? "#fdf1d8" : "#fff",
+                  color: filter === cat ? "#231c26" : "#5d5562",
                 }}
               >
                 {cat}
@@ -135,8 +135,8 @@ export default function RewardsClient() {
         {claimed && (
           <div
             style={{
-              background: "#EEEAFB",
-              border: "1px solid #ECE8F3",
+              background: "#fdf1d8",
+              border: "1px solid #e4e1dd",
               borderRadius: 14,
               padding: "14px 18px",
               marginBottom: 22,
@@ -152,7 +152,7 @@ export default function RewardsClient() {
             <a
               href="/student-signup"
               style={{
-                background: "#5B47D6",
+                background: "#231c26",
                 color: "#fff",
                 padding: "7px 16px",
                 borderRadius: 999,
@@ -179,7 +179,7 @@ export default function RewardsClient() {
               key={item.id}
               style={{
                 background: "#fff",
-                border: "1px solid #ECE8F3",
+                border: "1px solid #e4e1dd",
                 borderRadius: 18,
                 padding: "22px 20px",
                 display: "flex",
@@ -196,7 +196,7 @@ export default function RewardsClient() {
                       fontWeight: 700,
                       textTransform: "uppercase",
                       letterSpacing: "0.08em",
-                      color: "#6B6880",
+                      color: "#5d5562",
                       background: "#F1F5F9",
                       padding: "4px 10px",
                       borderRadius: 999,
@@ -204,14 +204,14 @@ export default function RewardsClient() {
                   >
                     {item.category}
                   </span>
-                  <span style={{ fontSize: 13, fontWeight: 700, color: "#5B47D6" }}>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: "#231c26" }}>
                     {item.coins} GuruCoins
                   </span>
                 </div>
-                <h2 style={{ fontSize: 17, fontWeight: 600, color: "#1F1B2E", margin: "0 0 8px" }}>
+                <h2 style={{ fontSize: 17, fontWeight: 600, color: "#231c26", margin: "0 0 8px" }}>
                   {item.title}
                 </h2>
-                <p style={{ fontSize: 13.5, color: "#6B6880", margin: 0, lineHeight: 1.6 }}>
+                <p style={{ fontSize: 13.5, color: "#5d5562", margin: 0, lineHeight: 1.6 }}>
                   {item.desc}
                 </p>
               </div>
@@ -219,7 +219,7 @@ export default function RewardsClient() {
                 type="button"
                 onClick={() => setClaimed(item.title)}
                 style={{
-                  background: "#1F1B2E",
+                  background: "#231c26",
                   color: "#fff",
                   border: "none",
                   borderRadius: 999,

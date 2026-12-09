@@ -137,11 +137,11 @@ export default function FindTutorClient() {
   }, [query, selectedSubject]);
 
   return (
-    <main style={{ fontFamily: "Matter, sans-serif", background: "#FFFCF9", minHeight: "100vh" }}>
+    <main style={{ fontFamily: "Matter, sans-serif", background: "#ffffff", minHeight: "100vh" }}>
       <section
         style={{
           background: "#fff",
-          borderBottom: "1px solid #ECE8F3",
+          borderBottom: "1px solid #e4e1dd",
           padding: "120px 20px 44px",
         }}
       >
@@ -153,9 +153,9 @@ export default function FindTutorClient() {
               fontWeight: 600,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
-              color: "#5B47D6",
-              background: "#EEEAFB",
-              border: "1px solid #EEEAFB",
+              color: "#231c26",
+              background: "#fdf1d8",
+              border: "1px solid #fdf1d8",
               padding: "5px 12px",
               borderRadius: 999,
               marginBottom: 14,
@@ -167,16 +167,16 @@ export default function FindTutorClient() {
             style={{
               fontFamily: "'Season Mix', Georgia, serif",
               fontSize: "clamp(28px, 4vw, 46px)",
-              color: "#1F1B2E",
+              color: "#231c26",
               margin: "0 0 12px",
               fontWeight: 400,
               lineHeight: 1.12,
             }}
           >
-            Find Your Perfect Tutor — <span style={{ color: "#5B47D6" }}>10,000+</span> Verified
+            Find Your Perfect Tutor — <span style={{ color: "#231c26" }}>10,000+</span> Verified
             Expert Tutors Online
           </h1>
-          <p style={{ fontSize: 15, color: "#6B6880", maxWidth: 680, margin: "0 0 24px", lineHeight: 1.7 }}>
+          <p style={{ fontSize: 15, color: "#5d5562", maxWidth: 680, margin: "0 0 24px", lineHeight: 1.7 }}>
             Search and book verified online tutors for any subject. CBSE, ICSE, IB, IGCSE, JEE,
             NEET, Music, Coding and more. Book a free demo now.
           </p>
@@ -186,8 +186,8 @@ export default function FindTutorClient() {
               display: "flex",
               flexWrap: "wrap",
               gap: 10,
-              background: "#FFFCF9",
-              border: "1px solid #E2E8F0",
+              background: "#ffffff",
+              border: "1px solid #e4e1dd",
               borderRadius: 18,
               padding: 8,
               maxWidth: 780,
@@ -206,14 +206,14 @@ export default function FindTutorClient() {
                 padding: "10px 14px",
                 fontSize: 14.5,
                 outline: "none",
-                color: "#1F1B2E",
+                color: "#231c26",
               }}
             />
             <button
               type="button"
               onClick={() => {}}
               style={{
-                background: "#5B47D6",
+                background: "#231c26",
                 color: "#fff",
                 border: "none",
                 borderRadius: 12,
@@ -240,9 +240,9 @@ export default function FindTutorClient() {
                     fontSize: 13,
                     fontWeight: 500,
                     cursor: "pointer",
-                    border: selectedSubject === sub ? "1px solid #5B47D6" : "1px solid #ECE8F3",
-                    background: selectedSubject === sub ? "#EEEAFB" : "#fff",
-                    color: selectedSubject === sub ? "#5B47D6" : "#475569",
+                    border: selectedSubject === sub ? "1px solid #231c26" : "1px solid #e4e1dd",
+                    background: selectedSubject === sub ? "#fdf1d8" : "#fff",
+                    color: selectedSubject === sub ? "#231c26" : "#5d5562",
                   }}
                 >
                   {sub}
@@ -270,14 +270,14 @@ export default function FindTutorClient() {
               style={{
                 fontFamily: "'Season Mix', Georgia, serif",
                 fontSize: 24,
-                color: "#1F1B2E",
+                color: "#231c26",
                 margin: 0,
                 fontWeight: 400,
               }}
             >
               Featured Verified Tutors ({filteredTutors.length})
             </h2>
-            <a href="/free-demo" style={{ fontSize: 13.5, color: "#5B47D6", fontWeight: 600, textDecoration: "none" }}>
+            <a href="/free-demo" style={{ fontSize: 13.5, color: "#231c26", fontWeight: 600, textDecoration: "none" }}>
               Book Free Demo →
             </a>
           </div>
@@ -294,7 +294,7 @@ export default function FindTutorClient() {
                 key={t.slug}
                 style={{
                   background: "#fff",
-                  border: "1px solid #ECE8F3",
+                  border: "1px solid #e4e1dd",
                   borderRadius: 18,
                   padding: "22px 20px",
                   display: "flex",
@@ -306,10 +306,10 @@ export default function FindTutorClient() {
                 <div>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
                     <div>
-                      <h3 style={{ fontSize: 16, fontWeight: 600, color: "#1F1B2E", margin: "0 0 3px" }}>
+                      <h3 style={{ fontSize: 16, fontWeight: 600, color: "#231c26", margin: "0 0 3px" }}>
                         {t.name}
                       </h3>
-                      <p style={{ fontSize: 12.5, color: "#5B47D6", fontWeight: 600, margin: 0 }}>
+                      <p style={{ fontSize: 12.5, color: "#231c26", fontWeight: 600, margin: 0 }}>
                         {t.subject} • {t.boards}
                       </p>
                     </div>
@@ -326,7 +326,7 @@ export default function FindTutorClient() {
                       ★ {t.rating}
                     </span>
                   </div>
-                  <p style={{ fontSize: 13, color: "#6B6880", margin: "12px 0 0", lineHeight: 1.6 }}>
+                  <p style={{ fontSize: 13, color: "#5d5562", margin: "12px 0 0", lineHeight: 1.6 }}>
                     {t.bio}
                   </p>
                 </div>
@@ -341,13 +341,13 @@ export default function FindTutorClient() {
                   }}
                 >
                   <div>
-                    <span style={{ fontSize: 16, fontWeight: 700, color: "#1F1B2E" }}>₹{t.price}</span>
-                    <span style={{ fontSize: 12, color: "#94A3B8" }}> / session • {t.experience}</span>
+                    <span style={{ fontSize: 16, fontWeight: 700, color: "#231c26" }}>₹{t.price}</span>
+                    <span style={{ fontSize: 12, color: "#8c8591" }}> / session • {t.experience}</span>
                   </div>
                   <a
                     href={`/teacher/${t.slug}`}
                     style={{
-                      background: "#1F1B2E",
+                      background: "#231c26",
                       color: "#fff",
                       fontSize: 12.5,
                       fontWeight: 600,
@@ -370,7 +370,7 @@ export default function FindTutorClient() {
             style={{
               fontFamily: "'Season Mix', Georgia, serif",
               fontSize: 24,
-              color: "#1F1B2E",
+              color: "#231c26",
               margin: "0 0 16px",
               fontWeight: 400,
             }}
@@ -384,7 +384,7 @@ export default function FindTutorClient() {
                 href={`/subjects/${s.toLowerCase().replace(/\s+/g, "-")}`}
                 style={{
                   background: "#fff",
-                  border: "1px solid #ECE8F3",
+                  border: "1px solid #e4e1dd",
                   borderRadius: 999,
                   padding: "8px 15px",
                   fontSize: 13,
@@ -404,7 +404,7 @@ export default function FindTutorClient() {
             style={{
               fontFamily: "'Season Mix', Georgia, serif",
               fontSize: 24,
-              color: "#1F1B2E",
+              color: "#231c26",
               margin: "0 0 16px",
               fontWeight: 400,
             }}
@@ -418,7 +418,7 @@ export default function FindTutorClient() {
                 href={`/mathematics-tutor-in-${c.toLowerCase()}`}
                 style={{
                   background: "#fff",
-                  border: "1px solid #ECE8F3",
+                  border: "1px solid #e4e1dd",
                   borderRadius: 999,
                   padding: "8px 15px",
                   fontSize: 13,

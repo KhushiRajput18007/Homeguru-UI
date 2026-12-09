@@ -23,15 +23,15 @@ export const CATEGORY_META: Record<
 > = {
   stem: {
     label: "Maths & Science",
-    dot: "#5B47D6",
-    bg: "#EEEAFB",
+    dot: "#231c26",
+    bg: "#fdf1d8",
     text: "#4A38BD",
   },
   languages: {
     label: "Languages & Humanities",
-    dot: "#5B47D6",
-    bg: "#EEEAFB",
-    text: "#5B47D6",
+    dot: "#231c26",
+    bg: "#fdf1d8",
+    text: "#231c26",
   },
   exam: {
     label: "Exam & PYQ Practice",
@@ -47,7 +47,7 @@ export const CATEGORY_META: Record<
   },
   revision: {
     label: "Revision & Recall",
-    dot: "#6B6880",
+    dot: "#5d5562",
     bg: "#F4F4F5",
     text: "#3F3F46",
   },

@@ -41,10 +41,10 @@ const NEWS_ITEMS = [
 export default function EducationalNewsPage() {
   return (
     <PageShell>
-      <main style={{ fontFamily: "Matter, sans-serif", background: "#FFFCF9", minHeight: "100vh" }}>
+      <main style={{ fontFamily: "Matter, sans-serif", background: "#ffffff", minHeight: "100vh" }}>
         <div style={{ maxWidth: 1040, margin: "0 auto", padding: "112px 20px 0" }}>
-          <nav style={{ fontSize: 12, color: "#BDBDBD", display: "flex", gap: 6 }}>
-            <a href="/" style={{ color: "#BDBDBD", textDecoration: "none" }}>
+          <nav style={{ fontSize: 12, color: "#8c8591", display: "flex", gap: 6 }}>
+            <a href="/" style={{ color: "#8c8591", textDecoration: "none" }}>
               Home
             </a>
             <span>/</span>
@@ -55,7 +55,7 @@ export default function EducationalNewsPage() {
         <section
           style={{
             background: "#fff",
-            borderBottom: "1px solid #ECE8F3",
+            borderBottom: "1px solid #e4e1dd",
             padding: "40px 20px 36px",
             textAlign: "center",
             marginTop: 12,
@@ -66,14 +66,14 @@ export default function EducationalNewsPage() {
               style={{
                 fontFamily: "'Season Mix', Georgia, serif",
                 fontSize: "clamp(26px, 4vw, 42px)",
-                color: "#1F1B2E",
+                color: "#231c26",
                 margin: "0 0 12px",
                 fontWeight: 400,
               }}
             >
-              Educational <span style={{ color: "#5B47D6" }}>News</span> &amp; Updates
+              Educational <span style={{ color: "#231c26" }}>News</span> &amp; Updates
             </h1>
-            <p style={{ fontSize: 15, color: "#6B6880", margin: 0, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 15, color: "#5d5562", margin: 0, lineHeight: 1.7 }}>
               Board notifications, exam dates, syllabus updates, and study insights.
             </p>
           </div>
@@ -94,7 +94,7 @@ export default function EducationalNewsPage() {
               key={item.title}
               style={{
                 background: "#fff",
-                border: "1px solid #ECE8F3",
+                border: "1px solid #e4e1dd",
                 borderRadius: 18,
                 padding: "22px 20px",
               }}
@@ -102,21 +102,21 @@ export default function EducationalNewsPage() {
               <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11.5, marginBottom: 10 }}>
                 <span
                   style={{
-                    color: "#5B47D6",
+                    color: "#231c26",
                     fontWeight: 700,
-                    background: "#EEEAFB",
+                    background: "#fdf1d8",
                     padding: "3px 10px",
                     borderRadius: 999,
                   }}
                 >
                   {item.tag}
                 </span>
-                <span style={{ color: "#94A3B8" }}>{item.date}</span>
+                <span style={{ color: "#8c8591" }}>{item.date}</span>
               </div>
-              <h2 style={{ fontSize: 17, fontWeight: 600, color: "#1F1B2E", margin: "0 0 8px", lineHeight: 1.35 }}>
+              <h2 style={{ fontSize: 17, fontWeight: 600, color: "#231c26", margin: "0 0 8px", lineHeight: 1.35 }}>
                 {item.title}
               </h2>
-              <p style={{ fontSize: 13.5, color: "#6B6880", margin: 0, lineHeight: 1.65 }}>
+              <p style={{ fontSize: 13.5, color: "#5d5562", margin: 0, lineHeight: 1.65 }}>
                 {item.summary}
               </p>
             </div>

@@ -6,7 +6,7 @@ const FONT_MATTER = "Matter, sans-serif";
 const FONT_SEASON = '"Season Mix", sans-serif';
 
 const linkHtml = (href: string, label: string) =>
-  `<a href="${href}" style="color:#5B47D6;text-decoration:underline;text-underline-offset:2px;font-weight:500">${label}</a>`;
+  `<a href="${href}" style="color:#231c26;text-decoration:underline;text-underline-offset:2px;font-weight:500">${label}</a>`;
 
 const RESPONSES: [RegExp, string][] = [
   [
@@ -328,7 +328,7 @@ export default function GuruAiChat() {
         .gc-fab:hover { box-shadow: 0 6px 28px rgba(0,0,0,0.14); transform: translateY(-1px); }
         .gc-fab:active { transform: scale(0.97); }
         .gc-fab img { width: 24px; height: 24px; object-fit: contain; flex-shrink: 0; }
-        .gc-fab-label { font-family: ${FONT_MATTER}; font-size: 13px; font-weight: 500; color: #1F1B2E; white-space: nowrap; }
+        .gc-fab-label { font-family: ${FONT_MATTER}; font-size: 13px; font-weight: 500; color: #231c26; white-space: nowrap; }
         .gc-fab-dot {
           width: 7px; height: 7px; border-radius: 50%;
           background: #34A853; flex-shrink: 0;
@@ -348,7 +348,7 @@ export default function GuruAiChat() {
         .gc-hdr {
           padding: 14px 16px 12px;
           display: flex; align-items: center; justify-content: space-between;
-          border-bottom: 1px solid #ECE8F3; flex-shrink: 0;
+          border-bottom: 1px solid #e4e1dd; flex-shrink: 0;
           background: #fff;
         }
         .gc-body {
@@ -378,10 +378,10 @@ export default function GuruAiChat() {
           transition: border-color 0.15s, background 0.15s;
           white-space: nowrap;
         }
-        .gc-sugg-btn:hover { border-color: #bbb; background: #FFFCF9; }
+        .gc-sugg-btn:hover { border-color: #bbb; background: #ffffff; }
         .gc-input-wrap {
           padding: 10px 14px 14px; flex-shrink: 0;
-          border-top: 1px solid #ECE8F3; background: #fff;
+          border-top: 1px solid #e4e1dd; background: #fff;
         }
         .gc-input-inner {
           display: flex; align-items: center; gap: 8px;
@@ -395,7 +395,7 @@ export default function GuruAiChat() {
         }
         .gc-textarea {
           flex: 1; border: none; background: transparent; outline: none; resize: none;
-          font-family: ${FONT_MATTER}; font-size: 13.5px; color: #1F1B2E;
+          font-family: ${FONT_MATTER}; font-size: 13.5px; color: #231c26;
           line-height: 1.5; max-height: 100px; min-height: 20px;
           padding: 0;
         }
@@ -690,14 +690,14 @@ export default function GuruAiChat() {
                     fontFamily: FONT_SEASON,
                     fontSize: 15,
                     fontWeight: 400,
-                    color: "#1F1B2E",
+                    color: "#231c26",
                     margin: 0,
                     letterSpacing: "-0.01em",
                   }}
                 >
                   Guru AI
                 </p>
-                <p style={{ fontFamily: FONT_MATTER, fontSize: 11, color: "#BDBDBD", margin: 0 }}>
+                <p style={{ fontFamily: FONT_MATTER, fontSize: 11, color: "#8c8591", margin: 0 }}>
                   by HomeGuru
                 </p>
               </div>
@@ -726,7 +726,7 @@ export default function GuruAiChat() {
                     height: 56,
                     borderRadius: 18,
                     background: "#f8f8f8",
-                    border: "1px solid #ECE8F3",
+                    border: "1px solid #e4e1dd",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -744,13 +744,13 @@ export default function GuruAiChat() {
                     fontFamily: FONT_SEASON,
                     fontSize: 22,
                     fontWeight: 400,
-                    color: "#1F1B2E",
+                    color: "#231c26",
                     margin: "0 0 8px",
                     letterSpacing: "-0.02em",
                     textAlign: "center",
                   }}
                 >
-                  Hi, I&apos;m <span style={{ color: "#5B47D6" }}>Guru AI</span>
+                  Hi, I&apos;m <span style={{ color: "#231c26" }}>Guru AI</span>
                 </p>
                 <p
                   style={{
@@ -789,7 +789,7 @@ export default function GuruAiChat() {
                           height: 28,
                           borderRadius: 8,
                           background: "#f8f8f8",
-                          border: "1px solid #ECE8F3",
+                          border: "1px solid #e4e1dd",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
@@ -811,10 +811,10 @@ export default function GuruAiChat() {
                         borderRadius:
                           msg.role === "user" ? "18px 4px 18px 18px" : "4px 18px 18px 18px",
                         background: msg.role === "user" ? "#f8f8f8" : "#fff",
-                        border: "1px solid #ECE8F3",
+                        border: "1px solid #e4e1dd",
                         fontFamily: FONT_MATTER,
                         fontSize: 13.5,
-                        color: "#1F1B2E",
+                        color: "#231c26",
                         lineHeight: 1.65,
                       }}
                     >
@@ -835,7 +835,7 @@ export default function GuruAiChat() {
                         height: 28,
                         borderRadius: 8,
                         background: "#f8f8f8",
-                        border: "1px solid #ECE8F3",
+                        border: "1px solid #e4e1dd",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -854,7 +854,7 @@ export default function GuruAiChat() {
                         padding: "12px 16px",
                         borderRadius: "4px 18px 18px 18px",
                         background: "#fff",
-                        border: "1px solid #ECE8F3",
+                        border: "1px solid #e4e1dd",
                         display: "flex",
                         gap: 5,
                         alignItems: "center",
@@ -953,7 +953,7 @@ export default function GuruAiChat() {
                 className="gc-send"
                 onClick={() => sendMessage(input)}
                 disabled={!hasText || needsCreds}
-                style={{ background: hasText && !needsCreds ? "#1F1B2E" : "transparent" }}
+                style={{ background: hasText && !needsCreds ? "#231c26" : "transparent" }}
                 aria-label="Send message"
               >
                 <svg

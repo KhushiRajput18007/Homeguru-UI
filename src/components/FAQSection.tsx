@@ -40,7 +40,7 @@ export default function FAQSection() {
           <div className="flex items-center gap-2 border border-gray-200 bg-white shadow-sm rounded-full px-3 py-1.5 w-fit">
             <div
               className="flex items-center justify-center rounded w-4 h-4 text-[10px] font-bold text-white"
-              style={{ backgroundColor: "#5B47D6" }}
+              style={{ backgroundColor: "#231c26" }}
             >
               ?
             </div>
@@ -52,7 +52,7 @@ export default function FAQSection() {
           <h2 className="font-season-mix text-3xl md:text-[42px] leading-[1.2] text-tx">
             Frequently Asked
             <br />
-            <span style={{ color: "#5B47D6" }}>Questions</span>
+            <span style={{ color: "#231c26" }}>Questions</span>
           </h2>
 
           <p className="font-matter text-[#6d6d6d] text-base md:text-lg leading-relaxed">
@@ -65,7 +65,7 @@ export default function FAQSection() {
             <a
               href="mailto:support@homeguruworld.com"
               className="underline underline-offset-2"
-              style={{ color: "#5B47D6" }}
+              style={{ color: "#231c26" }}
             >
               support@homeguruworld.com
             </a>
@@ -76,7 +76,7 @@ export default function FAQSection() {
           {FAQS.map((item, idx) => (
             <div
               key={idx}
-              className="w-full rounded-[20px] border border-[#ECE8F3] bg-[#f6f6f6] overflow-hidden"
+              className="w-full rounded-[20px] border border-[#e4e1dd] bg-[#f6f6f6] overflow-hidden"
             >
               <button
                 onClick={() => setOpenIdx(openIdx === idx ? null : idx)}

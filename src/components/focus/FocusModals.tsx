@@ -38,7 +38,7 @@ function ModalShell({ title, onClose, children }: ModalShellProps) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg rounded-3xl p-6 bg-white text-[#1F1B2E] shadow-2xl border border-[#ECE8F3] max-h-[88vh] overflow-y-auto"
+        className="w-full max-w-lg rounded-3xl p-6 bg-white text-[#231c26] shadow-2xl border border-[#e4e1dd] max-h-[88vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-5">
@@ -52,7 +52,7 @@ function ModalShell({ title, onClose, children }: ModalShellProps) {
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-2 rounded-full bg-[#F4F4F5] border-0 cursor-pointer text-[#6B6880]"
+            className="p-2 rounded-full bg-[#F4F4F5] border-0 cursor-pointer text-[#5d5562]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -78,7 +78,7 @@ export function SettingsModal({
     <ModalShell title="Timer Settings" onClose={onClose}>
       <div className="flex flex-col gap-5 text-sm">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-2.5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#8c8591] mb-2.5">
             Durations (minutes)
           </p>
           <div className="grid grid-cols-3 gap-3">
@@ -87,7 +87,7 @@ export function SettingsModal({
               { key: "shortBreakMinutes" as const, label: "Short Break" },
               { key: "longBreakMinutes" as const, label: "Long Break" },
             ].map((item) => (
-              <label key={item.key} className="flex flex-col gap-1 text-xs text-[#6B6880]">
+              <label key={item.key} className="flex flex-col gap-1 text-xs text-[#5d5562]">
                 {item.label}
                 <input
                   type="number"
@@ -100,7 +100,7 @@ export function SettingsModal({
                       [item.key]: Math.max(1, Number(e.target.value) || 1),
                     })
                   }
-                  className="px-3 py-2 rounded-xl border border-[#E2E8F0] text-sm font-medium text-[#1F1B2E]"
+                  className="px-3 py-2 rounded-xl border border-[#e4e1dd] text-sm font-medium text-[#231c26]"
                 />
               </label>
             ))}
@@ -108,7 +108,7 @@ export function SettingsModal({
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          <label className="flex flex-col gap-1 text-xs text-[#6B6880]">
+          <label className="flex flex-col gap-1 text-xs text-[#5d5562]">
             Long Break Every (sessions)
             <input
               type="number"
@@ -121,10 +121,10 @@ export function SettingsModal({
                   longBreakInterval: Math.max(2, Number(e.target.value) || 4),
                 })
               }
-              className="px-3 py-2 rounded-xl border border-[#E2E8F0] text-sm font-medium text-[#1F1B2E]"
+              className="px-3 py-2 rounded-xl border border-[#e4e1dd] text-sm font-medium text-[#231c26]"
             />
           </label>
-          <div className="flex flex-col gap-1 text-xs text-[#6B6880]">
+          <div className="flex flex-col gap-1 text-xs text-[#5d5562]">
             Alert Sound
             <div className="flex gap-1.5">
               <select
@@ -135,7 +135,7 @@ export function SettingsModal({
                     alertSound: e.target.value as AlertSoundId,
                   })
                 }
-                className="flex-1 px-3 py-2 rounded-xl border border-[#E2E8F0] text-sm bg-white"
+                className="flex-1 px-3 py-2 rounded-xl border border-[#e4e1dd] text-sm bg-white"
               >
                 <option value="chime">Soft Chime</option>
                 <option value="bell">Crystal Bell</option>
@@ -146,7 +146,7 @@ export function SettingsModal({
                 type="button"
                 onClick={() => onTestAlert(settings.alertSound, settings.alertVolume)}
                 title="Test alert sound"
-                className="px-2.5 rounded-xl border border-[#E2E8F0] bg-[#EEEAFB] text-[#5B47D6] cursor-pointer"
+                className="px-2.5 rounded-xl border border-[#e4e1dd] bg-[#fdf1d8] text-[#231c26] cursor-pointer"
               >
                 <Volume2 className="w-4 h-4" />
               </button>
@@ -154,7 +154,7 @@ export function SettingsModal({
           </div>
         </div>
 
-        <label className="flex items-center gap-3 text-xs text-[#6B6880]">
+        <label className="flex items-center gap-3 text-xs text-[#5d5562]">
           Alert Volume
           <input
             type="range"
@@ -165,7 +165,7 @@ export function SettingsModal({
             onChange={(e) =>
               onUpdate({ ...settings, alertVolume: parseFloat(e.target.value) })
             }
-            className="flex-1 accent-[#5B47D6]"
+            className="flex-1 accent-[#231c26]"
           />
           <span className="w-8 text-right">{Math.round(settings.alertVolume * 100)}%</span>
         </label>
@@ -188,7 +188,7 @@ export function SettingsModal({
                 onChange={(e) =>
                   onUpdate({ ...settings, [toggle.key]: e.target.checked })
                 }
-                className="w-4 h-4 accent-[#5B47D6] cursor-pointer"
+                className="w-4 h-4 accent-[#231c26] cursor-pointer"
               />
             </label>
           ))}
@@ -231,14 +231,14 @@ export function ThemesModal({
                 }}
                 className="p-2.5 rounded-2xl text-left cursor-pointer transition-all bg-white"
                 style={{
-                  border: selected ? "2px solid #5B47D6" : "1px solid #E2E8F0",
+                  border: selected ? "2px solid #231c26" : "1px solid #e4e1dd",
                 }}
               >
                 <div
                   className="w-full h-14 rounded-xl mb-2"
                   style={{ background: t.previewSwatch }}
                 />
-                <p className="text-xs font-semibold text-[#1F1B2E] m-0">{t.name}</p>
+                <p className="text-xs font-semibold text-[#231c26] m-0">{t.name}</p>
               </button>
             );
           })}
@@ -246,8 +246,8 @@ export function ThemesModal({
 
         <div className="pt-3 border-t border-[#F1F5F9]">
           <div className="flex items-center gap-2 mb-2">
-            <Palette className="w-4 h-4 text-[#5B47D6]" />
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#6B6880] m-0">
+            <Palette className="w-4 h-4 text-[#231c26]" />
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#5d5562] m-0">
               Custom Image Background URL
             </p>
           </div>
@@ -257,7 +257,7 @@ export function ThemesModal({
               value={customBgUrl}
               onChange={(e) => onChangeCustomBg(e.target.value)}
               placeholder="https://images.unsplash.com/..."
-              className="flex-1 px-3 py-2 rounded-xl border border-[#E2E8F0] text-xs outline-none"
+              className="flex-1 px-3 py-2 rounded-xl border border-[#e4e1dd] text-xs outline-none"
             />
             {customBgUrl && (
               <button
@@ -270,7 +270,7 @@ export function ThemesModal({
             )}
           </div>
           {customBgUrl && (
-            <label className="flex items-center gap-3 text-xs text-[#6B6880] mt-3">
+            <label className="flex items-center gap-3 text-xs text-[#5d5562] mt-3">
               Background Overlay Dim
               <input
                 type="range"
@@ -279,7 +279,7 @@ export function ThemesModal({
                 step={0.05}
                 value={bgDim}
                 onChange={(e) => onChangeBgDim(parseFloat(e.target.value))}
-                className="flex-1 accent-[#5B47D6]"
+                className="flex-1 accent-[#231c26]"
               />
               <span>{Math.round(bgDim * 100)}%</span>
             </label>
@@ -304,12 +304,12 @@ export function StatsModal({
       <div className="grid grid-cols-2 gap-3 mb-5">
         {[
           {
-            icon: <Clock className="w-4 h-4 text-[#5B47D6]" />,
+            icon: <Clock className="w-4 h-4 text-[#231c26]" />,
             value: `${stats.totalMinutes} min`,
             label: "Total Focus Time",
           },
           {
-            icon: <Flame className="w-4 h-4 text-[#5B47D6]" />,
+            icon: <Flame className="w-4 h-4 text-[#231c26]" />,
             value: `${stats.sessionsCompleted}`,
             label: "Sessions Completed",
           },
@@ -319,28 +319,28 @@ export function StatsModal({
             label: "Tasks Checked Off",
           },
           {
-            icon: <Flame className="w-4 h-4 text-[#5B47D6]" />,
+            icon: <Flame className="w-4 h-4 text-[#231c26]" />,
             value: `${stats.streakDays} day${stats.streakDays === 1 ? "" : "s"}`,
             label: "Active Streak",
           },
         ].map((card) => (
           <div
             key={card.label}
-            className="p-4 rounded-2xl bg-[#FFFCF9] border border-[#ECE8F3]"
+            className="p-4 rounded-2xl bg-[#ffffff] border border-[#e4e1dd]"
           >
             <div className="mb-2">{card.icon}</div>
             <p
-              className="text-2xl m-0 text-[#1F1B2E]"
+              className="text-2xl m-0 text-[#231c26]"
               style={{ fontFamily: "'Season Mix', Georgia, serif" }}
             >
               {card.value}
             </p>
-            <p className="text-xs text-[#6B6880] m-0 mt-0.5">{card.label}</p>
+            <p className="text-xs text-[#5d5562] m-0 mt-0.5">{card.label}</p>
           </div>
         ))}
       </div>
       <div className="flex justify-between items-center pt-3 border-t border-[#F1F5F9]">
-        <p className="text-xs text-[#94A3B8] m-0">
+        <p className="text-xs text-[#8c8591] m-0">
           Stats are saved locally in your browser.
         </p>
         <button

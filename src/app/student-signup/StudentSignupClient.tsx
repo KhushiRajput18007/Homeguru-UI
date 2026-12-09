@@ -217,85 +217,37 @@ export default function StudentSignupClient() {
 
         {/* Illustrative image — desaturated to greyscale */}
         <div style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: 420 }}>
-          {/* SVG illustration: 4 students in circular frames, greyscale Plenora style */}
-          <svg
-            viewBox="0 0 420 340"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-label="Students learning online"
-            style={{ display: "block", width: "100%", height: "auto" }}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/guruai.png"
+            alt=""
+            aria-hidden="true"
+            style={{
+              display: "none", /* fallback hidden — real illustration below */
+            }}
+          />
+          {/* Use the student illustration via CSS filter: grayscale + slight sepia for warmth */}
+          <div
+            style={{
+              width: "100%",
+              borderRadius: 20,
+              overflow: "hidden",
+              filter: "grayscale(1) contrast(0.9) brightness(1.05)",
+              opacity: 0.72,
+            }}
           >
-            {/* ── Circle 1: top-left — student with laptop ── */}
-            <circle cx="120" cy="110" r="88" fill="#e4e1dd" />
-            <circle cx="120" cy="110" r="88" fill="url(#grad1)" />
-            {/* laptop body */}
-            <rect x="82" y="118" width="76" height="46" rx="5" fill="#f4f3f1" stroke="#8c8591" strokeWidth="1.5"/>
-            <rect x="86" y="122" width="68" height="34" rx="3" fill="#231c26" opacity="0.08"/>
-            <rect x="68" y="164" width="104" height="6" rx="3" fill="#8c8591" opacity="0.4"/>
-            {/* headphones */}
-            <path d="M95 95 Q120 75 145 95" stroke="#5d5562" strokeWidth="3" fill="none" strokeLinecap="round"/>
-            <circle cx="95" cy="98" r="7" fill="#5d5562"/>
-            <circle cx="145" cy="98" r="7" fill="#5d5562"/>
-            {/* waving hand */}
-            <ellipse cx="155" cy="130" rx="8" ry="11" fill="#d9b896" transform="rotate(-20 155 130)"/>
-            <line x1="155" y1="119" x2="162" y2="110" stroke="#d9b896" strokeWidth="4" strokeLinecap="round"/>
-            <line x1="155" y1="119" x2="165" y2="114" stroke="#d9b896" strokeWidth="4" strokeLinecap="round"/>
-            {/* A+ badge */}
-            <circle cx="68" cy="175" r="14" fill="#fdf1d8" stroke="#e4e1dd" strokeWidth="1"/>
-            <text x="68" y="180" textAnchor="middle" fill="#d9911e" fontSize="10" fontWeight="700" fontFamily="Matter,sans-serif">A+</text>
-
-            {/* ── Circle 2: top-right — student with tablet ── */}
-            <circle cx="300" cy="90" r="74" fill="#f4f3f1" />
-            {/* tablet */}
-            <rect x="272" y="62" width="56" height="72" rx="6" fill="#e4e1dd" stroke="#8c8591" strokeWidth="1.5"/>
-            <rect x="276" y="66" width="48" height="56" rx="4" fill="#231c26" opacity="0.07"/>
-            <circle cx="300" cy="140" r="3" fill="#8c8591"/>
-            {/* earbuds */}
-            <circle cx="275" cy="72" r="5" fill="#5d5562"/>
-            <circle cx="325" cy="68" r="5" fill="#5d5562"/>
-            {/* floating icons */}
-            <circle cx="348" cy="58" r="13" fill="#fdf1d8" stroke="#e4e1dd" strokeWidth="1"/>
-            <text x="348" y="63" textAnchor="middle" fill="#d9911e" fontSize="11" fontFamily="Matter,sans-serif">⚡</text>
-            <circle cx="348" cy="90" r="13" fill="#f4f3f1" stroke="#e4e1dd" strokeWidth="1"/>
-            <rect x="342" y="84" width="12" height="12" rx="3" fill="#8c8591"/>
-
-            {/* ── Circle 3: bottom-center — girl with phone ── */}
-            <circle cx="185" cy="248" r="70" fill="#f4f3f1" />
-            {/* phone */}
-            <rect x="166" y="218" width="38" height="66" rx="6" fill="#e4e1dd" stroke="#8c8591" strokeWidth="1.5"/>
-            <rect x="170" y="222" width="30" height="50" rx="4" fill="#231c26" opacity="0.08"/>
-            <circle cx="185" cy="276" r="3" fill="#8c8591"/>
-            {/* glasses */}
-            <circle cx="178" cy="236" r="6" fill="none" stroke="#5d5562" strokeWidth="1.8"/>
-            <circle cx="192" cy="236" r="6" fill="none" stroke="#5d5562" strokeWidth="1.8"/>
-            <line x1="184" y1="236" x2="186" y2="236" stroke="#5d5562" strokeWidth="1.5"/>
-            <line x1="172" y1="236" x2="166" y2="233" stroke="#5d5562" strokeWidth="1.5"/>
-            <line x1="198" y1="236" x2="204" y2="233" stroke="#5d5562" strokeWidth="1.5"/>
-
-            {/* ── Circle 4: bottom-right — student studying ── */}
-            <circle cx="330" cy="240" r="78" fill="#fdf1d8" />
-            {/* book */}
-            <rect x="295" y="258" width="70" height="46" rx="4" fill="#e4e1dd" stroke="#8c8591" strokeWidth="1.5"/>
-            <line x1="330" y1="258" x2="330" y2="304" stroke="#8c8591" strokeWidth="1.5"/>
-            <rect x="299" y="262" width="28" height="4" rx="2" fill="#8c8591" opacity="0.4"/>
-            <rect x="299" y="270" width="20" height="4" rx="2" fill="#8c8591" opacity="0.3"/>
-            {/* phone in hand */}
-            <rect x="348" y="232" width="26" height="44" rx="4" fill="#231c26" opacity="0.12" stroke="#8c8591" strokeWidth="1.2"/>
-            {/* star badge */}
-            <circle cx="285" cy="225" r="13" fill="#fdf1d8" stroke="#e4e1dd" strokeWidth="1"/>
-            <text x="285" y="230" textAnchor="middle" fill="#d9911e" fontSize="12" fontFamily="Matter,sans-serif">★</text>
-
-            {/* ── Connecting dots ── */}
-            <circle cx="210" cy="155" r="6" fill="#e4e1dd"/>
-            <circle cx="240" cy="195" r="4" fill="#d9b896" opacity="0.6"/>
-
-            <defs>
-              <radialGradient id="grad1" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#f4f3f1"/>
-                <stop offset="100%" stopColor="#e4e1dd"/>
-              </radialGradient>
-            </defs>
-          </svg>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://www.homeguruworld.com/assets/images/students-illustration.png"
+              alt="Students learning online with HomeGuru"
+              loading="lazy"
+              onError={(e) => {
+                // Fallback: hide broken image gracefully
+                (e.currentTarget as HTMLImageElement).style.display = "none";
+              }}
+              style={{ display: "block", width: "100%", height: "auto" }}
+            />
+          </div>
 
           {/* Floating stats — Plenora-style tags */}
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center", marginTop: 24 }}>

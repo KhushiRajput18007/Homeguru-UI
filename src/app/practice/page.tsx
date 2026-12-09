@@ -228,14 +228,14 @@ function PracticeContent() {
         className="min-h-screen flex flex-col font-matter text-[#1a1a1a]"
         style={{
           background:
-            "radial-gradient(circle at 12% 5%, rgba(213,226,255,.75), transparent 30%), radial-gradient(circle at 92% 20%, rgba(255,243,232,.9), transparent 28%), #FFFCF9",
+            "radial-gradient(circle at 12% 5%, rgba(213,226,255,.75), transparent 30%), radial-gradient(circle at 92% 20%, rgba(255,243,232,.9), transparent 28%), #ffffff",
         }}
       >
         <header className="w-full px-5 sm:px-8 py-5 flex items-center gap-4 border-b border-[#e8e6e2] bg-white/85 backdrop-blur-md">
           <button
             type="button"
             onClick={() => setActiveRound(null)}
-            className="w-10 h-10 rounded-full border border-[#dedbd5] bg-white flex items-center justify-center text-[#1a1a1a] hover:border-[#5B47D6] hover:text-[#5B47D6] cursor-pointer shrink-0 transition-colors"
+            className="w-10 h-10 rounded-full border border-[#dedbd5] bg-white flex items-center justify-center text-[#1a1a1a] hover:border-[#231c26] hover:text-[#231c26] cursor-pointer shrink-0 transition-colors"
             aria-label="Back to path"
           >
             <X className="w-4 h-4" />
@@ -243,7 +243,7 @@ function PracticeContent() {
 
           <div className="flex-1 h-2 bg-[#eeeae5] rounded-full overflow-hidden">
             <motion.div
-              className="h-full bg-[#5B47D6] rounded-full"
+              className="h-full bg-[#231c26] rounded-full"
               initial={{ width: 0 }}
               animate={{ width: `${progressPct}%` }}
               transition={{ type: "spring", stiffness: 120, damping: 18 }}
@@ -251,7 +251,7 @@ function PracticeContent() {
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <span className="text-xs font-semibold text-[#4A38BD] bg-[#EEEAFB] border border-[#ECE8F3] px-3 py-1.5 rounded-full">
+            <span className="text-xs font-semibold text-[#4A38BD] bg-[#fdf1d8] border border-[#e4e1dd] px-3 py-1.5 rounded-full">
               Round {activeRound}/100
             </span>
             <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#b42318] bg-[#fff1f0] border border-[#fecaca] px-3 py-1.5 rounded-full">
@@ -276,7 +276,7 @@ function PracticeContent() {
                   initial={{ rotate: -15, scale: 0.6 }}
                   animate={{ rotate: 0, scale: 1 }}
                   transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.1 }}
-                  className="w-16 h-16 rounded-2xl bg-[#EEEAFB] text-[#5B47D6] flex items-center justify-center"
+                  className="w-16 h-16 rounded-2xl bg-[#fdf1d8] text-[#231c26] flex items-center justify-center"
                 >
                   {passed ? <Trophy className="w-8 h-8" /> : <CircleCheck className="w-8 h-8" />}
                 </motion.div>
@@ -295,7 +295,7 @@ function PracticeContent() {
                     <button
                       type="button"
                       onClick={() => startRound(activeRound + 1)}
-                      className="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#7362E0] to-[#5B47D6] hover:from-[#5B47D6] hover:to-[#4A38BD] text-white font-semibold text-sm cursor-pointer shadow-[0_4px_0_#4A38BD,0_10px_24px_rgba(91, 71, 214,0.4)] active:translate-y-0.5 transition-all"
+                      className="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#d9911e] to-[#231c26] hover:from-[#231c26] hover:to-[#4A38BD] text-white font-semibold text-sm cursor-pointer shadow-[0_4px_0_#4A38BD,0_10px_24px_rgba(91, 71, 214,0.4)] active:translate-y-0.5 transition-all"
                     >
                       Next Level (Round {activeRound + 1}) →
                     </button>
@@ -303,7 +303,7 @@ function PracticeContent() {
                   <button
                     type="button"
                     onClick={() => setActiveRound(null)}
-                    className="px-6 py-3.5 rounded-full bg-white border border-[#dedbd5] text-[#1a1a1a] font-semibold text-sm hover:border-[#5B47D6] cursor-pointer transition-colors"
+                    className="px-6 py-3.5 rounded-full bg-white border border-[#dedbd5] text-[#1a1a1a] font-semibold text-sm hover:border-[#231c26] cursor-pointer transition-colors"
                   >
                     Back to Path
                   </button>
@@ -320,7 +320,7 @@ function PracticeContent() {
                   className="flex flex-col gap-6"
                 >
                   <div className="flex flex-col gap-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-[2.5px] text-[#7362E0]">
+                    <span className="text-[11px] font-semibold uppercase tracking-[2.5px] text-[#d9911e]">
                       {currentQ.topic} · {currentQ.difficultyLabel}
                     </span>
                     <h1 className="font-season-mix text-2xl sm:text-3xl text-[#1a1a1a] leading-snug m-0">
@@ -342,8 +342,8 @@ function PracticeContent() {
                           bg = "#fff1f0";
                         }
                       } else if (isSel) {
-                        borderColor = "#5B47D6";
-                        bg = "#EEEAFB";
+                        borderColor = "#231c26";
+                        bg = "#fdf1d8";
                       }
 
                       return (
@@ -354,10 +354,10 @@ function PracticeContent() {
                           whileTap={!checked ? { scale: 0.99 } : undefined}
                           onClick={() => setSelectedOpt(idx)}
                           style={{ borderColor, background: bg }}
-                          className="w-full text-left px-5 py-4 rounded-xl border-2 transition-colors duration-150 flex items-center justify-between gap-4 cursor-pointer disabled:cursor-default shadow-[0_6px_18px_rgba(40,35,28,0.04)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B47D6]"
+                          className="w-full text-left px-5 py-4 rounded-xl border-2 transition-colors duration-150 flex items-center justify-between gap-4 cursor-pointer disabled:cursor-default shadow-[0_6px_18px_rgba(40,35,28,0.04)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#231c26]"
                         >
                           <div className="flex items-center gap-3.5">
-                            <span className="w-7 h-7 rounded-lg border border-[#dedbd5] bg-[#FFFCF9] text-xs font-semibold text-[#66615d] flex items-center justify-center shrink-0">
+                            <span className="w-7 h-7 rounded-lg border border-[#dedbd5] bg-[#ffffff] text-xs font-semibold text-[#66615d] flex items-center justify-center shrink-0">
                               {idx + 1}
                             </span>
                             <span className="text-[15px] font-medium text-[#1a1a1a]">{opt}</span>
@@ -399,7 +399,7 @@ function PracticeContent() {
                   type="button"
                   disabled={selectedOpt === null}
                   onClick={handleCheck}
-                  className="w-full sm:w-auto px-8 py-3 rounded-full font-semibold text-sm text-white bg-[#5B47D6] hover:bg-[#4A38BD] shadow-[0_3px_0_#4A38BD] active:translate-y-0.5 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B47D6]"
+                  className="w-full sm:w-auto px-8 py-3 rounded-full font-semibold text-sm text-white bg-[#231c26] hover:bg-[#4A38BD] shadow-[0_3px_0_#4A38BD] active:translate-y-0.5 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#231c26]"
                 >
                   Check
                 </button>
@@ -407,7 +407,7 @@ function PracticeContent() {
                 <button
                   type="button"
                   onClick={handleContinue}
-                  className="w-full sm:w-auto px-8 py-3 rounded-full font-semibold text-sm text-white transition-all cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B47D6]"
+                  className="w-full sm:w-auto px-8 py-3 rounded-full font-semibold text-sm text-white transition-all cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#231c26]"
                   style={{ background: isCorrect ? "#10B981" : "#EF4444" }}
                 >
                   Continue
@@ -422,20 +422,20 @@ function PracticeContent() {
 
   // ── FULL-SCREEN COSMIC 100-ROUND LEARNING PATH VIEW ──
   return (
-    <div className="min-h-screen w-full bg-[#FFFCF9] font-matter text-[#1a1a1a] flex flex-col" style={{ backgroundImage: "radial-gradient(circle at 92% 5%, rgba(213,226,255,.72), transparent 28%), radial-gradient(circle at 8% 82%, rgba(255,243,232,.88), transparent 25%)" }}>
+    <div className="min-h-screen w-full bg-[#ffffff] font-matter text-[#1a1a1a] flex flex-col" style={{ backgroundImage: "radial-gradient(circle at 92% 5%, rgba(213,226,255,.72), transparent 28%), radial-gradient(circle at 8% 82%, rgba(255,243,232,.88), transparent 25%)" }}>
       {/* Full-Width Sticky Top Header */}
       <div className="sticky top-0 z-30 w-full bg-white/90 backdrop-blur-xl border-b border-[#e8e6e2]">
         <div className="w-full px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="w-9 h-9 rounded-full border border-[#dedbd5] bg-white flex items-center justify-center text-[#1a1a1a] hover:border-[#5B47D6] hover:text-[#5B47D6] transition-colors"
+              className="w-9 h-9 rounded-full border border-[#dedbd5] bg-white flex items-center justify-center text-[#1a1a1a] hover:border-[#231c26] hover:text-[#231c26] transition-colors"
               aria-label="Back to Home"
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>
             <div>
-              <div className="text-[10px] font-semibold uppercase tracking-[2px] text-[#5B47D6]">
+              <div className="text-[10px] font-semibold uppercase tracking-[2px] text-[#231c26]">
                 HomeGuru Practice Path
               </div>
               <div className="font-season-mix text-lg text-[#1a1a1a] leading-tight">
@@ -445,16 +445,16 @@ function PracticeContent() {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-2.5">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold bg-[#EEEAFB] border border-[#ECE8F3] text-[#4A38BD] px-3 py-1.5 rounded-full">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold bg-[#fdf1d8] border border-[#e4e1dd] text-[#4A38BD] px-3 py-1.5 rounded-full">
               <Flame className="w-3.5 h-3.5 text-[#4A38BD]" />
               {streak} Day Streak
             </span>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold bg-[#f1f5ff] border border-[#d5e2ff] text-[#35436d] px-3 py-1.5 rounded-full">
-              <Star className="w-3.5 h-3.5 text-[#5B47D6] fill-[#5B47D6]" />
+              <Star className="w-3.5 h-3.5 text-[#231c26] fill-[#231c26]" />
               {totalXp} XP
             </span>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold bg-white border border-[#dedbd5] text-[#3c3833] px-3 py-1.5 rounded-full">
-              <Crown className="w-3.5 h-3.5 text-[#5B47D6]" />
+              <Crown className="w-3.5 h-3.5 text-[#231c26]" />
               {unlockedRound}/{TOTAL_ROUNDS}
             </span>
           </div>
@@ -467,7 +467,7 @@ function PracticeContent() {
             <select
               value={board}
               onChange={(e) => setBoard(e.target.value)}
-              className="text-xs font-medium bg-white border border-[#dedbd5] rounded-full px-3.5 py-1.5 text-[#3c3833] cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5B47D6]"
+              className="text-xs font-medium bg-white border border-[#dedbd5] rounded-full px-3.5 py-1.5 text-[#3c3833] cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#231c26]"
             >
               {Object.keys(PRACTICE_CATALOG).map((b) => (
                 <option key={b} value={b}>
@@ -484,7 +484,7 @@ function PracticeContent() {
                 setCls(nextCls);
                 setSubject(PRACTICE_CATALOG[board][nextCls][0]);
               }}
-              className="text-xs font-medium bg-white border border-[#dedbd5] rounded-full px-3.5 py-1.5 text-[#3c3833] cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5B47D6]"
+              className="text-xs font-medium bg-white border border-[#dedbd5] rounded-full px-3.5 py-1.5 text-[#3c3833] cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#231c26]"
             >
               {classesForBoard.map((c) => (
                 <option key={c} value={c}>
@@ -497,7 +497,7 @@ function PracticeContent() {
             <select
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              className="text-xs font-semibold bg-[#EEEAFB] border border-[#ECE8F3] rounded-full px-3.5 py-1.5 text-[#4A38BD] cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5B47D6]"
+              className="text-xs font-semibold bg-[#fdf1d8] border border-[#e4e1dd] rounded-full px-3.5 py-1.5 text-[#4A38BD] cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#231c26]"
             >
               {Array.from(new Set([subject, ...subjectsForClass])).map((s) => (
                 <option key={s} value={s}>
@@ -517,10 +517,10 @@ function PracticeContent() {
                   key={u.unitNumber}
                   type="button"
                   onClick={() => setSelectedUnitNum(u.unitNumber)}
-                  className="px-3 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer shrink-0 border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B47D6]"
+                  className="px-3 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer shrink-0 border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#231c26]"
                   style={{
                     background: isSelected
-                      ? "linear-gradient(90deg, #7362E0, #5B47D6)"
+                      ? "linear-gradient(90deg, #d9911e, #231c26)"
                       : isUnitUnlocked
                       ? "#ffffff"
                       : "#f5f4f1",
@@ -551,7 +551,7 @@ function PracticeContent() {
             <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4A38BD]">Recommended next</p>
             <p className="mt-2 font-season-mix text-2xl text-[#1a1a1a]">Round {unlockedRound}</p>
             <p className="mt-1 text-sm text-[#66615d]">Five questions · continue your {subject} path</p>
-            <button type="button" onClick={() => startRound(unlockedRound)} className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-[#5B47D6] px-5 py-3 text-sm font-semibold text-white shadow-[0_3px_0_#4A38BD] transition hover:bg-[#4A38BD] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B47D6]">Continue Round {unlockedRound}</button>
+            <button type="button" onClick={() => startRound(unlockedRound)} className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-[#231c26] px-5 py-3 text-sm font-semibold text-white shadow-[0_3px_0_#4A38BD] transition hover:bg-[#4A38BD] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#231c26]">Continue Round {unlockedRound}</button>
           </aside>
         </section>
         <div className="mt-8">
@@ -570,7 +570,7 @@ function PracticeContent() {
 
 export default function PracticePage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FFFCF9]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#ffffff]" />}>
       <PracticeContent />
     </Suspense>
   );

@@ -63,12 +63,12 @@ export default function FocusInsightsModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl rounded-3xl p-6 bg-white text-[#1F1B2E] shadow-2xl border border-[#ECE8F3] max-h-[90vh] overflow-y-auto"
+        className="w-full max-w-2xl rounded-3xl p-6 bg-white text-[#231c26] shadow-2xl border border-[#e4e1dd] max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-[#5B47D6]" />
+            <BarChart3 className="w-5 h-5 text-[#231c26]" />
             <h2
               className="text-xl m-0 font-normal"
               style={{ fontFamily: "'Season Mix', Georgia, serif" }}
@@ -80,7 +80,7 @@ export default function FocusInsightsModal({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="p-2 rounded-full bg-[#F4F4F5] border-0 cursor-pointer text-[#6B6880]"
+            className="p-2 rounded-full bg-[#F4F4F5] border-0 cursor-pointer text-[#5d5562]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -90,12 +90,12 @@ export default function FocusInsightsModal({
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-5">
           {[
             {
-              icon: <Clock className="w-4 h-4 text-[#5B47D6]" />,
+              icon: <Clock className="w-4 h-4 text-[#231c26]" />,
               value: `${stats.totalMinutes}m`,
               label: "Focus Time",
             },
             {
-              icon: <Flame className="w-4 h-4 text-[#5B47D6]" />,
+              icon: <Flame className="w-4 h-4 text-[#231c26]" />,
               value: `${stats.sessionsCompleted}`,
               label: "Sessions",
             },
@@ -112,16 +112,16 @@ export default function FocusInsightsModal({
           ].map((c) => (
             <div
               key={c.label}
-              className="p-3 rounded-2xl bg-[#FFFCF9] border border-[#ECE8F3]"
+              className="p-3 rounded-2xl bg-[#ffffff] border border-[#e4e1dd]"
             >
               <div className="mb-1.5">{c.icon}</div>
               <p
-                className="text-xl m-0 text-[#1F1B2E]"
+                className="text-xl m-0 text-[#231c26]"
                 style={{ fontFamily: "'Season Mix', Georgia, serif" }}
               >
                 {c.value}
               </p>
-              <p className="text-[11px] text-[#6B6880] m-0">{c.label}</p>
+              <p className="text-[11px] text-[#5d5562] m-0">{c.label}</p>
             </div>
           ))}
         </div>
@@ -133,8 +133,8 @@ export default function FocusInsightsModal({
             onClick={() => setTab("graph")}
             className="px-4 py-1.5 rounded-full text-xs font-semibold border-0 cursor-pointer"
             style={{
-              background: tab === "graph" ? "#1F1B2E" : "transparent",
-              color: tab === "graph" ? "#fff" : "#6B6880",
+              background: tab === "graph" ? "#231c26" : "transparent",
+              color: tab === "graph" ? "#fff" : "#5d5562",
             }}
           >
             7-Day Focus Graph
@@ -144,8 +144,8 @@ export default function FocusInsightsModal({
             onClick={() => setTab("leaderboard")}
             className="px-4 py-1.5 rounded-full text-xs font-semibold border-0 cursor-pointer"
             style={{
-              background: tab === "leaderboard" ? "#1F1B2E" : "transparent",
-              color: tab === "leaderboard" ? "#fff" : "#6B6880",
+              background: tab === "leaderboard" ? "#231c26" : "transparent",
+              color: tab === "leaderboard" ? "#fff" : "#5d5562",
             }}
           >
             Study Leaderboard
@@ -153,12 +153,12 @@ export default function FocusInsightsModal({
         </div>
 
         {tab === "graph" ? (
-          <div className="bg-[#FFFCF9] border border-[#ECE8F3] rounded-2xl p-4">
+          <div className="bg-[#ffffff] border border-[#e4e1dd] rounded-2xl p-4">
             <div className="flex items-center justify-between mb-3">
-              <p className="text-xs font-semibold text-[#6B6880] m-0">
+              <p className="text-xs font-semibold text-[#5d5562] m-0">
                 Minutes Focused (Last 7 Days)
               </p>
-              <span className="text-[11px] text-[#5B47D6] font-medium">
+              <span className="text-[11px] text-[#231c26] font-medium">
                 Daily Goal: {dailyGoalMinutes}m
               </span>
             </div>
@@ -166,7 +166,7 @@ export default function FocusInsightsModal({
             <div className="relative h-48 flex items-end justify-between gap-2 pt-6 pb-2 px-2">
               {/* Dashed Goal Line */}
               <div
-                className="absolute left-2 right-2 border-t border-dashed border-[#5B47D6]/50 pointer-events-none"
+                className="absolute left-2 right-2 border-t border-dashed border-[#231c26]/50 pointer-events-none"
                 style={{
                   bottom: `${Math.min(92, (dailyGoalMinutes / maxVal) * 100 * 0.78 + 14)}%`,
                 }}
@@ -183,7 +183,7 @@ export default function FocusInsightsModal({
                     onMouseLeave={() => setHoverIdx(null)}
                   >
                     {hoverIdx === idx && (
-                      <div className="absolute -top-1 bg-[#1F1B2E] text-white text-[10px] px-2 py-0.5 rounded-md whitespace-nowrap z-10">
+                      <div className="absolute -top-1 bg-[#231c26] text-white text-[10px] px-2 py-0.5 rounded-md whitespace-nowrap z-10">
                         {day.mins} min
                       </div>
                     )}
@@ -193,16 +193,16 @@ export default function FocusInsightsModal({
                         style={{
                           height: `${heightPct}%`,
                           background: isToday
-                            ? "linear-gradient(180deg, #5B47D6 0%, #7362E0 100%)"
+                            ? "linear-gradient(180deg, #231c26 0%, #d9911e 100%)"
                             : day.mins > 0
                             ? "#D9D3F8"
-                            : "#E2E8F0",
+                            : "#e4e1dd",
                         }}
                       />
                     </div>
                     <span
                       className={`text-[11px] ${
-                        isToday ? "font-bold text-[#5B47D6]" : "text-[#6B6880]"
+                        isToday ? "font-bold text-[#231c26]" : "text-[#5d5562]"
                       }`}
                     >
                       {day.label}
@@ -219,10 +219,10 @@ export default function FocusInsightsModal({
                 key={entry.name}
                 className="flex items-center justify-between px-4 py-3 rounded-2xl"
                 style={{
-                  background: entry.isYou ? "#EEEAFB" : "#FFFCF9",
+                  background: entry.isYou ? "#fdf1d8" : "#ffffff",
                   border: entry.isYou
-                    ? "1.5px solid #5B47D6"
-                    : "1px solid #ECE8F3",
+                    ? "1.5px solid #231c26"
+                    : "1px solid #e4e1dd",
                 }}
               >
                 <div className="flex items-center gap-3">
@@ -235,32 +235,32 @@ export default function FocusInsightsModal({
                           : idx === 1
                           ? "#F1F5F9"
                           : idx === 2
-                          ? "#EEEAFB"
+                          ? "#fdf1d8"
                           : "#F4F4F5",
                       color:
                         idx === 0
                           ? "#B45309"
                           : idx === 1
-                          ? "#475569"
+                          ? "#5d5562"
                           : idx === 2
                           ? "#4A38BD"
-                          : "#6B6880",
+                          : "#5d5562",
                     }}
                   >
                     #{idx + 1}
                   </span>
                   <div>
-                    <p className="text-sm font-semibold text-[#1F1B2E] m-0">
+                    <p className="text-sm font-semibold text-[#231c26] m-0">
                       {entry.name}
                     </p>
-                    <p className="text-[11.5px] text-[#6B6880] m-0">{entry.tag}</p>
+                    <p className="text-[11.5px] text-[#5d5562] m-0">{entry.tag}</p>
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="text-sm font-bold text-[#1F1B2E] m-0">
+                  <p className="text-sm font-bold text-[#231c26] m-0">
                     {Math.floor(entry.minutes / 60)}h {entry.minutes % 60}m
                   </p>
-                  <p className="text-[11px] text-[#5B47D6] m-0">
+                  <p className="text-[11px] text-[#231c26] m-0">
                     🔥 {entry.streak}d streak
                   </p>
                 </div>
@@ -270,7 +270,7 @@ export default function FocusInsightsModal({
         )}
 
         <div className="flex justify-between items-center pt-4 mt-4 border-t border-[#F1F5F9]">
-          <p className="text-xs text-[#94A3B8] m-0">
+          <p className="text-xs text-[#8c8591] m-0">
             Progress updates automatically after each completed focus session.
           </p>
           <button

@@ -14,7 +14,7 @@ const FEATURE_CARDS = [
     title: "Guru AI Predictive Testing",
     titleNode: (
       <>
-        <span style={{ color: "#5B47D6" }}>Guru AI</span> Predictive Testing
+        <span style={{ color: "#231c26" }}>Guru AI</span> Predictive Testing
       </>
     ),
     desc: "Powered by 96B parameter LLM built for education. Predicts exam patterns, generates adaptive micro-quizzes, and aligns practice with JEE, NEET, CLAT, and more.",
@@ -51,8 +51,8 @@ export default function WhyHomeGuruSection() {
     <div className="flex flex-col items-center gap-8 md:gap-12">
       <div className="flex flex-col items-center text-center gap-4 w-full max-w-2xl">
         <h2 className="font-season-mix text-4xl md:text-[52px] leading-[1.1] tracking-tight text-[#111]">
-          Save <span style={{ color: "#5B47D6" }}>hours</span>,
-          <br className="hidden sm:block" /> learn <span style={{ color: "#1F1B2E" }}>smarter</span>.
+          Save <span style={{ color: "#231c26" }}>hours</span>,
+          <br className="hidden sm:block" /> learn <span style={{ color: "#231c26" }}>smarter</span>.
         </h2>
         <p className="font-matter text-[#888] text-base md:text-lg leading-relaxed">
           From key takeaways to specific questions, we&apos;ve got you covered.
@@ -63,8 +63,8 @@ export default function WhyHomeGuruSection() {
         className="w-full overflow-hidden transition-shadow duration-500 hover:shadow-[0_8px_40px_rgba(0,0,0,0.08)]"
         style={{
           borderRadius: "36px",
-          border: "1px solid #ECE8F3",
-          background: "#FFFCF9",
+          border: "1px solid #e4e1dd",
+          background: "#ffffff",
         }}
       >
         <div className="grid grid-cols-1 md:grid-cols-2" style={{ minHeight: "520px" }}>
@@ -74,7 +74,7 @@ export default function WhyHomeGuruSection() {
                 className="inline-flex items-center gap-1.5 w-fit px-3.5 py-2 rounded-full text-xs font-bold font-matter uppercase tracking-widest"
                 style={{
                   background: "rgba(91, 71, 214,0.08)",
-                  color: "#5B47D6",
+                  color: "#231c26",
                   border: "1px solid rgba(91, 71, 214,0.15)",
                   boxShadow: "0 1px 4px rgba(91, 71, 214,0.06)",
                 }}
@@ -151,7 +151,7 @@ export default function WhyHomeGuruSection() {
             key={idx}
             style={{
               background: "#fff",
-              border: "1px solid #ECE8F3",
+              border: "1px solid #e4e1dd",
               borderRadius: "24px",
               padding: "28px",
               display: "flex",
@@ -167,7 +167,7 @@ export default function WhyHomeGuruSection() {
             onMouseLeave={(e) => {
               e.currentTarget.style.boxShadow = "none";
               e.currentTarget.style.transform = "translateY(0)";
-              e.currentTarget.style.borderColor = "#ECE8F3";
+              e.currentTarget.style.borderColor = "#e4e1dd";
             }}
           >
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>

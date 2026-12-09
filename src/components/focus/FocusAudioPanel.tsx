@@ -131,7 +131,7 @@ export default function FocusAudioPanel({
                 background: isSelected
                   ? theme.isDark
                     ? "rgba(91, 71, 214,0.18)"
-                    : "#EEEAFB"
+                    : "#fdf1d8"
                   : theme.isDark
                   ? "rgba(255,255,255,0.04)"
                   : "rgba(0,0,0,0.03)",
@@ -171,7 +171,7 @@ export default function FocusAudioPanel({
             value={musicVolume}
             onChange={(e) => onChangeMusicVolume(parseFloat(e.target.value))}
             aria-label="Music volume"
-            className="w-full accent-[#5B47D6] cursor-pointer"
+            className="w-full accent-[#231c26] cursor-pointer"
           />
           <span className="text-xs w-9 text-right" style={{ color: theme.textMuted }}>
             {Math.round(musicVolume * 100)}%
@@ -195,7 +195,7 @@ export default function FocusAudioPanel({
               background: s.enabled
                 ? theme.isDark
                   ? "rgba(91, 71, 214,0.14)"
-                  : "#EEEAFB"
+                  : "#fdf1d8"
                 : theme.isDark
                 ? "rgba(255,255,255,0.04)"
                 : "rgba(0,0,0,0.03)",
@@ -232,7 +232,7 @@ export default function FocusAudioPanel({
                   onChangeSoundscapeVolume(s.id, parseFloat(e.target.value))
                 }
                 aria-label={`${s.label} volume`}
-                className="w-full accent-[#5B47D6] cursor-pointer h-1.5"
+                className="w-full accent-[#231c26] cursor-pointer h-1.5"
               />
             )}
           </div>

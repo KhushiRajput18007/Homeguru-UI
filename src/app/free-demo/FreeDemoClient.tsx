@@ -57,18 +57,18 @@ export default function FreeDemoClient() {
   };
 
   return (
-    <main style={{ fontFamily: "Matter, sans-serif", background: "#FFFCF9", minHeight: "100vh" }}>
+    <main style={{ fontFamily: "Matter, sans-serif", background: "#ffffff", minHeight: "100vh" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "112px 20px 0" }}>
         <nav
           style={{
             fontSize: 12,
-            color: "#BDBDBD",
+            color: "#8c8591",
             display: "flex",
             alignItems: "center",
             gap: 6,
           }}
         >
-          <a href="/" style={{ color: "#BDBDBD", textDecoration: "none" }}>
+          <a href="/" style={{ color: "#8c8591", textDecoration: "none" }}>
             Home
           </a>
           <span>/</span>
@@ -80,7 +80,7 @@ export default function FreeDemoClient() {
       <section
         style={{
           background: "#fff",
-          borderBottom: "1px solid #ECE8F3",
+          borderBottom: "1px solid #e4e1dd",
           padding: "40px 20px 48px",
           marginTop: 12,
         }}
@@ -100,15 +100,15 @@ export default function FreeDemoClient() {
               style={{
                 fontFamily: "'Season Mix', Georgia, serif",
                 fontSize: "clamp(28px, 4vw, 46px)",
-                color: "#1F1B2E",
+                color: "#231c26",
                 margin: 0,
                 fontWeight: 400,
                 lineHeight: 1.12,
               }}
             >
-              Book Your <span style={{ color: "#5B47D6" }}>Free Demo</span> Class
+              Book Your <span style={{ color: "#231c26" }}>Free Demo</span> Class
             </h1>
-            <p style={{ fontSize: 15, color: "#6B6880", margin: 0, lineHeight: 1.75 }}>
+            <p style={{ fontSize: 15, color: "#5d5562", margin: 0, lineHeight: 1.75 }}>
               Live 1-on-1 session with a verified tutor. No credit card. No commitment. Just
               learning.
             </p>
@@ -128,7 +128,7 @@ export default function FreeDemoClient() {
                     fontWeight: 500,
                     color: "#334155",
                     background: "#F8FAFC",
-                    border: "1px solid #E2E8F0",
+                    border: "1px solid #e4e1dd",
                     padding: "6px 12px",
                     borderRadius: 999,
                   }}
@@ -141,8 +141,8 @@ export default function FreeDemoClient() {
 
           <div
             style={{
-              background: "#FFFCF9",
-              border: "1px solid #ECE8F3",
+              background: "#ffffff",
+              border: "1px solid #e4e1dd",
               borderRadius: 20,
               padding: "26px 24px",
             }}
@@ -154,8 +154,8 @@ export default function FreeDemoClient() {
                     width: 48,
                     height: 48,
                     borderRadius: "50%",
-                    background: "#EEEAFB",
-                    color: "#5B47D6",
+                    background: "#fdf1d8",
+                    color: "#231c26",
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -170,13 +170,13 @@ export default function FreeDemoClient() {
                   style={{
                     fontFamily: "'Season Mix', Georgia, serif",
                     fontSize: 22,
-                    color: "#1F1B2E",
+                    color: "#231c26",
                     margin: "0 0 8px",
                   }}
                 >
                   Demo Request Received!
                 </h2>
-                <p style={{ fontSize: 13.5, color: "#6B6880", margin: "0 0 18px", lineHeight: 1.6 }}>
+                <p style={{ fontSize: 13.5, color: "#5d5562", margin: "0 0 18px", lineHeight: 1.6 }}>
                   We are matching you with a verified <strong>{subject}</strong> tutor for{" "}
                   <strong>{grade}</strong>. Our team will reach out on <strong>{phone}</strong>{" "}
                   shortly.
@@ -185,7 +185,7 @@ export default function FreeDemoClient() {
                   href={`/find-tutor?q=${encodeURIComponent(subject)}`}
                   style={{
                     display: "inline-block",
-                    background: "#5B47D6",
+                    background: "#231c26",
                     color: "#fff",
                     padding: "11px 22px",
                     borderRadius: 999,
@@ -199,7 +199,7 @@ export default function FreeDemoClient() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                <p style={{ fontSize: 16, fontWeight: 600, color: "#1F1B2E", margin: 0 }}>
+                <p style={{ fontSize: 16, fontWeight: 600, color: "#231c26", margin: 0 }}>
                   Schedule Your Free Trial
                 </p>
                 <input
@@ -211,7 +211,7 @@ export default function FreeDemoClient() {
                   style={{
                     padding: "11px 14px",
                     borderRadius: 12,
-                    border: "1px solid #E2E8F0",
+                    border: "1px solid #e4e1dd",
                     background: "#fff",
                     fontSize: 14,
                     outline: "none",
@@ -226,7 +226,7 @@ export default function FreeDemoClient() {
                   style={{
                     padding: "11px 14px",
                     borderRadius: 12,
-                    border: "1px solid #E2E8F0",
+                    border: "1px solid #e4e1dd",
                     background: "#fff",
                     fontSize: 14,
                     outline: "none",
@@ -239,7 +239,7 @@ export default function FreeDemoClient() {
                     style={{
                       padding: "11px 12px",
                       borderRadius: 12,
-                      border: "1px solid #E2E8F0",
+                      border: "1px solid #e4e1dd",
                       background: "#fff",
                       fontSize: 14,
                     }}
@@ -256,7 +256,7 @@ export default function FreeDemoClient() {
                     style={{
                       padding: "11px 12px",
                       borderRadius: 12,
-                      border: "1px solid #E2E8F0",
+                      border: "1px solid #e4e1dd",
                       background: "#fff",
                       fontSize: 14,
                     }}
@@ -280,7 +280,7 @@ export default function FreeDemoClient() {
                 <button
                   type="submit"
                   style={{
-                    background: "#5B47D6",
+                    background: "#231c26",
                     color: "#fff",
                     border: "none",
                     borderRadius: 999,
@@ -314,7 +314,7 @@ export default function FreeDemoClient() {
             style={{
               fontFamily: "'Season Mix', Georgia, serif",
               fontSize: "clamp(20px, 3vw, 28px)",
-              color: "#1F1B2E",
+              color: "#231c26",
               margin: "0 0 20px",
               fontWeight: 400,
             }}
@@ -328,7 +328,7 @@ export default function FreeDemoClient() {
                 href={`/subjects/${subj.toLowerCase().replace(/\s+/g, "-")}`}
                 style={{
                   background: "#fff",
-                  border: "1px solid #ECE8F3",
+                  border: "1px solid #e4e1dd",
                   borderRadius: 999,
                   padding: "9px 16px",
                   fontSize: 13,
@@ -349,7 +349,7 @@ export default function FreeDemoClient() {
             style={{
               fontFamily: "'Season Mix', Georgia, serif",
               fontSize: "clamp(20px, 3vw, 28px)",
-              color: "#1F1B2E",
+              color: "#231c26",
               margin: "0 0 20px",
               fontWeight: 400,
             }}
@@ -368,7 +368,7 @@ export default function FreeDemoClient() {
                 key={st.num}
                 style={{
                   background: "#fff",
-                  border: "1px solid #ECE8F3",
+                  border: "1px solid #e4e1dd",
                   borderRadius: 16,
                   padding: "22px 20px",
                 }}
@@ -378,7 +378,7 @@ export default function FreeDemoClient() {
                     width: 30,
                     height: 30,
                     borderRadius: "50%",
-                    background: "#5B47D6",
+                    background: "#231c26",
                     color: "#fff",
                     fontSize: 13,
                     fontWeight: 700,
@@ -390,10 +390,10 @@ export default function FreeDemoClient() {
                 >
                   {st.num}
                 </div>
-                <p style={{ fontSize: 15, fontWeight: 600, color: "#1F1B2E", margin: "0 0 6px" }}>
+                <p style={{ fontSize: 15, fontWeight: 600, color: "#231c26", margin: "0 0 6px" }}>
                   {st.title}
                 </p>
-                <p style={{ fontSize: 13, color: "#6B6880", margin: 0, lineHeight: 1.65 }}>
+                <p style={{ fontSize: 13, color: "#5d5562", margin: 0, lineHeight: 1.65 }}>
                   {st.desc}
                 </p>
               </div>
@@ -407,7 +407,7 @@ export default function FreeDemoClient() {
             style={{
               fontFamily: "'Season Mix', Georgia, serif",
               fontSize: "clamp(20px, 3vw, 28px)",
-              color: "#1F1B2E",
+              color: "#231c26",
               margin: "0 0 20px",
               fontWeight: 400,
             }}
@@ -420,15 +420,15 @@ export default function FreeDemoClient() {
                 key={faq.q}
                 style={{
                   background: "#fff",
-                  border: "1px solid #ECE8F3",
+                  border: "1px solid #e4e1dd",
                   borderRadius: 16,
                   padding: "20px 22px",
                 }}
               >
-                <p style={{ fontSize: 15, fontWeight: 600, color: "#1F1B2E", margin: "0 0 6px" }}>
+                <p style={{ fontSize: 15, fontWeight: 600, color: "#231c26", margin: "0 0 6px" }}>
                   {faq.q}
                 </p>
-                <p style={{ fontSize: 13.5, color: "#6B6880", margin: 0, lineHeight: 1.7 }}>
+                <p style={{ fontSize: 13.5, color: "#5d5562", margin: 0, lineHeight: 1.7 }}>
                   {faq.a}
                 </p>
               </div>

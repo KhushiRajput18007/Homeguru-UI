@@ -141,7 +141,7 @@ export default function FocusTimerWorkspace() {
     ? {
         ...activeTheme,
         isDark: true,
-        textPrimary: "#FFFCF9",
+        textPrimary: "#ffffff",
         textMuted: "#E4E4E7",
         cardBg: "rgba(18, 18, 24, 0.62)",
         cardBorder: "rgba(255,255,255,0.16)",
@@ -292,13 +292,13 @@ export default function FocusTimerWorkspace() {
     if (canvas) {
       const ctx = canvas.getContext("2d");
       if (ctx) {
-        ctx.fillStyle = "#1F1B2E";
+        ctx.fillStyle = "#231c26";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = "#5B47D6";
+        ctx.fillStyle = "#231c26";
         ctx.font = "600 18px sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(phaseLabel.toUpperCase(), canvas.width / 2, 54);
-        ctx.fillStyle = "#FFFCF9";
+        ctx.fillStyle = "#ffffff";
         ctx.font = "700 64px sans-serif";
         ctx.fillText(displayTime, canvas.width / 2, 132);
       }
@@ -505,7 +505,7 @@ export default function FocusTimerWorkspace() {
             border: "1px solid rgba(255, 255, 255, 0.55)",
             backdropFilter: "blur(18px)",
             WebkitBackdropFilter: "blur(18px)",
-            color: "#1F1B2E",
+            color: "#231c26",
           }}
         >
           <ArrowLeft className="w-4 h-4 shrink-0" />
@@ -579,7 +579,7 @@ export default function FocusTimerWorkspace() {
                         background: active
                           ? effectiveTheme.isDark
                             ? "rgba(91, 71, 214,0.18)"
-                            : "#EEEAFB"
+                            : "#fdf1d8"
                           : "transparent",
                         color: effectiveTheme.textPrimary,
                       }}
@@ -802,7 +802,7 @@ export default function FocusTimerWorkspace() {
               style={{
                 background: effectiveTheme.isDark
                   ? "rgba(91, 71, 214,0.18)"
-                  : "#EEEAFB",
+                  : "#fdf1d8",
                 border: `1px solid ${effectiveTheme.cardBorder}`,
                 color: effectiveTheme.textPrimary,
               }}

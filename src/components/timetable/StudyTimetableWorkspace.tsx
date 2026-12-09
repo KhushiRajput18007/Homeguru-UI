@@ -42,7 +42,7 @@ import {
 } from "lucide-react";
 
 const STUDY_SUBJECTS = {
-  maths: { label: "Maths & Science", color: "#F97316", code: "MS" },
+  maths: { label: "Maths & Science", color: "#d9911e", code: "MS" },
   languages: { label: "Languages", color: "#0EA5E9", code: "LG" },
   exam: { label: "Exam & PYQs", color: "#EA580C", code: "EX" },
   coding: { label: "Coding & Music", color: "#10B981", code: "CM" },
@@ -292,7 +292,7 @@ export default function StudyTimetableWorkspace() {
       <main
         style={{
           fontFamily: "Matter, sans-serif",
-          background: "#FFFCF9",
+          background: "#ffffff",
           minHeight: "100vh",
           padding: "108px 16px 64px",
         }}
@@ -302,7 +302,7 @@ export default function StudyTimetableWorkspace() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 px-1">
             <div>
               <div className="inline-flex items-center gap-2 mb-2">
-                <span className="w-6 h-6 rounded-full bg-[#EEEAFB] border border-[#ECE8F3] flex items-center justify-center text-[#5B47D6]">
+                <span className="w-6 h-6 rounded-full bg-[#fdf1d8] border border-[#e4e1dd] flex items-center justify-center text-[#231c26]">
                   <CalendarDays className="w-3.5 h-3.5" />
                 </span>
                 <span className="text-[11px] font-semibold tracking-[2.5px] uppercase text-[#666]">
@@ -313,27 +313,27 @@ export default function StudyTimetableWorkspace() {
                 style={{
                   fontFamily: "'Season Mix', Georgia, serif",
                   fontSize: "clamp(26px, 3.6vw, 40px)",
-                  color: "#1F1B2E",
+                  color: "#231c26",
                   margin: 0,
                   fontWeight: 400,
                   lineHeight: 1.12,
                 }}
               >
-                Your Weekly <span style={{ color: "#5B47D6" }}>Study Timetable</span>
+                Your Weekly <span style={{ color: "#231c26" }}>Study Timetable</span>
               </h1>
             </div>
 
             <div className="flex items-center gap-2.5">
               <a
                 href="/focus-time"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#ECE8F3] text-xs font-semibold text-[#1F1B2E] no-underline hover:bg-[#FFFCF9]"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#e4e1dd] text-xs font-semibold text-[#231c26] no-underline hover:bg-[#ffffff]"
               >
-                <Timer className="w-3.5 h-3.5 text-[#5B47D6]" />
+                <Timer className="w-3.5 h-3.5 text-[#231c26]" />
                 Focus Studio
               </a>
               <a
                 href="/find-tutor"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#5B47D6] text-white text-xs font-semibold no-underline"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#231c26] text-white text-xs font-semibold no-underline"
               >
                 <GraduationCap className="w-3.5 h-3.5" />
                 Book 1-on-1 Tutor
@@ -375,22 +375,22 @@ export default function StudyTimetableWorkspace() {
             ].map((kpi) => (
               <div
                 key={kpi.label}
-                className="rounded-2xl bg-white border border-[#ECE8F3] px-4 py-3.5"
+                className="rounded-2xl bg-white border border-[#e4e1dd] px-4 py-3.5"
               >
-                <p className="text-xs font-medium text-[#6B6880] m-0">
+                <p className="text-xs font-medium text-[#5d5562] m-0">
                   {kpi.label}
                 </p>
-                <p className="text-[11px] text-[#94A3B8] m-0 mt-0.5">
+                <p className="text-[11px] text-[#8c8591] m-0 mt-0.5">
                   {kpi.sub}
                 </p>
                 <div className="flex items-baseline justify-between mt-2">
                   <span
-                    className="text-2xl text-[#1F1B2E]"
+                    className="text-2xl text-[#231c26]"
                     style={{ fontFamily: "'Season Mix', Georgia, serif" }}
                   >
                     {kpi.value}
                   </span>
-                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#EEEAFB] text-[#5B47D6]">
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#fdf1d8] text-[#231c26]">
                     {kpi.badge}
                   </span>
                 </div>
@@ -399,7 +399,7 @@ export default function StudyTimetableWorkspace() {
           </div>
 
           {/* ReUI EventCalendar Card */}
-          <Card className="w-full py-0 border-[#ECE8F3] shadow-[0_12px_40px_rgba(0,0,0,0.04)] overflow-hidden">
+          <Card className="w-full py-0 border-[#e4e1dd] shadow-[0_12px_40px_rgba(0,0,0,0.04)] overflow-hidden">
             <CardContent className="p-0">
               <EventCalendar
                 defaultEvents={initialEvents}
@@ -430,7 +430,7 @@ export default function StudyTimetableWorkspace() {
                     <Button
                       size="sm"
                       onClick={addQuickSession}
-                      className="bg-[#5B47D6] hover:bg-[#4A38BD] text-white"
+                      className="bg-[#231c26] hover:bg-[#4A38BD] text-white"
                     >
                       <PlusIcon className="size-4" aria-hidden="true" />
                       New study session
@@ -439,7 +439,7 @@ export default function StudyTimetableWorkspace() {
                 </div>
                 <EventCalendarContent />
               </EventCalendar>
-              <p className="text-muted-foreground border-t px-4 py-3 text-xs m-0 bg-[#FFFCF9]">
+              <p className="text-muted-foreground border-t px-4 py-3 text-xs m-0 bg-[#ffffff]">
                 Drag across any open time slot to schedule a study session, or drag &amp; resize
                 existing blocks to reschedule. Overlapping slots are automatically blocked.
               </p>
@@ -455,10 +455,10 @@ export default function StudyTimetableWorkspace() {
             onClick={() => setEditor(null)}
           >
             <div
-              className="w-full max-w-[400px] rounded-2xl bg-white shadow-2xl border border-[#ECE8F3] overflow-hidden"
+              className="w-full max-w-[400px] rounded-2xl bg-white shadow-2xl border border-[#e4e1dd] overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="bg-[#5B47D6] text-white px-4 py-2.5 flex items-center justify-between">
+              <div className="bg-[#231c26] text-white px-4 py-2.5 flex items-center justify-between">
                 <span className="text-xs font-semibold">
                   {editor.id ? "Edit Study Session" : "New Study Session"}
                 </span>
@@ -473,7 +473,7 @@ export default function StudyTimetableWorkspace() {
 
               <form onSubmit={handleSaveSession} className="p-4 flex flex-col gap-3">
                 <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#F4F4F5]">
-                  <BookOpen className="w-4 h-4 text-[#94A3B8] shrink-0" />
+                  <BookOpen className="w-4 h-4 text-[#8c8591] shrink-0" />
                   <input
                     type="text"
                     required
@@ -483,13 +483,13 @@ export default function StudyTimetableWorkspace() {
                     onChange={(e) =>
                       setEditor({ ...editor, subject: e.target.value })
                     }
-                    className="w-full text-sm font-semibold text-[#1F1B2E] border-0 outline-none bg-transparent"
+                    className="w-full text-sm font-semibold text-[#231c26] border-0 outline-none bg-transparent"
                   />
                 </div>
 
-                <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#F4F4F5] text-xs text-[#6B6880]">
+                <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#F4F4F5] text-xs text-[#5d5562]">
                   <span className="inline-flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-[#94A3B8]" />
+                    <Clock className="w-4 h-4 text-[#8c8591]" />
                     {format(editor.start, "EEE, MMM d • h:mm a")} →{" "}
                     {format(editor.end, "h:mm a")}
                   </span>
@@ -500,7 +500,7 @@ export default function StudyTimetableWorkspace() {
                       onChange={(e) =>
                         setEditor({ ...editor, isTutorSession: e.target.checked })
                       }
-                      className="accent-[#5B47D6]"
+                      className="accent-[#231c26]"
                     />
                     1-on-1 Tutor
                   </label>
@@ -531,8 +531,8 @@ export default function StudyTimetableWorkspace() {
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border cursor-pointer"
                       style={{
                         background: editor.done ? "#ECFDF5" : "#fff",
-                        borderColor: editor.done ? "#10B981" : "#ECE8F3",
-                        color: editor.done ? "#047857" : "#6B6880",
+                        borderColor: editor.done ? "#10B981" : "#e4e1dd",
+                        color: editor.done ? "#047857" : "#5d5562",
                       }}
                     >
                       <Check className="w-3 h-3" />
@@ -542,7 +542,7 @@ export default function StudyTimetableWorkspace() {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <FileText className="w-4 h-4 text-[#94A3B8] shrink-0 mt-1" />
+                  <FileText className="w-4 h-4 text-[#8c8591] shrink-0 mt-1" />
                   <textarea
                     rows={2}
                     placeholder="Topic or goal (e.g., Quadratic Equations + 15 NCERT problems)"
@@ -568,7 +568,7 @@ export default function StudyTimetableWorkspace() {
                     )}
                     <a
                       href="/focus-time"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#5B47D6] no-underline px-2 py-1"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#231c26] no-underline px-2 py-1"
                     >
                       <Timer className="w-3.5 h-3.5" />
                       Start Focus
@@ -576,7 +576,7 @@ export default function StudyTimetableWorkspace() {
                   </div>
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-lg bg-[#5B47D6] hover:bg-[#4A38BD] text-white text-xs font-semibold border-0 cursor-pointer"
+                    className="px-4 py-2 rounded-lg bg-[#231c26] hover:bg-[#4A38BD] text-white text-xs font-semibold border-0 cursor-pointer"
                   >
                     Save session
                   </button>
