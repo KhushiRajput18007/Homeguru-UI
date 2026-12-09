@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import MirroredPage from "@/components/MirroredPage";
-import { fetchMirroredPage } from "@/lib/liveMirror";
+import PageShell from "@/components/PageShell";
+import BlogsClient from "./BlogsClient";
 
-export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Blog — Learning Tips & Study Guides | HomeGuru",
+  description: "Practical strategies for students, parents, and lifelong learners from HomeGuru.",
+};
 
-export async function generateMetadata(): Promise<Metadata> {
-  const data = await fetchMirroredPage("/blogs");
-  return { title: data?.title || "HomeGuru Blog", description: data?.description };
-}
-
-export default async function BlogsPage() {
-  const data = await fetchMirroredPage("/blogs");
-  if (!data) notFound();
-  return <MirroredPage data={data} />;
+export default function BlogsPage() {
+  return (
+    <PageShell>
+      <BlogsClient />
+    </PageShell>
+  );
 }

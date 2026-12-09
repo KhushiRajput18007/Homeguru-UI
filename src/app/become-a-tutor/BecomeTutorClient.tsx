@@ -12,12 +12,24 @@ const BENEFITS = [
 ];
 
 const STEPS = [
-  "Step 1: Sign up and create your tutor profile with your qualifications and subjects",
-  "Step 2: Upload your ID and educational certificates for verification",
-  "Step 3: Pass a short teaching demo evaluation",
-  "Step 4: Pay the one-time ₹599 listing fee (valid 365 days)",
-  "Step 5: Go live and start receiving student booking requests",
+  { n: "01", text: "Sign up and create your tutor profile with your qualifications and subjects" },
+  { n: "02", text: "Upload your ID and educational certificates for verification" },
+  { n: "03", text: "Pass a short teaching demo evaluation" },
+  { n: "04", text: "Pay the one-time ₹599 listing fee (valid 365 days)" },
+  { n: "05", text: "Go live and start receiving student booking requests" },
 ];
+
+const inputStyle: React.CSSProperties = {
+  padding: "11px 14px",
+  borderRadius: 10,
+  border: "1px solid var(--pl-line)",
+  fontSize: "0.9375rem",
+  fontFamily: "Matter, sans-serif",
+  color: "var(--pl-ink)",
+  background: "var(--pl-paper)",
+  outline: "none",
+  width: "100%",
+};
 
 export default function BecomeTutorClient() {
   const [name, setName] = useState("");
@@ -40,10 +52,10 @@ export default function BecomeTutorClient() {
         display: "grid",
         gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
         fontFamily: "Matter, sans-serif",
-        background: "#fff",
+        background: "var(--pl-paper)",
       }}
     >
-      {/* Left Form */}
+      {/* ── Left: form ── */}
       <div
         style={{
           display: "flex",
@@ -56,177 +68,56 @@ export default function BecomeTutorClient() {
           <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 8, textDecoration: "none" }}>
             <img src="/logo.webp" alt="HomeGuru" style={{ height: 32, width: "auto" }} />
           </a>
-          <div
-            style={{
-              display: "inline-flex",
-              background: "#F4F4F5",
-              borderRadius: 999,
-              padding: 4,
-              gap: 4,
-            }}
-          >
-            <a
-              href="/student-signup"
-              style={{
-                padding: "6px 16px",
-                borderRadius: 999,
-                fontSize: 13,
-                fontWeight: 500,
-                color: "#6B6880",
-                textDecoration: "none",
-              }}
-            >
+          <div style={{ display: "inline-flex", background: "var(--pl-mist)", borderRadius: 999, padding: 4, gap: 4 }}>
+            <a href="/student-signup" style={{ padding: "6px 16px", borderRadius: 999, fontSize: "0.8125rem", fontWeight: 500, color: "var(--pl-ink-soft)", textDecoration: "none" }}>
               Student
             </a>
-            <a
-              href="/become-a-tutor"
-              style={{
-                padding: "6px 16px",
-                borderRadius: 999,
-                fontSize: 13,
-                fontWeight: 600,
-                background: "#1F1B2E",
-                color: "#fff",
-                textDecoration: "none",
-              }}
-            >
+            <a href="/become-a-tutor" style={{ padding: "6px 16px", borderRadius: 999, fontSize: "0.8125rem", fontWeight: 600, background: "var(--pl-ink)", color: "var(--pl-paper)", textDecoration: "none" }}>
               Tutor
             </a>
           </div>
         </div>
 
         <div style={{ maxWidth: 460, width: "100%", margin: "28px auto" }}>
-          <span
-            style={{
-              display: "inline-block",
-              fontSize: 11,
-              fontWeight: 600,
-              letterSpacing: "0.12em",
-              textTransform: "uppercase",
-              color: "#5B47D6",
-              marginBottom: 8,
-            }}
-          >
+          <p style={{ margin: "0 0 10px", fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--pl-honey-deep)" }}>
             Join 10,000+ Educators
-          </span>
+          </p>
           <h1
             style={{
               fontFamily: "'Season Mix', Georgia, serif",
-              fontSize: "clamp(26px, 3.2vw, 36px)",
-              color: "#1F1B2E",
-              margin: "0 0 8px",
+              fontSize: "clamp(1.75rem, 3.2vw, 2.4rem)",
+              color: "var(--pl-ink)",
+              margin: "0 0 10px",
               fontWeight: 400,
+              letterSpacing: "-0.025em",
+              lineHeight: 1.1,
             }}
           >
-            Become a Tutor on HomeGuru
+            Become a tutor on HomeGuru.
           </h1>
-          <p style={{ fontSize: 14, color: "#6B6880", margin: "0 0 22px", lineHeight: 1.6 }}>
-            Teach any subject online 1-on-1, set your own schedule, and earn ₹500–₹2,000 per
-            session.
+          <p style={{ fontSize: "0.9375rem", color: "var(--pl-ink-soft)", margin: "0 0 24px", lineHeight: 1.65 }}>
+            Teach any subject online 1-on-1, set your own schedule, and earn ₹500–₹2,000 per session.
           </p>
 
           {submitted ? (
-            <div
-              style={{
-                background: "#EEEAFB",
-                border: "1px solid #EEEAFB",
-                borderRadius: 16,
-                padding: "24px 20px",
-              }}
-            >
-              <p style={{ fontSize: 17, fontWeight: 600, color: "#1F1B2E", margin: "0 0 8px" }}>
-                Application Received, {name}!
+            <div style={{ background: "var(--pl-honey-soft)", border: "1px solid var(--pl-line)", borderRadius: 16, padding: "24px 20px" }}>
+              <p style={{ fontSize: "1.0625rem", fontWeight: 600, color: "var(--pl-ink)", margin: "0 0 8px" }}>
+                Application received, {name}!
               </p>
-              <p style={{ fontSize: 13.5, color: "#6B6880", margin: "0 0 16px", lineHeight: 1.6 }}>
-                Our onboarding team will review your profile for{" "}
-                <strong>{subject || "your subjects"}</strong> and reach out on{" "}
-                <strong>{phone}</strong> for your verification &amp; demo evaluation.
+              <p style={{ fontSize: "0.875rem", color: "var(--pl-ink-soft)", margin: "0 0 16px", lineHeight: 1.6 }}>
+                Our onboarding team will reach out on <strong>{phone}</strong> for your verification &amp; demo evaluation.
               </p>
-              <a
-                href="https://app.homeguruworld.com"
-                style={{
-                  display: "inline-block",
-                  background: "#5B47D6",
-                  color: "#fff",
-                  padding: "11px 22px",
-                  borderRadius: 999,
-                  fontSize: 14,
-                  fontWeight: 600,
-                  textDecoration: "none",
-                }}
-              >
-                Go to Tutor Dashboard →
+              <a href="https://app.homeguruworld.com" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "var(--pl-ink)", color: "var(--pl-paper)", padding: "11px 22px", borderRadius: 999, fontSize: "0.875rem", fontWeight: 600, textDecoration: "none" }}>
+                Go to tutor dashboard →
               </a>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-              <input
-                type="text"
-                required
-                placeholder="Full Name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                style={{
-                  padding: "11px 14px",
-                  borderRadius: 12,
-                  border: "1px solid #E2E8F0",
-                  fontSize: 14,
-                  outline: "none",
-                }}
-              />
-              <input
-                type="email"
-                required
-                placeholder="Email Address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                style={{
-                  padding: "11px 14px",
-                  borderRadius: 12,
-                  border: "1px solid #E2E8F0",
-                  fontSize: 14,
-                  outline: "none",
-                }}
-              />
-              <input
-                type="tel"
-                required
-                placeholder="Phone / WhatsApp Number"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                style={{
-                  padding: "11px 14px",
-                  borderRadius: 12,
-                  border: "1px solid #E2E8F0",
-                  fontSize: 14,
-                  outline: "none",
-                }}
-              />
-              <input
-                type="text"
-                required
-                placeholder="Primary Subjects (e.g. Maths, Physics, Spoken English)"
-                value={subject}
-                onChange={(e) => setSubject(e.target.value)}
-                style={{
-                  padding: "11px 14px",
-                  borderRadius: 12,
-                  border: "1px solid #E2E8F0",
-                  fontSize: 14,
-                  outline: "none",
-                }}
-              />
-              <select
-                value={experience}
-                onChange={(e) => setExperience(e.target.value)}
-                style={{
-                  padding: "11px 14px",
-                  borderRadius: 12,
-                  border: "1px solid #E2E8F0",
-                  fontSize: 14,
-                  background: "#fff",
-                }}
-              >
+            <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <input type="text" required placeholder="Full name" value={name} onChange={(e) => setName(e.target.value)} style={inputStyle} />
+              <input type="email" required placeholder="Email address" value={email} onChange={(e) => setEmail(e.target.value)} style={inputStyle} />
+              <input type="tel" required placeholder="Phone / WhatsApp number" value={phone} onChange={(e) => setPhone(e.target.value)} style={inputStyle} />
+              <input type="text" required placeholder="Primary subjects (e.g. Maths, Physics, English)" value={subject} onChange={(e) => setSubject(e.target.value)} style={inputStyle} />
+              <select value={experience} onChange={(e) => setExperience(e.target.value)} style={{ ...inputStyle }}>
                 <option value="0–2 years">0–2 years teaching experience</option>
                 <option value="2–5 years">2–5 years teaching experience</option>
                 <option value="5–10 years">5–10 years teaching experience</option>
@@ -235,93 +126,79 @@ export default function BecomeTutorClient() {
 
               <button
                 type="submit"
-                style={{
-                  background: "#5B47D6",
-                  color: "#fff",
-                  border: "none",
-                  borderRadius: 12,
-                  padding: "13px 20px",
-                  fontSize: 15,
-                  fontWeight: 600,
-                  cursor: "pointer",
-                  marginTop: 4,
-                }}
+                style={{ background: "var(--pl-ink)", color: "var(--pl-paper)", border: "none", borderRadius: 999, padding: "13px 20px", fontSize: "0.9375rem", fontWeight: 600, cursor: "pointer", fontFamily: "Matter, sans-serif", marginTop: 4, transition: "background 0.2s" }}
+                onMouseEnter={(e) => ((e.currentTarget as HTMLButtonElement).style.background = "#3a313f")}
+                onMouseLeave={(e) => ((e.currentTarget as HTMLButtonElement).style.background = "var(--pl-ink)")}
               >
-                Apply as Tutor — Free
+                Apply as tutor — Free
               </button>
 
-              <p style={{ fontSize: 12, color: "#94A3B8", textAlign: "center", margin: 0 }}>
+              <p style={{ fontSize: "0.75rem", color: "var(--pl-ink-faint)", textAlign: "center", margin: 0 }}>
                 By applying you agree to our{" "}
-                <a href="/tutor-agreement" style={{ color: "#5B47D6" }}>
-                  Tutor Agreement
-                </a>{" "}
+                <a href="/tutor-agreement" style={{ color: "var(--pl-honey-deep)" }}>Tutor Agreement</a>{" "}
                 &amp;{" "}
-                <a href="/privacy-policy" style={{ color: "#5B47D6" }}>
-                  Privacy Policy
-                </a>
+                <a href="/privacy-policy" style={{ color: "var(--pl-honey-deep)" }}>Privacy Policy</a>
               </p>
             </form>
           )}
         </div>
 
-        <p style={{ fontSize: 12, color: "#94A3B8", margin: 0 }}>
-          ©2026 HomeGuru • Already registered?{" "}
-          <a href="https://app.homeguruworld.com/login?source=homeguruworld" style={{ color: "#5B47D6", fontWeight: 600 }}>
-            Tutor Login
-          </a>
+        <p style={{ fontSize: "0.75rem", color: "var(--pl-ink-faint)", margin: 0 }}>
+          ©2026 HomeGuru · Already registered?{" "}
+          <a href="https://app.homeguruworld.com/login?source=homeguruworld" style={{ color: "var(--pl-honey-deep)", fontWeight: 600 }}>Tutor login</a>
         </p>
       </div>
 
-      {/* Right Benefits & Steps Panel */}
+      {/* ── Right: benefits panel ── */}
       <div
         style={{
-          background: "linear-gradient(145deg, #1F1B2E 0%, #262626 100%)",
-          color: "#fff",
+          position: "relative",
+          background: "var(--pl-ink)",
+          color: "var(--pl-paper)",
           padding: "48px clamp(28px, 5vw, 64px)",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
           gap: 28,
+          overflow: "hidden",
         }}
       >
-        <div>
+        {/* subtle paint wash */}
+        <div aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: "url(/paint-honey.webp)", backgroundSize: "cover", backgroundPosition: "center", opacity: 0.06, pointerEvents: "none" }} />
+
+        <div style={{ position: "relative" }}>
           <h2
             style={{
               fontFamily: "'Season Mix', Georgia, serif",
-              fontSize: "clamp(26px, 3vw, 38px)",
+              fontSize: "clamp(1.6rem, 3vw, 2.4rem)",
               fontWeight: 400,
-              margin: "0 0 14px",
+              margin: "0 0 20px",
               lineHeight: 1.15,
+              letterSpacing: "-0.025em",
             }}
           >
-            Why Teach on <span style={{ color: "#5B47D6" }}>HomeGuru</span>?
+            Why teach on HomeGuru?
           </h2>
-          <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 10 }}>
+          <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 12 }}>
             {BENEFITS.map((b) => (
-              <li key={b} style={{ fontSize: 14, color: "#D4D4D4", display: "flex", gap: 10 }}>
-                <span style={{ color: "#5B47D6", fontWeight: 700 }}>✓</span>
+              <li key={b} style={{ fontSize: "0.9375rem", color: "rgba(255,255,255,0.75)", display: "flex", gap: 12, lineHeight: 1.5 }}>
+                <span style={{ color: "var(--pl-honey)", fontWeight: 700, flexShrink: 0 }}>✓</span>
                 <span>{b}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        <div
-          style={{
-            background: "rgba(255,255,255,0.05)",
-            border: "1px solid rgba(255,255,255,0.12)",
-            borderRadius: 20,
-            padding: "22px 20px",
-          }}
-        >
-          <p style={{ fontSize: 14, fontWeight: 600, color: "#7362E0", margin: "0 0 12px" }}>
-            How to Become a Tutor on HomeGuru
+        <div style={{ position: "relative", background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 18, padding: "22px 20px" }}>
+          <p style={{ fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--pl-honey)", margin: "0 0 14px" }}>
+            How it works
           </p>
-          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {STEPS.map((st) => (
-              <p key={st} style={{ fontSize: 13, color: "#E5E5E5", margin: 0, lineHeight: 1.55 }}>
-                {st}
-              </p>
+              <div key={st.n} style={{ display: "flex", gap: 12 }}>
+                <span style={{ fontFamily: "'Season Mix', Georgia, serif", fontSize: "1.1rem", color: "var(--pl-honey)", opacity: 0.8, flexShrink: 0, lineHeight: 1.5 }}>{st.n}</span>
+                <p style={{ fontSize: "0.875rem", color: "rgba(255,255,255,0.7)", margin: 0, lineHeight: 1.55 }}>{st.text}</p>
+              </div>
             ))}
           </div>
         </div>

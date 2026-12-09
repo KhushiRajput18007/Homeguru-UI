@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import MirroredPage from "@/components/MirroredPage";
-import { fetchMirroredPage } from "@/lib/liveMirror";
+import PageShell from "@/components/PageShell";
+import ContactClient from "./ContactClient";
 
-export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Contact Us | HomeGuru",
+  description: "Reach HomeGuru by phone, WhatsApp or email. We're here to help students, parents and tutors.",
+};
 
-export async function generateMetadata(): Promise<Metadata> {
-  const data = await fetchMirroredPage("/contact");
-  return { title: data?.title || "Contact | HomeGuru", description: data?.description };
-}
-
-export default async function ContactPage() {
-  const data = await fetchMirroredPage("/contact");
-  if (!data) notFound();
-  return <MirroredPage data={data} />;
+export default function ContactPage() {
+  return (
+    <PageShell>
+      <ContactClient />
+    </PageShell>
+  );
 }

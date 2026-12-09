@@ -23,57 +23,55 @@ export default function BlogsClient() {
   }, [search, category]);
 
   return (
-    <main style={{ fontFamily: "Matter, sans-serif", background: "#FFFCF9", minHeight: "100vh" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "112px 20px 0" }}>
-        <nav style={{ fontSize: 12, color: "#BDBDBD", display: "flex", gap: 6 }}>
-          <a href="/" style={{ color: "#BDBDBD", textDecoration: "none" }}>
-            Home
-          </a>
-          <span>/</span>
-          <span style={{ color: "#555", fontWeight: 500 }}>Blog</span>
-        </nav>
-      </div>
+    <main style={{ fontFamily: "Matter, sans-serif", background: "var(--pl-paper)", minHeight: "100vh" }}>
 
+      {/* Page hero */}
       <section
         style={{
-          background: "#fff",
-          borderBottom: "1px solid #ECE8F3",
-          padding: "40px 20px 36px",
+          borderBottom: "1px solid var(--pl-line)",
+          padding: "clamp(80px, 12vw, 140px) 20px clamp(40px, 5vw, 64px)",
           textAlign: "center",
-          marginTop: 12,
+          background: "var(--pl-paper)",
         }}
       >
         <div style={{ maxWidth: 680, margin: "0 auto" }}>
+          <p style={{ margin: "0 0 16px", fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--pl-ink-faint)" }}>
+            Blog
+          </p>
           <h1
             style={{
               fontFamily: "'Season Mix', Georgia, serif",
-              fontSize: "clamp(26px, 4vw, 42px)",
-              color: "#1F1B2E",
-              margin: "0 0 12px",
+              fontSize: "clamp(2rem, 4vw, 3.2rem)",
+              color: "var(--pl-ink)",
+              margin: "0 0 16px",
               fontWeight: 400,
+              letterSpacing: "-0.03em",
+              lineHeight: 1.08,
             }}
           >
-            HomeGuru <span style={{ color: "#5B47D6" }}>Blog</span> — Learning Tips &amp; Study
-            Guides
+            Learning tips &amp; study guides.
           </h1>
-          <p style={{ fontSize: 15, color: "#6B6880", margin: "0 0 22px", lineHeight: 1.7 }}>
+          <p style={{ fontSize: "1.0625rem", color: "var(--pl-ink-soft)", margin: "0 0 28px", lineHeight: 1.7 }}>
             Practical strategies for students, parents, and lifelong learners.
           </p>
 
           <input
             type="text"
-            placeholder="Search articles..."
+            placeholder="Search articles…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             style={{
               width: "100%",
               maxWidth: 420,
-              padding: "11px 16px",
+              padding: "11px 18px",
               borderRadius: 999,
-              border: "1px solid #E2E8F0",
-              fontSize: 14,
+              border: "1px solid var(--pl-line)",
+              fontSize: "0.875rem",
               outline: "none",
-              marginBottom: 16,
+              fontFamily: "Matter, sans-serif",
+              color: "var(--pl-ink)",
+              background: "var(--pl-paper)",
+              marginBottom: 18,
             }}
           />
 
@@ -84,14 +82,16 @@ export default function BlogsClient() {
                 type="button"
                 onClick={() => setCategory(cat)}
                 style={{
-                  padding: "6px 14px",
+                  padding: "7px 16px",
                   borderRadius: 999,
-                  fontSize: 12.5,
+                  fontSize: "0.8125rem",
                   fontWeight: 500,
                   cursor: "pointer",
-                  border: category === cat ? "1px solid #5B47D6" : "1px solid #E2E8F0",
-                  background: category === cat ? "#EEEAFB" : "#fff",
-                  color: category === cat ? "#5B47D6" : "#475569",
+                  fontFamily: "Matter, sans-serif",
+                  border: category === cat ? "1px solid var(--pl-ink)" : "1px solid var(--pl-line)",
+                  background: category === cat ? "var(--pl-ink)" : "var(--pl-paper)",
+                  color: category === cat ? "var(--pl-paper)" : "var(--pl-ink-soft)",
+                  transition: "all 0.2s",
                 }}
               >
                 {cat}
@@ -101,7 +101,8 @@ export default function BlogsClient() {
         </div>
       </section>
 
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "40px 20px 72px" }}>
+      {/* Grid */}
+      <div style={{ maxWidth: 1160, margin: "0 auto", padding: "clamp(40px, 5vw, 64px) 20px clamp(64px, 8vw, 96px)" }}>
         <div
           style={{
             display: "grid",
@@ -114,35 +115,43 @@ export default function BlogsClient() {
               key={post.slug}
               href={`/blogs/${post.slug}`}
               style={{
-                background: "#fff",
-                border: "1px solid #ECE8F3",
-                borderRadius: 20,
+                background: "var(--pl-paper)",
+                border: "1px solid var(--pl-line)",
+                borderRadius: 18,
                 overflow: "hidden",
                 textDecoration: "none",
                 display: "flex",
                 flexDirection: "column",
+                transition: "border-color 0.2s, transform 0.2s",
+              }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLAnchorElement).style.borderColor = "var(--pl-ink-faint)";
+                (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(-2px)";
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLAnchorElement).style.borderColor = "var(--pl-line)";
+                (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(0)";
               }}
             >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={post.image}
                 alt={post.title}
                 style={{ width: "100%", height: 180, objectFit: "cover" }}
               />
-              <div style={{ padding: "20px 20px 22px", flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 12 }}>
-                <div>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11.5, color: "#94A3B8", marginBottom: 8 }}>
-                    <span style={{ color: "#5B47D6", fontWeight: 600 }}>{post.category}</span>
-                    <span>{post.readTime}</span>
-                  </div>
-                  <h2 style={{ fontSize: 17, fontWeight: 600, color: "#1F1B2E", margin: "0 0 8px", lineHeight: 1.35 }}>
-                    {post.title}
-                  </h2>
-                  <p style={{ fontSize: 13.5, color: "#6B6880", margin: 0, lineHeight: 1.6 }}>
-                    {post.excerpt}
-                  </p>
+              <div style={{ padding: "20px 20px 24px", flex: 1, display: "flex", flexDirection: "column", gap: 10 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem", color: "var(--pl-ink-faint)" }}>
+                  <span style={{ color: "var(--pl-honey-deep)", fontWeight: 600 }}>{post.category}</span>
+                  <span>{post.readTime}</span>
                 </div>
-                <span style={{ fontSize: 13, fontWeight: 600, color: "#5B47D6" }}>
-                  Read Article →
+                <h2 style={{ fontSize: "1.0625rem", fontWeight: 600, color: "var(--pl-ink)", margin: 0, lineHeight: 1.35, fontFamily: "'Season Mix', Georgia, serif" }}>
+                  {post.title}
+                </h2>
+                <p style={{ fontSize: "0.875rem", color: "var(--pl-ink-soft)", margin: 0, lineHeight: 1.6 }}>
+                  {post.excerpt}
+                </p>
+                <span style={{ fontSize: "0.875rem", fontWeight: 600, color: "var(--pl-ink)", marginTop: "auto", display: "inline-flex", alignItems: "center", gap: 4, borderBottom: "1px solid var(--pl-honey-deep)", paddingBottom: 2, width: "fit-content" }}>
+                  Read article →
                 </span>
               </div>
             </a>

@@ -68,6 +68,18 @@
   --hg-ink: #171717;
   --hg-muted: #6b6b6b;
   --hg-orange: #d9911e;
+  /* Plenora tokens available globally */
+  --pl-paper: #ffffff;
+  --pl-mist: #f4f3f1;
+  --pl-line: #e4e1dd;
+  --pl-ink: #231c26;
+  --pl-ink-soft: #5d5562;
+  --pl-ink-faint: #8c8591;
+  --pl-honey: #ffc565;
+  --pl-honey-deep: #d9911e;
+  --pl-honey-soft: #fdf1d8;
+  --pl-plum: #4a3f4d;
+  --pl-ease: cubic-bezier(0.2, 0.64, 0.21, 1);
   --hg-cream: #fafafa;
   --hg-border: #e7e7e7;
   --background: #fafafa;

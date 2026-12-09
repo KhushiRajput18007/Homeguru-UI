@@ -14,190 +14,164 @@ export default function ContactClient() {
     setSent(true);
   };
 
-  return (
-    <main style={{ fontFamily: "Matter, sans-serif", background: "#FFFCF9", minHeight: "100vh" }}>
-      <div style={{ maxWidth: 1000, margin: "0 auto", padding: "112px 20px 0" }}>
-        <nav style={{ fontSize: 12, color: "#BDBDBD", display: "flex", gap: 6 }}>
-          <a href="/" style={{ color: "#BDBDBD", textDecoration: "none" }}>
-            Home
-          </a>
-          <span>/</span>
-          <span style={{ color: "#555", fontWeight: 500 }}>Contact</span>
-        </nav>
-      </div>
+  const inputStyle: React.CSSProperties = {
+    padding: "11px 14px",
+    borderRadius: 10,
+    border: "1px solid var(--pl-line)",
+    fontSize: "0.9375rem",
+    fontFamily: "Matter, sans-serif",
+    color: "var(--pl-ink)",
+    background: "var(--pl-paper)",
+    outline: "none",
+    width: "100%",
+  };
 
+  return (
+    <main style={{ fontFamily: "Matter, sans-serif", background: "var(--pl-paper)", minHeight: "100vh" }}>
+
+      {/* Hero */}
       <section
         style={{
-          background: "#fff",
-          borderBottom: "1px solid #ECE8F3",
-          padding: "40px 20px 36px",
+          borderBottom: "1px solid var(--pl-line)",
+          padding: "clamp(80px, 12vw, 140px) 20px clamp(40px, 5vw, 64px)",
           textAlign: "center",
-          marginTop: 12,
         }}
       >
         <div style={{ maxWidth: 560, margin: "0 auto" }}>
+          <p style={{ margin: "0 0 16px", fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--pl-ink-faint)" }}>
+            Contact
+          </p>
           <h1
             style={{
               fontFamily: "'Season Mix', Georgia, serif",
-              fontSize: "clamp(26px, 4vw, 44px)",
-              color: "#1F1B2E",
-              margin: "0 0 12px",
+              fontSize: "clamp(2rem, 4vw, 3.2rem)",
+              color: "var(--pl-ink)",
+              margin: "0 0 14px",
               fontWeight: 400,
+              letterSpacing: "-0.03em",
+              lineHeight: 1.08,
             }}
           >
-            Get in <span style={{ color: "#5B47D6" }}>Touch</span>
+            Get in touch.
           </h1>
-          <p style={{ fontSize: 15, color: "#6B6880", margin: 0, lineHeight: 1.7 }}>
+          <p style={{ fontSize: "1.0625rem", color: "var(--pl-ink-soft)", margin: 0, lineHeight: 1.7 }}>
             We&apos;re here to help students, parents, and tutors. Reach out anytime.
           </p>
         </div>
       </section>
 
+      {/* Content */}
       <div
         style={{
           maxWidth: 1000,
           margin: "0 auto",
-          padding: "40px 20px 72px",
+          padding: "clamp(40px, 5vw, 64px) 20px clamp(64px, 8vw, 96px)",
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))",
           gap: 24,
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <div
-            style={{
-              background: "#fff",
-              border: "1px solid #ECE8F3",
-              borderRadius: 18,
-              padding: "22px 20px",
-            }}
-          >
-            <p style={{ fontSize: 12, fontWeight: 600, color: "#5B47D6", textTransform: "uppercase", margin: "0 0 6px" }}>
-              Phone &amp; WhatsApp
-            </p>
-            <a href="tel:+919001990019" style={{ fontSize: 16, fontWeight: 600, color: "#1F1B2E", textDecoration: "none" }}>
-              +91 90019 90019
-            </a>
-            <p style={{ fontSize: 13, color: "#6B6880", margin: "6px 0 0" }}>
-              Monday – Sunday, 9:00 AM – 9:00 PM IST
-            </p>
-          </div>
-
-          <div
-            style={{
-              background: "#fff",
-              border: "1px solid #ECE8F3",
-              borderRadius: 18,
-              padding: "22px 20px",
-            }}
-          >
-            <p style={{ fontSize: 12, fontWeight: 600, color: "#5B47D6", textTransform: "uppercase", margin: "0 0 6px" }}>
-              Email Support
-            </p>
-            <a href="mailto:support@homeguruworld.com" style={{ fontSize: 16, fontWeight: 600, color: "#1F1B2E", textDecoration: "none" }}>
-              support@homeguruworld.com
-            </a>
-            <p style={{ fontSize: 13, color: "#6B6880", margin: "6px 0 0" }}>
-              We typically respond within a few hours.
-            </p>
-          </div>
-
-          <div
-            style={{
-              background: "#fff",
-              border: "1px solid #ECE8F3",
-              borderRadius: 18,
-              padding: "22px 20px",
-            }}
-          >
-            <p style={{ fontSize: 12, fontWeight: 600, color: "#5B47D6", textTransform: "uppercase", margin: "0 0 6px" }}>
-              Registered Entity
-            </p>
-            <p style={{ fontSize: 14, fontWeight: 600, color: "#1F1B2E", margin: "0 0 4px" }}>
-              HomeGuru (I) Pvt Ltd / Navchetna Technologies
-            </p>
-            <p style={{ fontSize: 13, color: "#6B6880", margin: 0 }}>
-              Jaipur, Rajasthan, India
-            </p>
-          </div>
+        {/* Info cards */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          {[
+            {
+              label: "Phone & WhatsApp",
+              value: "+91 90019 90019",
+              href: "tel:+919001990019",
+              note: "Monday – Sunday, 9 AM – 9 PM IST",
+            },
+            {
+              label: "Email Support",
+              value: "support@homeguruworld.com",
+              href: "mailto:support@homeguruworld.com",
+              note: "We typically respond within a few hours.",
+            },
+            {
+              label: "Registered Entity",
+              value: "HomeGuru (I) Pvt Ltd / Navchetna Technologies",
+              href: null,
+              note: "Jaipur, Rajasthan, India",
+            },
+          ].map((card) => (
+            <div
+              key={card.label}
+              style={{
+                background: "var(--pl-paper)",
+                border: "1px solid var(--pl-line)",
+                borderRadius: 16,
+                padding: "20px 20px",
+              }}
+            >
+              <p style={{ fontSize: "0.6875rem", fontWeight: 600, color: "var(--pl-honey-deep)", textTransform: "uppercase", letterSpacing: "0.14em", margin: "0 0 6px" }}>
+                {card.label}
+              </p>
+              {card.href ? (
+                <a href={card.href} style={{ fontSize: "1rem", fontWeight: 600, color: "var(--pl-ink)", textDecoration: "none" }}>
+                  {card.value}
+                </a>
+              ) : (
+                <p style={{ fontSize: "1rem", fontWeight: 600, color: "var(--pl-ink)", margin: 0 }}>
+                  {card.value}
+                </p>
+              )}
+              <p style={{ fontSize: "0.8125rem", color: "var(--pl-ink-faint)", margin: "6px 0 0" }}>
+                {card.note}
+              </p>
+            </div>
+          ))}
         </div>
 
+        {/* Form */}
         <div
           style={{
-            background: "#fff",
-            border: "1px solid #ECE8F3",
-            borderRadius: 20,
-            padding: "26px 24px",
+            background: "var(--pl-paper)",
+            border: "1px solid var(--pl-line)",
+            borderRadius: 18,
+            padding: "28px 24px",
           }}
         >
           {sent ? (
             <div style={{ padding: "24px 8px", textAlign: "center" }}>
-              <p style={{ fontSize: 18, fontWeight: 600, color: "#1F1B2E", margin: "0 0 8px" }}>
-                Message Sent!
+              <p style={{ fontSize: "1.125rem", fontWeight: 600, color: "var(--pl-ink)", margin: "0 0 10px" }}>
+                Message sent!
               </p>
-              <p style={{ fontSize: 14, color: "#6B6880", margin: 0, lineHeight: 1.6 }}>
-                Thank you, {name}. Our support team will reply to {email} shortly.
+              <p style={{ fontSize: "0.9375rem", color: "var(--pl-ink-soft)", margin: 0, lineHeight: 1.6 }}>
+                Thank you, {name}. Our team will reply to {email} shortly.
               </p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-              <p style={{ fontSize: 16, fontWeight: 600, color: "#1F1B2E", margin: 0 }}>
+              <p style={{ fontSize: "1rem", fontWeight: 600, color: "var(--pl-ink)", margin: 0 }}>
                 Send us a message
               </p>
-              <input
-                type="text"
-                required
-                placeholder="Your Name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                style={{
-                  padding: "11px 14px",
-                  borderRadius: 12,
-                  border: "1px solid #E2E8F0",
-                  fontSize: 14,
-                }}
-              />
-              <input
-                type="email"
-                required
-                placeholder="Your Email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                style={{
-                  padding: "11px 14px",
-                  borderRadius: 12,
-                  border: "1px solid #E2E8F0",
-                  fontSize: 14,
-                }}
-              />
+              <input type="text" required placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} style={inputStyle} />
+              <input type="email" required placeholder="Your email" value={email} onChange={(e) => setEmail(e.target.value)} style={inputStyle} />
               <textarea
                 required
                 rows={4}
                 placeholder="How can we help?"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                style={{
-                  padding: "11px 14px",
-                  borderRadius: 12,
-                  border: "1px solid #E2E8F0",
-                  fontSize: 14,
-                  resize: "vertical",
-                }}
+                style={{ ...inputStyle, resize: "vertical" }}
               />
               <button
                 type="submit"
                 style={{
-                  background: "#5B47D6",
-                  color: "#fff",
+                  background: "var(--pl-ink)",
+                  color: "var(--pl-paper)",
                   border: "none",
                   borderRadius: 999,
-                  padding: "12px 20px",
-                  fontSize: 14,
+                  padding: "13px 20px",
+                  fontSize: "0.9375rem",
                   fontWeight: 600,
                   cursor: "pointer",
+                  fontFamily: "Matter, sans-serif",
+                  transition: "background 0.2s",
                 }}
+                onMouseEnter={(e) => ((e.currentTarget as HTMLButtonElement).style.background = "#3a313f")}
+                onMouseLeave={(e) => ((e.currentTarget as HTMLButtonElement).style.background = "var(--pl-ink)")}
               >
-                Send Message
+                Send message
               </button>
             </form>
           )}
