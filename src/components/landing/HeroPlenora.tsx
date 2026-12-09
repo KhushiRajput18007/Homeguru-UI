@@ -28,7 +28,7 @@ export default function HeroPlenora() {
       className="pl"
       style={{
         paddingTop: "clamp(72px, 12vw, 140px)",
-        paddingBottom: "clamp(56px, 7vw, 96px)",
+        paddingBottom: 0,
         textAlign: "center",
         background: "var(--pl-paper)",
       }}
@@ -60,14 +60,14 @@ export default function HeroPlenora() {
         </div>
 
         {/* ── Canvas — flat, no tilt ── */}
-        <div style={{ maxWidth: 920, margin: "clamp(48px, 6vw, 72px) auto 0", position: "relative" }}>
+        <div style={{ maxWidth: 980, margin: "clamp(48px, 6vw, 72px) auto 0", position: "relative" }}>
 
-          {/* paint bg wrapper */}
+          {/* paint bg wrapper — generous padding so paint shows on all sides */}
           <div
             style={{
               position: "relative",
-              borderRadius: 22,
-              padding: "clamp(12px, 1.8vw, 20px)",
+              borderRadius: 24,
+              padding: "clamp(28px, 4vw, 48px) clamp(28px, 4vw, 48px) 0",
               backgroundImage: "url(/paint-honey.webp)",
               backgroundSize: "cover",
               backgroundPosition: "center",
@@ -88,16 +88,17 @@ export default function HeroPlenora() {
               }}
             />
 
-            {/* inner glass frame — flat, no rotation */}
+            {/* inner glass frame — flat, no rotation, bottom flush with canvas */}
             <div
               style={{
                 position: "relative",
                 zIndex: 1,
-                borderRadius: 14,
+                borderRadius: "14px 14px 0 0",
                 overflow: "hidden",
                 background: "rgba(255,255,255,0.55)",
-                padding: 7,
+                padding: "7px 7px 0",
                 border: "1px solid rgba(255,255,255,0.7)",
+                borderBottom: "none",
                 boxShadow: "0 4px 24px rgba(0,0,0,0.12)",
                 backdropFilter: "blur(4px)",
                 WebkitBackdropFilter: "blur(4px)",
@@ -108,7 +109,13 @@ export default function HeroPlenora() {
                 src="/desktop.png"
                 alt="HomeGuru student dashboard"
                 fetchPriority="high"
-                style={{ display: "block", width: "100%", height: "auto", borderRadius: 9 }}
+                style={{
+                  display: "block",
+                  width: "100%",
+                  height: "auto",
+                  borderRadius: "9px 9px 0 0",
+                  marginBottom: -4,
+                }}
               />
             </div>
           </div>
