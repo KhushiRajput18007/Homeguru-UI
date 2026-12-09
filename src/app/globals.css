@@ -399,3 +399,19 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   .pl-rise, .pl-rise-2, .pl-rise-3 { animation: none; }
 }
+
+/* Flashcard flip animation */
+.fc-card-container { perspective: 1200px; }
+.fc-card {
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+  position: relative;
+}
+.fc-card.flipped { transform: rotateY(180deg); }
+.fc-card-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: inherit;
+}
+.fc-card-back { transform: rotateY(180deg); }
