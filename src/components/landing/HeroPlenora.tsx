@@ -2,15 +2,10 @@
 
 import React, { useEffect, useRef } from "react";
 
-function lerp(a: number, b: number, t: number) {
-  return a + (b - a) * t;
-}
-
 export default function HeroPlenora() {
-  const heroRef  = useRef<HTMLElement>(null);
-  const frameRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
 
-  /* entrance fade */
+  /* entrance fade only — no scroll/tilt */
   useEffect(() => {
     const el = heroRef.current;
     if (!el) return;
@@ -23,40 +18,6 @@ export default function HeroPlenora() {
         el.style.transform = "translateY(0)";
       })
     );
-  }, []);
-
-  /* scroll-driven perspective tilt */
-  useEffect(() => {
-    let rafId: number;
-    let targetRot = 18, targetScale = 0.9, targetOpacity = 0.55, targetY = 40;
-    let curScale = 0.9, curOpacity = 0.55, curY = 40;
-    const curRot = { v: 18 };
-
-    const onScroll = () => {
-      const p = Math.min(window.scrollY / 650, 1);
-      targetRot     = lerp(18, 0, p);
-      targetScale   = lerp(0.9, 1, p);
-      targetOpacity = lerp(0.55, 1, p);
-      targetY       = lerp(40, 0, p);
-    };
-
-    const tick = () => {
-      curRot.v   = lerp(curRot.v,   targetRot,   0.07);
-      curScale   = lerp(curScale,   targetScale,   0.07);
-      curOpacity = lerp(curOpacity, targetOpacity, 0.07);
-      curY       = lerp(curY,       targetY,       0.07);
-
-      const t = `perspective(1200px) rotateX(${curRot.v.toFixed(3)}deg) scale(${curScale.toFixed(4)}) translateY(${curY.toFixed(2)}px)`;
-      if (frameRef.current) {
-        frameRef.current.style.transform = t;
-        frameRef.current.style.opacity   = curOpacity.toFixed(3);
-      }
-      rafId = requestAnimationFrame(tick);
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    rafId = requestAnimationFrame(tick);
-    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(rafId); };
   }, []);
 
   return (
@@ -74,7 +35,7 @@ export default function HeroPlenora() {
     >
       <div className="pl-container">
 
-        {/* Text */}
+        {/* ── Text ── */}
         <div style={{ maxWidth: 720, margin: "0 auto", display: "flex", flexDirection: "column", gap: 24 }}>
           <h1
             id="hero-title"
@@ -98,16 +59,10 @@ export default function HeroPlenora() {
           </div>
         </div>
 
-        {/* Canvas */}
-        <div
-          style={{
-            maxWidth: 920,
-            margin: "clamp(48px, 6vw, 72px) auto 0",
-            perspective: "1200px",
-            perspectiveOrigin: "50% 0%",
-          }}
-        >
-          {/* paint bg outer wrapper — overflow:hidden clips the paint to the rounded corners */}
+        {/* ── Canvas — flat, no tilt ── */}
+        <div style={{ maxWidth: 920, margin: "clamp(48px, 6vw, 72px) auto 0", position: "relative" }}>
+
+          {/* paint bg wrapper */}
           <div
             style={{
               position: "relative",
@@ -120,7 +75,7 @@ export default function HeroPlenora() {
               overflow: "hidden",
             }}
           >
-            {/* glassmorphism ring overlay */}
+            {/* glassmorphism ring */}
             <div
               aria-hidden="true"
               style={{
@@ -133,9 +88,8 @@ export default function HeroPlenora() {
               }}
             />
 
-            {/* inner glass frame + screenshot */}
+            {/* inner glass frame — flat, no rotation */}
             <div
-              ref={frameRef}
               style={{
                 position: "relative",
                 zIndex: 1,
@@ -147,9 +101,6 @@ export default function HeroPlenora() {
                 boxShadow: "0 4px 24px rgba(0,0,0,0.12)",
                 backdropFilter: "blur(4px)",
                 WebkitBackdropFilter: "blur(4px)",
-                transform: "perspective(1200px) rotateX(18deg)",
-                transformOrigin: "50% 0%",
-                willChange: "transform",
               }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -161,9 +112,70 @@ export default function HeroPlenora() {
               />
             </div>
           </div>
-        </div>
 
+          {/* floating notification card — bottom left, like Plenora */}
+          <div
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              left: "clamp(-10px, -1vw, 0px)",
+              bottom: "clamp(16px, 4%, 32px)",
+              zIndex: 10,
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              background: "rgba(255,255,255,0.92)",
+              backdropFilter: "blur(10px)",
+              WebkitBackdropFilter: "blur(10px)",
+              border: "1px solid rgba(255,255,255,0.9)",
+              borderRadius: 14,
+              padding: "10px 14px",
+              boxShadow: "0 8px 28px rgba(35,28,38,0.12)",
+            }}
+          >
+            <span
+              style={{
+                width: 36,
+                height: 36,
+                borderRadius: 10,
+                background: "var(--pl-honey-soft)",
+                display: "grid",
+                placeItems: "center",
+                flexShrink: 0,
+              }}
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--pl-honey-deep)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </span>
+            <div style={{ textAlign: "left" }}>
+              <p style={{ margin: 0, fontSize: "0.8125rem", fontWeight: 600, color: "var(--pl-ink)", fontFamily: "Matter, sans-serif", lineHeight: 1.3 }}>
+                Live 1-on-1 session
+              </p>
+              <p style={{ margin: 0, fontSize: "0.75rem", color: "var(--pl-ink-faint)", fontFamily: "Matter, sans-serif", lineHeight: 1.3 }}>
+                in progress
+              </p>
+            </div>
+            <span
+              style={{
+                width: 8,
+                height: 8,
+                borderRadius: 999,
+                background: "#22c55e",
+                flexShrink: 0,
+                animation: "heroPulse 1.8s ease-in-out infinite",
+              }}
+            />
+          </div>
+        </div>
       </div>
+
+      <style>{`
+        @keyframes heroPulse {
+          0%, 100% { opacity: 1; transform: scale(1); }
+          50%       { opacity: 0.4; transform: scale(1.3); }
+        }
+      `}</style>
     </section>
   );
 }
