@@ -106,8 +106,8 @@ export default function HeroPlenora() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/desktop.png"
-                alt="HomeGuru student dashboard"
+                src="/dashboard-light.png"
+                alt="HomeGuru tutor dashboard"
                 fetchPriority="high"
                 style={{
                   display: "block",
