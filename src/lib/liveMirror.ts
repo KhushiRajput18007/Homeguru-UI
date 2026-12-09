@@ -32,6 +32,38 @@ function rewriteMissingLocalAssets(html: string): string {
   );
 }
 
+/**
+ * Replace all instances of the old orange accent (#F97316 and variants)
+ * with the site's amber (#d9911e) directly in the HTML/CSS string.
+ * This covers inline style attributes, Tailwind classes, and stylesheet rules.
+ */
+function rewriteOrangeToAmber(text: string): string {
+  return text
+    // hex — all case variants
+    .replace(/#[Ff]97316/g, "#d9911e")
+    .replace(/#[Ee][Aa]580[Cc]/g, "#b8740f")   // orange-600
+    .replace(/#[Cc]2410[Cc]/g, "#9a5f0a")        // orange-700
+    .replace(/#[Ff][Bb]923[Cc]/g, "#e8a830")     // orange-400
+    // rgb/rgba variants
+    .replace(/rgba?\(\s*249\s*,\s*115\s*,\s*22\s*([,)][^)]*)/g, "rgba(217,145,30$1")
+    // Tailwind class names (orange-500 → amber)
+    .replace(/\btext-orange-500\b/g, "text-amber-600")
+    .replace(/\btext-orange-400\b/g, "text-amber-500")
+    .replace(/\btext-orange-600\b/g, "text-amber-700")
+    .replace(/\bbg-orange-500\b/g, "bg-amber-500")
+    .replace(/\bbg-orange-400\b/g, "bg-amber-400")
+    .replace(/\bbg-orange-100\b/g, "bg-amber-100")
+    .replace(/\bborder-orange-500\b/g, "border-amber-500")
+    .replace(/\bborder-orange-400\b/g, "border-amber-400")
+    // ring, fill, stroke
+    .replace(/\bring-orange-500\b/g, "ring-amber-500")
+    .replace(/\bfill-orange-500\b/g, "fill-amber-500")
+    .replace(/\bstroke-orange-500\b/g, "stroke-amber-500")
+    // focus: and hover: variants
+    .replace(/\bfocus:(ring|border|bg|text)-orange-/g, "focus:$1-amber-")
+    .replace(/\bhover:(bg|text|border)-orange-/g, "hover:$1-amber-");
+}
+
 export async function fetchMirroredPage(
   routePath: string
 ): Promise<MirroredPageData | null> {
@@ -90,11 +122,14 @@ export async function fetchMirroredPage(
       .replace(/<style[\s\S]*?<\/style>/gi, "");
 
     bodyHtml = rewriteMissingLocalAssets(bodyHtml).trim();
+    bodyHtml = rewriteOrangeToAmber(bodyHtml);
+
+    const cleanedStyles = rewriteOrangeToAmber(styleBlocks.join("\n"));
 
     return {
       title,
       description,
-      styles: styleBlocks.join("\n"),
+      styles: cleanedStyles,
       bodyHtml,
     };
   } catch {
