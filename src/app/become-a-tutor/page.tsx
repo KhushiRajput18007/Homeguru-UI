@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
-import BecomeTutorClient from "./BecomeTutorClient";
+import { notFound } from "next/navigation";
+import MirroredPage from "@/components/MirroredPage";
+import { fetchMirroredPage } from "@/lib/liveMirror";
 
-export const metadata: Metadata = {
-  title: "Become a Tutor | HomeGuru",
-  description: "Teach any subject online 1-on-1, set your own schedule, and earn ₹500–₹2,000 per session on HomeGuru.",
-};
+export const dynamic = "force-dynamic";
 
-// No PageShell — the component renders its own full-screen split layout
-export default function BecomeTutorPage() {
-  return <BecomeTutorClient />;
+export async function generateMetadata(): Promise<Metadata> {
+  const data = await fetchMirroredPage("/become-a-tutor");
+  return { title: data?.title || "Become a Tutor | HomeGuru", description: data?.description };
+}
+
+export default async function BecomeTutorPage() {
+  const data = await fetchMirroredPage("/become-a-tutor");
+  if (!data) notFound();
+  return <MirroredPage data={data} hideHeader hideFooter />;
 }
