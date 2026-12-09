@@ -21,8 +21,8 @@ const C = {
   accent:    "#231c26",   // dark ink pill (matches site buttons)
   accentBg:  "#fdf1d8",   // pl-honey-soft
   honey:     "#d9911e",   // pl-honey-deep
-  success:   "#15803d",   // green for completed task / progress
-  successBg: "#dcfce7",
+  success:   "#231c26",   // ink — primary accent for active/progress states
+  successBg: "#fdf1d8",  // honey-soft tint
 };
 
 /* ─── Types ─── */
