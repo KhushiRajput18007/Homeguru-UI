@@ -124,6 +124,8 @@ export default function CreateDeckForm() {
       back: c.back.trim(),
       hint: c.hint.trim() || undefined,
       tags: [],
+      difficulty: "Medium" as const,
+      type: "definition" as const,
     }));
     const payload = {
       title: title.trim(),

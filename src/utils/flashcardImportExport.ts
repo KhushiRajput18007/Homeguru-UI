@@ -82,6 +82,8 @@ export async function importFromJSON(file: File): Promise<FlashcardDeck> {
     back: String(c.back ?? ""),
     hint: c.hint,
     tags: Array.isArray(c.tags) ? c.tags : [],
+    difficulty: (c.difficulty === "Easy" || c.difficulty === "Hard") ? c.difficulty : "Medium",
+    type: (c.type ?? "definition") as Flashcard["type"],
   }));
   return {
     id: generateId("deck"),
@@ -115,6 +117,8 @@ export async function importFromCSV(file: File): Promise<Partial<FlashcardDeck>>
         back: cols[1],
         hint: cols[2] || undefined,
         tags: (cols[3] || "").split(";").map((t) => t.trim()).filter(Boolean),
+        difficulty: "Medium",
+        type: "definition",
       });
     }
   }

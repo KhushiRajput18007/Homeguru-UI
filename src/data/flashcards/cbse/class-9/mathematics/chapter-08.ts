@@ -1,0 +1,34 @@
+import type { FlashcardDeck } from "../../../types";
+export const deck: FlashcardDeck = {
+  id: "cbse-9-maths-ch8",
+  title: "Quadrilaterals",
+  description: "Properties of quadrilaterals, mid-point theorem, and types of quadrilaterals for CBSE Class 9.",
+  board: "CBSE", classLevel: "Class 9", subject: "Mathematics",
+  chapter: "Quadrilaterals", chapterNo: 8, difficulty: "Medium",
+  source: "ncert", contentStatus: "generated", estimatedMins: 15,
+  createdAt: "2026-12-09", isCustom: false,
+  tags: ["cbse", "class-9", "mathematics", "quadrilaterals"],
+  cards: [
+    { id:"cbse-9-maths-ch8-001", front:"What is the sum of all interior angles of a quadrilateral?", back:"360°.", explanation:"A diagonal divides the quadrilateral into two triangles, each contributing 180°.", topic:"Properties", difficulty:"Easy", type:"definition", tags:["angle-sum"] },
+    { id:"cbse-9-maths-ch8-002", front:"Define a parallelogram.", back:"A quadrilateral in which both pairs of opposite sides are parallel.", explanation:"Examples: rectangle, rhombus, square.", topic:"Types", difficulty:"Easy", type:"definition", tags:["parallelogram"] },
+    { id:"cbse-9-maths-ch8-003", front:"In a parallelogram, opposite sides are _____.", back:"Equal in length.", explanation:"AB = CD and AD = BC in parallelogram ABCD.", topic:"Parallelogram", difficulty:"Easy", type:"fill-blank", tags:["parallelogram"] },
+    { id:"cbse-9-maths-ch8-004", front:"In a parallelogram, opposite angles are _____.", back:"Equal.", explanation:"∠A = ∠C and ∠B = ∠D in parallelogram ABCD.", topic:"Parallelogram", difficulty:"Easy", type:"fill-blank", tags:["parallelogram"] },
+    { id:"cbse-9-maths-ch8-005", front:"The diagonals of a parallelogram _____.", back:"Bisect each other.", explanation:"The diagonals cut each other at their midpoints.", topic:"Parallelogram", difficulty:"Easy", type:"fill-blank", tags:["diagonals"] },
+    { id:"cbse-9-maths-ch8-006", front:"State the Mid-Point Theorem for triangles.", back:"The line segment joining the midpoints of two sides of a triangle is parallel to the third side and equal to half of it.", explanation:"If M and N are midpoints of AB and AC respectively, then MN ∥ BC and MN = BC/2.", topic:"Mid-Point Theorem", difficulty:"Medium", type:"definition", tags:["mid-point"] },
+    { id:"cbse-9-maths-ch8-007", front:"What is a rhombus?", back:"A parallelogram in which all four sides are equal.", explanation:"A rhombus has equal sides but angles need not be 90°.", topic:"Types", difficulty:"Easy", type:"definition", tags:["rhombus"] },
+    { id:"cbse-9-maths-ch8-008", front:"The diagonals of a rhombus bisect each other at _____ angles.", back:"Right angles (90°).", explanation:"The diagonals of a rhombus are perpendicular bisectors of each other.", topic:"Rhombus", difficulty:"Easy", type:"fill-blank", tags:["rhombus","diagonals"] },
+    { id:"cbse-9-maths-ch8-009", front:"What property distinguishes a rectangle from a general parallelogram?", back:"A rectangle has all four angles equal to 90°.", explanation:"Opposite sides are equal and parallel, and diagonals are equal.", topic:"Types", difficulty:"Easy", type:"definition", tags:["rectangle"] },
+    { id:"cbse-9-maths-ch8-010", front:"What is a square?", back:"A rectangle with all four sides equal (or equivalently, a rhombus with all angles 90°).", explanation:"A square has all properties of both rectangle and rhombus.", topic:"Types", difficulty:"Easy", type:"definition", tags:["square"] },
+    { id:"cbse-9-maths-ch8-011", front:"In parallelogram ABCD, ∠A = 70°. Find all other angles.", back:"∠C = 70° (opposite), ∠B = ∠D = 110° (adjacent supplementary).", explanation:"Opposite angles are equal; adjacent angles are supplementary.", topic:"Parallelogram", difficulty:"Medium", type:"application", tags:["parallelogram"] },
+    { id:"cbse-9-maths-ch8-012", front:"State the converse of the mid-point theorem.", back:"The line drawn through the midpoint of one side of a triangle, parallel to another side, bisects the third side.", explanation:"This converse is equally important for proofs.", topic:"Mid-Point Theorem", difficulty:"Medium", type:"definition", tags:["mid-point","converse"] },
+    { id:"cbse-9-maths-ch8-013", front:"If the diagonals of a quadrilateral bisect each other, it is a _____.", back:"Parallelogram.", explanation:"This is the converse of the diagonal property of a parallelogram.", topic:"Parallelogram", difficulty:"Medium", type:"fill-blank", tags:["parallelogram","diagonals"] },
+    { id:"cbse-9-maths-ch8-014", front:"ABCD is a parallelogram. Diagonal AC = 10 cm. Find OA, where O is the intersection of diagonals.", back:"OA = 5 cm. Diagonals of a parallelogram bisect each other.", explanation:"Each diagonal is bisected at the point of intersection.", topic:"Parallelogram", difficulty:"Medium", type:"application", tags:["diagonals"] },
+    { id:"cbse-9-maths-ch8-015", front:"What is a trapezium (trapezoid)?", back:"A quadrilateral with exactly one pair of parallel sides.", explanation:"The parallel sides are called bases; the non-parallel sides are legs.", topic:"Types", difficulty:"Easy", type:"definition", tags:["trapezium"] },
+    { id:"cbse-9-maths-ch8-016", front:"In a triangle ABC, D and E are midpoints of AB and AC. If BC = 8 cm, find DE.", back:"DE = BC/2 = 4 cm (by Mid-Point Theorem).", explanation:"The mid-point segment is half the third side.", topic:"Mid-Point Theorem", difficulty:"Medium", type:"application", tags:["mid-point"] },
+    { id:"cbse-9-maths-ch8-017", front:"Prove that the diagonals of a parallelogram bisect each other.", back:"In △AOB and △COD: AB ∥ CD → alternate angles ∠OAB = ∠OCD and ∠OBA = ∠ODC; AB = CD (opp. sides). By ASA, △AOB ≅ △COD. So OA = OC and OB = OD.", explanation:"ASA congruence with alternate interior angles and opposite sides.", topic:"Parallelogram", difficulty:"Hard", type:"exam-revision", tags:["proof","diagonals"] },
+    { id:"cbse-9-maths-ch8-018", front:"In what special case do the diagonals of a parallelogram also bisect the angles?", back:"When the parallelogram is a rhombus.", explanation:"Diagonals of a rhombus bisect the vertex angles.", topic:"Rhombus", difficulty:"Hard", type:"conceptual", tags:["rhombus"] },
+    { id:"cbse-9-maths-ch8-019", front:"A quadrilateral has all four sides equal and one angle 90°. What shape is it?", back:"A square.", explanation:"Equal sides → rhombus; one right angle → all angles 90° → square.", topic:"Types", difficulty:"Medium", type:"conceptual", tags:["square"] },
+    { id:"cbse-9-maths-ch8-020", front:"The mid-points of the sides of a quadrilateral, when joined in order, form a _____.", back:"A parallelogram.", explanation:"This result follows from the Mid-Point Theorem applied to the diagonals of the quadrilateral.", topic:"Mid-Point Theorem", difficulty:"Hard", type:"exam-revision", tags:["mid-point","parallelogram"] },
+  ]
+};
+export default deck;

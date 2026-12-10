@@ -1,9 +1,9 @@
-import type { Flashcard, FlashcardDeck } from "./types";
+ import type { Flashcard, FlashcardDeck } from "./types";
 
 let cardSeq = 0;
 function card(front: string, back: string, hint?: string, tags?: string[]): Flashcard {
   cardSeq += 1;
-  return { id: `sc-${cardSeq}`, front, back, hint, tags };
+  return { id: `sc-${cardSeq}`, front, back, hint, tags, difficulty: "Medium", type: "definition" };
 }
 
 export const SAMPLE_DECKS: FlashcardDeck[] = [
