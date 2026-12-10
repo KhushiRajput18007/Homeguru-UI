@@ -1,11 +1,9 @@
 import HeaderNew from "@/components/HeaderNew";
 import HeroPlenora from "@/components/landing/HeroPlenora";
-import TrustStrip from "@/components/landing/TrustStrip";
+import SocialProofStrip from "@/components/landing/SocialProofStrip";
 import StorySection from "@/components/landing/StorySection";
-import PillarsSection from "@/components/landing/PillarsSection";
 import RoofSection from "@/components/landing/RoofSection";
 import FlowSection from "@/components/landing/FlowSection";
-import HowItWorksSection from "@/components/HowItWorksSection";
 import PrinciplesSection from "@/components/landing/PrinciplesSection";
 import TutorSection from "@/components/landing/TutorSection";
 import TestimonialSection from "@/components/TestimonialSection";
@@ -43,18 +41,10 @@ export default function HomePage() {
 
       <main className="pl flex-1" style={{ background: "var(--pl-paper)" }}>
         <HeroPlenora />
-        <TrustStrip />
+        <SocialProofStrip />
         <StorySection />
-        <PillarsSection />
         <RoofSection />
         <FlowSection />
-
-        <div style={{ background: "var(--pl-paper)" }}>
-          <div className="pl-container" style={{ paddingBlock: "clamp(72px, 9vw, 128px)" }}>
-            <HowItWorksSection />
-          </div>
-        </div>
-
         <PrinciplesSection />
         <TutorSection />
 
