@@ -1,9 +1,19 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
+
+const SUBJECTS = [
+  "Coding",
+  "Music",
+  "Science",
+  "English",
+  "Chess",
+  "Maths",
+];
 
 export default function HeroPlenora() {
   const heroRef = useRef<HTMLElement>(null);
+  const [subjectIdx, setSubjectIdx] = useState(0);
 
   /* entrance fade only — no scroll/tilt */
   useEffect(() => {
@@ -20,6 +30,19 @@ export default function HeroPlenora() {
     );
   }, []);
 
+  /* cycle changing subject word */
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    const timer = setInterval(() => {
+      setSubjectIdx((prev) => (prev + 1) % SUBJECTS.length);
+    }, 2200);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section
       id="top"
@@ -27,41 +50,187 @@ export default function HeroPlenora() {
       aria-labelledby="hero-title"
       className="pl"
       style={{
-        paddingTop: "clamp(72px, 12vw, 140px)",
+        paddingTop: "clamp(68px, 10vw, 124px)",
         paddingBottom: 0,
         textAlign: "center",
         background: "var(--pl-paper)",
       }}
     >
       <div className="pl-container">
+        {/* ── Top Content (matches reference video) ── */}
+        <div
+          style={{
+            maxWidth: 780,
+            margin: "0 auto",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 20,
+          }}
+        >
+          {/* Top badge pill */}
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              padding: "6px 14px",
+              borderRadius: 999,
+              background: "var(--pl-honey-soft)",
+              border: "1px solid rgba(217, 145, 30, 0.25)",
+              fontSize: "0.8125rem",
+              color: "var(--pl-ink-soft)",
+              fontWeight: 500,
+              lineHeight: 1.2,
+            }}
+          >
+            <span
+              aria-hidden="true"
+              style={{
+                width: 14,
+                height: 14,
+                borderRadius: 999,
+                background: "var(--pl-honey-deep)",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
+              }}
+            >
+              <span
+                style={{
+                  width: 5,
+                  height: 5,
+                  borderRadius: 999,
+                  background: "#ffffff",
+                }}
+              />
+            </span>
+            <span>
+              India&apos;s <strong style={{ color: "var(--pl-ink)", fontWeight: 700 }}>#1</strong>{" "}
+              One-on-One Learning Platform
+            </span>
+          </div>
 
-        {/* ── Text ── */}
-        <div style={{ maxWidth: 720, margin: "0 auto", display: "flex", flexDirection: "column", gap: 24 }}>
+          {/* Two-line animated headline */}
           <h1
             id="hero-title"
             className="pl-display"
-            style={{ margin: 0, fontSize: "clamp(2.35rem, 5.6vw, 4.2rem)" }}
+            style={{
+              margin: 0,
+              fontSize: "clamp(2.3rem, 5.2vw, 4.1rem)",
+              lineHeight: 1.12,
+              letterSpacing: "-0.03em",
+            }}
           >
-            Learn anything, 1 on 1 with the right tutor.
+            <span style={{ display: "block" }}>
+              Learn{" "}
+              <span
+                style={{
+                  position: "relative",
+                  display: "inline-block",
+                  verticalAlign: "bottom",
+                  color: "var(--pl-honey-deep)",
+                  minWidth: "3.4ch",
+                  textAlign: "left",
+                }}
+              >
+                {/* Invisible widest word to prevent horizontal layout shift */}
+                <span aria-hidden="true" style={{ visibility: "hidden" }}>
+                  Science
+                </span>
+                {SUBJECTS.map((word, idx) => {
+                  const isActive = idx === subjectIdx;
+                  const isPrev =
+                    idx === (subjectIdx - 1 + SUBJECTS.length) % SUBJECTS.length;
+                  return (
+                    <span
+                      key={word}
+                      aria-hidden={!isActive}
+                      style={{
+                        position: "absolute",
+                        left: 0,
+                        top: 0,
+                        whiteSpace: "nowrap",
+                        opacity: isActive ? 1 : 0,
+                        transform: isActive
+                          ? "translateY(0)"
+                          : isPrev
+                            ? "translateY(-35%)"
+                            : "translateY(35%)",
+                        transition:
+                          "opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
+                        pointerEvents: isActive ? "auto" : "none",
+                      }}
+                    >
+                      {word}
+                    </span>
+                  );
+                })}
+              </span>
+            </span>
+            <span style={{ display: "block" }}>
+              <span style={{ color: "var(--pl-honey-deep)" }}>1 on 1</span> With
+              the Right Tutor.
+            </span>
           </h1>
-          <p className="pl-body" style={{ margin: "0 auto", maxWidth: 500, fontSize: "clamp(1rem, 1.8vw, 1.125rem)" }}>
-            HomeGuru connects every learner with a verified expert for private
-            1-on-1 sessions — any subject, any age, any goal.
+
+          {/* Subtitle */}
+          <p
+            className="pl-body"
+            style={{
+              margin: "0 auto",
+              maxWidth: 460,
+              fontSize: "clamp(0.975rem, 1.5vw, 1.075rem)",
+              lineHeight: 1.6,
+            }}
+          >
+            Personalised global learning platform for every age,
+            <br className="hidden sm:inline" /> every skill.
           </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center" }}>
+
+          {/* CTAs */}
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 12,
+              justifyContent: "center",
+              marginTop: 4,
+            }}
+          >
             <a href="/find-tutor" className="pl-btn">
               Find your tutor
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M2.5 8H13.5M13.5 8L8 2.5M13.5 8L8 13.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2.5 8H13.5M13.5 8L8 2.5M13.5 8L8 13.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </a>
-            <a href="/become-a-tutor" className="pl-btn pl-btn-ghost">Become a tutor</a>
+            <a href="/become-a-tutor" className="pl-btn pl-btn-ghost">
+              Become a tutor
+            </a>
           </div>
         </div>
 
         {/* ── Canvas — flat, no tilt ── */}
-        <div style={{ maxWidth: 980, margin: "clamp(48px, 6vw, 72px) auto 0", position: "relative" }}>
-
+        <div
+          style={{
+            maxWidth: 980,
+            margin: "clamp(48px, 6vw, 72px) auto 0",
+            position: "relative",
+          }}
+        >
           {/* paint bg wrapper — generous padding so paint shows on all sides */}
           <div
             style={{
@@ -151,15 +320,42 @@ export default function HeroPlenora() {
                 flexShrink: 0,
               }}
             >
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--pl-honey-deep)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="var(--pl-honey-deep)"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
               </svg>
             </span>
             <div style={{ textAlign: "left" }}>
-              <p style={{ margin: 0, fontSize: "0.8125rem", fontWeight: 600, color: "var(--pl-ink)", fontFamily: "Matter, sans-serif", lineHeight: 1.3 }}>
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: "0.8125rem",
+                  fontWeight: 600,
+                  color: "var(--pl-ink)",
+                  fontFamily: "Matter, sans-serif",
+                  lineHeight: 1.3,
+                }}
+              >
                 Live 1-on-1 session
               </p>
-              <p style={{ margin: 0, fontSize: "0.75rem", color: "var(--pl-ink-faint)", fontFamily: "Matter, sans-serif", lineHeight: 1.3 }}>
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: "0.75rem",
+                  color: "var(--pl-ink-faint)",
+                  fontFamily: "Matter, sans-serif",
+                  lineHeight: 1.3,
+                }}
+              >
                 in progress
               </p>
             </div>

@@ -1,5 +1,6 @@
 import HeaderNew from "@/components/HeaderNew";
 import HeroPlenora from "@/components/landing/HeroPlenora";
+import RecognisedByStrip from "@/components/landing/RecognisedByStrip";
 import StorySection from "@/components/landing/StorySection";
 import RoofSection from "@/components/landing/RoofSection";
 import FlowSection from "@/components/landing/FlowSection";

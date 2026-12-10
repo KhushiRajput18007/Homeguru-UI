@@ -72,40 +72,25 @@ export default function TutorSection() {
             </div>
           </div>
 
-          {/* ── Image in a paint canvas ── */}
+          {/* ── Clean image frame (no background image) ── */}
           <div className="md:col-span-6 order-1 md:order-2">
             <div
               style={{
                 position: "relative",
                 borderRadius: 20,
-                padding: "clamp(14px, 2vw, 22px)",
-                backgroundImage: "url(/bg-paint-honey.webp)",
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                border: "1px solid rgba(255,255,255,0.7)",
-                boxShadow: "0 24px 64px rgba(35,28,38,0.16)",
+                padding: 8,
+                background: "var(--pl-paper)",
+                border: "1px solid var(--pl-line)",
+                boxShadow: "0 18px 48px rgba(35,28,38,0.08)",
               }}
             >
-              <div
-                style={{
-                  borderRadius: 14,
-                  overflow: "hidden",
-                  background: "rgba(255,255,255,0.55)",
-                  padding: 7,
-                  border: "1px solid rgba(255,255,255,0.7)",
-                  boxShadow: "0 4px 24px rgba(0,0,0,0.12)",
-                  backdropFilter: "blur(4px)",
-                  WebkitBackdropFilter: "blur(4px)",
-                }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/tutor.png"
-                  alt="A HomeGuru tutor in an online session"
-                  loading="lazy"
-                  style={{ display: "block", width: "100%", height: "auto", borderRadius: 9 }}
-                />
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/tutor.png"
+                alt="A HomeGuru tutor in an online session"
+                loading="lazy"
+                style={{ display: "block", width: "100%", height: "auto", borderRadius: 13 }}
+              />
 
               {/* floating payout tag */}
               <div
