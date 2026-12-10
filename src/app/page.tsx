@@ -1,6 +1,5 @@
 import HeaderNew from "@/components/HeaderNew";
 import HeroPlenora from "@/components/landing/HeroPlenora";
-import SocialProofStrip from "@/components/landing/SocialProofStrip";
 import StorySection from "@/components/landing/StorySection";
 import RoofSection from "@/components/landing/RoofSection";
 import FlowSection from "@/components/landing/FlowSection";
@@ -41,7 +40,6 @@ export default function HomePage() {
 
       <main className="pl flex-1" style={{ background: "var(--pl-paper)" }}>
         <HeroPlenora />
-        <SocialProofStrip />
         <StorySection />
         <RoofSection />
         <FlowSection />
