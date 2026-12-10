@@ -655,27 +655,6 @@ export default function HeaderNew({
                       Get Started
                     </button>
                   </a>
-                  <a href="https://app.homeguruworld.com/login?source=homeguruworld.com">
-                    <button
-                      style={{
-                        fontFamily: fontMatter,
-                        fontWeight: 500,
-                        fontSize: 13,
-                        padding: "9px 22px",
-                        borderRadius: 999,
-                        background: "transparent",
-                        color: "#231c26",
-                        border: "1px solid #e4e1dd",
-                        cursor: "pointer",
-                        letterSpacing: "-0.01em",
-                        transition: "all 0.2s",
-                      }}
-                      onMouseEnter={(e) => { e.currentTarget.style.background = "#f4f3f1"; e.currentTarget.style.borderColor = "#8c8591"; }}
-                      onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.borderColor = "#e4e1dd"; }}
-                    >
-                      Login
-                    </button>
-                  </a>
                 </>
               )}
             </div>
@@ -2409,24 +2388,6 @@ export default function HeaderNew({
                             }}
                           >
                             Get Started
-                          </button>
-                        </a>
-                        <a href="https://app.homeguruworld.com/login?source=homeguruworld.com">
-                          <button
-                            style={{
-                              width: "100%",
-                              fontFamily: fontMatter,
-                              fontWeight: 500,
-                              fontSize: 14,
-                              padding: "11px 20px",
-                              borderRadius: 999,
-                              background: "transparent",
-                              color: "#1d1d1f",
-                              border: "1px solid rgba(0,0,0,0.15)",
-                              cursor: "pointer",
-                            }}
-                          >
-                            Login
                           </button>
                         </a>
                       </>
