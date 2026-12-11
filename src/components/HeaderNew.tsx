@@ -90,9 +90,8 @@ const MORE_ITEMS = [
   { label: "Educational News", href: "/educational-news" },
   { label: "PYQs", href: "/pyqs" },
   { label: "Quiz", href: "/quiz" },
-  { label: "Practice", href: "/practice" },
   { label: "Study Path", href: "/study-path" },
-  { label: "Smart Time Table", href: "/study-timetable" },
+  { label: "Study Time Table", href: "/study-timetable" },
   { label: "Flash Cards", href: "/flashcards" },
   { label: "Focus Time", href: "/focus-time" },
 ] as const;
@@ -1377,7 +1376,6 @@ export default function HeaderNew({
                           setMoreItem(item.label);
                           if (
                             item.label === "Quiz" ||
-                            item.label === "Practice" ||
                             item.label === "Flash Cards"
                           ) {
                             setMoreCategory("Academic");
@@ -1410,98 +1408,6 @@ export default function HeaderNew({
                   {/* Right Side Content Based on Hovered More Item */}
                   {moreItem === "Blogs" && (
                     <div style={{ flex: 1, display: "flex" }}>
-                      <div
-                        style={{
-                          flex: 1,
-                          padding: "24px",
-                          display: "flex",
-                          alignItems: "center",
-                          borderRight: "1px solid rgba(0,0,0,0.06)",
-                        }}
-                      >
-                        <a
-                          href={blogs[0]?.slug ? `/blogs/${blogs[0].slug}` : latestBlogHref}
-                          className="hg-card-link"
-                          style={{
-                            textDecoration: "none",
-                            display: "flex",
-                            flexDirection: "column",
-                            gap: 14,
-                            width: "100%",
-                            background: "#ffffff",
-                            borderRadius: 16,
-                            padding: "20px",
-                            border: "1px solid rgba(0,0,0,0.07)",
-                            boxShadow: "0 2px 12px rgba(0,0,0,0.05)",
-                            transition: "box-shadow 0.2s, transform 0.2s",
-                          }}
-                          onMouseEnter={(e) => {
-                            e.currentTarget.style.boxShadow = "0 8px 28px rgba(0,0,0,0.10)";
-                            e.currentTarget.style.transform = "translateY(-1px)";
-                          }}
-                          onMouseLeave={(e) => {
-                            e.currentTarget.style.boxShadow = "0 2px 12px rgba(0,0,0,0.05)";
-                            e.currentTarget.style.transform = "translateY(0)";
-                          }}
-                        >
-                          <div style={{ display: "flex", gap: 16, alignItems: "flex-start" }}>
-                            {blogs[0]?.coverImage || latestBlogImage ? (
-                              <img
-                                src={blogs[0]?.coverImage || latestBlogImage}
-                                alt={blogs[0]?.title || latestBlogTitle}
-                                style={{
-                                  width: 84,
-                                  height: 84,
-                                  borderRadius: 12,
-                                  objectFit: "cover",
-                                  flexShrink: 0,
-                                  boxShadow: "0 2px 12px rgba(0,0,0,0.1)",
-                                }}
-                              />
-                            ) : (
-                              <div
-                                style={{
-                                  width: 84,
-                                  height: 84,
-                                  borderRadius: 12,
-                                  flexShrink: 0,
-                                  background: "#F5F5F5",
-                                }}
-                              />
-                            )}
-                            <div style={{ flex: 1, paddingTop: 2 }}>
-                              <p
-                                style={{
-                                  fontFamily: fontMatter,
-                                  fontSize: 15.5,
-                                  fontWeight: 600,
-                                  color: "#1d1d1f",
-                                  lineHeight: 1.3,
-                                  margin: "0 0 8px",
-                                  letterSpacing: "-0.02em",
-                                }}
-                              >
-                                {blogs[0]?.title || latestBlogTitle}
-                              </p>
-                              <span style={{ fontFamily: fontMatter, fontSize: 12, color: "#86868b" }}>
-                                Latest Post
-                              </span>
-                            </div>
-                          </div>
-                          <p
-                            style={{
-                              fontFamily: fontMatter,
-                              fontSize: 12.5,
-                              color: "#6e6e73",
-                              lineHeight: 1.6,
-                              margin: 0,
-                            }}
-                          >
-                            Stay updated with the latest news, tips, and stories from the HomeGuru community.
-                          </p>
-                        </a>
-                      </div>
-
                       <div
                         style={{
                           flex: 1.35,
@@ -1581,71 +1487,6 @@ export default function HeaderNew({
 
                   {moreItem === "Educational News" && (
                     <div style={{ flex: 1, display: "flex" }}>
-                      <div
-                        style={{
-                          flex: 1,
-                          padding: "24px",
-                          display: "flex",
-                          alignItems: "center",
-                          borderRight: "1px solid rgba(0,0,0,0.06)",
-                        }}
-                      >
-                        <a
-                          href="/educational-news"
-                          className="hg-card-link"
-                          style={{
-                            textDecoration: "none",
-                            display: "flex",
-                            flexDirection: "column",
-                            gap: 12,
-                            width: "100%",
-                            background: "#ffffff",
-                            borderRadius: 16,
-                            padding: "20px",
-                            border: "1px solid rgba(0,0,0,0.07)",
-                            boxShadow: "0 2px 12px rgba(0,0,0,0.05)",
-                          }}
-                        >
-                          <span
-                            style={{
-                              fontFamily: fontMatter,
-                              fontSize: 10.5,
-                              fontWeight: 600,
-                              color: "#d9911e",
-                              background: "#fdf1d8",
-                              padding: "3px 9px",
-                              borderRadius: 999,
-                              width: "fit-content",
-                            }}
-                          >
-                            Featured Update
-                          </span>
-                          <p
-                            style={{
-                              fontFamily: fontMatter,
-                              fontSize: 15.5,
-                              fontWeight: 600,
-                              color: "#1d1d1f",
-                              lineHeight: 1.35,
-                              margin: 0,
-                            }}
-                          >
-                            {DUMMY_EDU_NEWS[0].title}
-                          </p>
-                          <p
-                            style={{
-                              fontFamily: fontMatter,
-                              fontSize: 12.5,
-                              color: "#6e6e73",
-                              lineHeight: 1.6,
-                              margin: 0,
-                            }}
-                          >
-                            {DUMMY_EDU_NEWS[0].summary}
-                          </p>
-                        </a>
-                      </div>
-
                       <div
                         style={{
                           flex: 1.35,
@@ -1783,13 +1624,9 @@ export default function HeaderNew({
                     </div>
                   )}
 
-                  {(moreItem === "Quiz" || moreItem === "Practice" || moreItem === "Flash Cards") && (() => {
+                  {(moreItem === "Quiz" || moreItem === "Flash Cards") && (() => {
                     const baseRoute =
-                      moreItem === "Quiz"
-                        ? "/quiz"
-                        : moreItem === "Practice"
-                        ? "/practice"
-                        : "/flashcards";
+                      moreItem === "Quiz" ? "/quiz" : "/flashcards";
                     const isFlashCards = moreItem === "Flash Cards";
                     const classList =
                       moreCategory === "Academic" && moreBoard
@@ -1809,7 +1646,9 @@ export default function HeaderNew({
                           }}
                         >
                           <span style={labelStyle}>Explore</span>
-                          {CATEGORIES.map((cat) => (
+                          {CATEGORIES.filter((cat) =>
+                            isFlashCards ? cat !== "Non-Academic" && cat !== "Languages" : true
+                          ).map((cat) => (
                             <div
                               key={cat}
                               onMouseEnter={() => {
@@ -2065,9 +1904,7 @@ export default function HeaderNew({
                                   margin: "0 0 6px",
                                 }}
                               >
-                                {moreItem === "Practice"
-                                  ? "Interactive Practice"
-                                  : moreItem === "Flash Cards"
+                                {moreItem === "Flash Cards"
                                   ? "Active Recall Flash Cards"
                                   : "Topic-wise Quizzes"}
                               </p>
@@ -2108,7 +1945,7 @@ export default function HeaderNew({
                   })()}
 
                   {(moreItem === "Study Path" ||
-                    moreItem === "Smart Time Table" ||
+                    moreItem === "Study Time Table" ||
                     moreItem === "Focus Time") && (
                     <div
                       style={{
@@ -2123,7 +1960,7 @@ export default function HeaderNew({
                       <span style={{ ...labelStyle, padding: 0, marginBottom: 0 }}>
                         {moreItem === "Focus Time"
                           ? "Pomodoro & Calm Study Music"
-                          : moreItem === "Smart Time Table"
+                          : moreItem === "Study Time Table"
                           ? "Daily Schedule Planner"
                           : "Guided Learning Roadmap"}
                       </span>
@@ -2139,8 +1976,8 @@ export default function HeaderNew({
                       >
                         {moreItem === "Focus Time"
                           ? "Stay in deep focus with Pomodoro & calm ambient music."
-                          : moreItem === "Smart Time Table"
-                          ? "Balance classes, revision, and breaks with a smart timetable."
+                          : moreItem === "Study Time Table"
+                          ? "Balance classes, revision, and breaks with a study timetable."
                           : "Follow a clear step-by-step study path tailored to your goal."}
                       </h3>
                       <p
@@ -2155,7 +1992,7 @@ export default function HeaderNew({
                       >
                         {moreItem === "Focus Time"
                           ? "Run 25-minute focus blocks with 5-minute breaks and gentle ambient study sounds."
-                          : moreItem === "Smart Time Table"
+                          : moreItem === "Study Time Table"
                           ? "Organise your weekly subjects, homework, and exam prep without burnout."
                           : "Track syllabus milestones across CBSE, ICSE, IB, IGCSE, and competitive exams."}
                       </p>
@@ -2164,7 +2001,7 @@ export default function HeaderNew({
                           href={
                             moreItem === "Focus Time"
                               ? "/focus-time"
-                              : moreItem === "Smart Time Table"
+                              : moreItem === "Study Time Table"
                               ? "/study-timetable"
                               : "/study-path"
                           }
@@ -2184,8 +2021,8 @@ export default function HeaderNew({
                         >
                           {moreItem === "Focus Time"
                             ? "Launch Focus Timer →"
-                            : moreItem === "Smart Time Table"
-                            ? "Open Smart Time Table →"
+                            : moreItem === "Study Time Table"
+                            ? "Open Study Time Table →"
                             : "Explore Study Path →"}
                         </a>
                       </div>
@@ -2223,9 +2060,8 @@ export default function HeaderNew({
                     { label: "Educational News", href: "/educational-news" },
                     { label: "PYQs", href: "/pyqs" },
                     { label: "Quiz", href: "/quiz" },
-                    { label: "Practice", href: "/practice" },
                     { label: "Study Path", href: "/study-path" },
-                    { label: "Smart Time Table", href: "/study-timetable" },
+                    { label: "Study Time Table", href: "/study-timetable" },
                     { label: "Flash Cards", href: "/flashcards" },
                     { label: "Focus Time", href: "/focus-time" },
                   ].map(({ label, href }) => (

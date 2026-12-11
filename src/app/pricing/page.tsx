@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import MirroredPage from "@/components/MirroredPage";
-import { fetchMirroredPage } from "@/lib/liveMirror";
+import PageShell from "@/components/PageShell";
+import PricingClient from "./PricingClient";
 
-export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Pricing — Transparent 1-on-1 Tutoring Plans | HomeGuru",
+  description:
+    "Explore HomeGuru 1-on-1 tutoring plans for CBSE, ICSE, IB, IGCSE, JEE, NEET & skills. Book a free demo class first.",
+};
 
-export async function generateMetadata(): Promise<Metadata> {
-  const data = await fetchMirroredPage("/pricing");
-  return { title: data?.title || "Pricing | HomeGuru", description: data?.description };
-}
-
-export default async function PricingPage() {
-  const data = await fetchMirroredPage("/pricing");
-  if (!data) notFound();
-  return <MirroredPage data={data} />;
+export default function PricingPage() {
+  return (
+    <PageShell>
+      <PricingClient />
+    </PageShell>
+  );
 }

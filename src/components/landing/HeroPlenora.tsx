@@ -201,7 +201,8 @@ export default function HeroPlenora() {
               textTransform: "uppercase",
               color: "#4a4a4a",
               fontWeight: 500,
-              lineHeight: 1,
+              lineHeight: 1.3,
+              maxWidth: "100%",
               willChange: "transform, opacity",
             }}
           >
@@ -216,7 +217,7 @@ export default function HeroPlenora() {
               fontFamily:
                 'var(--font-site-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif',
               fontWeight: 400,
-              fontSize: "clamp(2.35rem, 4.9vw, 4.15rem)",
+              fontSize: "clamp(1.85rem, 4.9vw, 4.15rem)",
               lineHeight: 1.07,
               letterSpacing: "-0.035em",
               color: "#111111",
@@ -279,7 +280,7 @@ export default function HeroPlenora() {
       {/* ── Framed Background Image with Side Spacing from Screen Edges ── */}
       <div
         style={{
-          paddingInline: "clamp(28px, 7vw, 108px)",
+          paddingInline: "clamp(16px, 7vw, 108px)",
           maxWidth: 1320,
           margin: "0 auto",
         }}
@@ -291,7 +292,7 @@ export default function HeroPlenora() {
             backgroundImage: "url(/hero-bg.jpg)",
             backgroundSize: "cover",
             backgroundPosition: "center",
-            padding: "clamp(40px, 6vw, 84px) clamp(24px, 5.5vw, 80px)",
+            padding: "clamp(22px, 6vw, 84px) clamp(14px, 5.5vw, 80px)",
             overflow: "hidden",
             borderRadius: 6,
             border: "1px solid rgba(17, 17, 17, 0.08)",
@@ -328,95 +329,11 @@ export default function HeroPlenora() {
                 }}
               />
             </div>
-
-            {/* Floating notification card — bottom left */}
-            <div
-              aria-hidden="true"
-              style={{
-                position: "absolute",
-                left: "clamp(10px, 2vw, 24px)",
-                bottom: "clamp(12px, 2.5vw, 24px)",
-                zIndex: 10,
-                display: "flex",
-                alignItems: "center",
-                gap: 10,
-                background: "rgba(255,255,255,0.94)",
-                backdropFilter: "blur(10px)",
-                WebkitBackdropFilter: "blur(10px)",
-                border: "1px solid rgba(255,255,255,0.95)",
-                borderRadius: 12,
-                padding: "10px 14px",
-                boxShadow: "0 10px 28px rgba(35,28,38,0.16)",
-              }}
-            >
-              <span
-                style={{
-                  width: 34,
-                  height: 34,
-                  borderRadius: 9,
-                  background: "var(--pl-honey-soft)",
-                  display: "grid",
-                  placeItems: "center",
-                  flexShrink: 0,
-                }}
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="17"
-                  height="17"
-                  fill="none"
-                  stroke="var(--pl-honey-deep)"
-                  strokeWidth="1.7"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                </svg>
-              </span>
-              <div style={{ textAlign: "left" }}>
-                <p
-                  style={{
-                    margin: 0,
-                    fontSize: "0.8125rem",
-                    fontWeight: 600,
-                    color: "var(--pl-ink)",
-                    lineHeight: 1.3,
-                  }}
-                >
-                  Live 1-on-1 session
-                </p>
-                <p
-                  style={{
-                    margin: 0,
-                    fontSize: "0.75rem",
-                    color: "var(--pl-ink-faint)",
-                    lineHeight: 1.3,
-                  }}
-                >
-                  in progress
-                </p>
-              </div>
-              <span
-                style={{
-                  width: 8,
-                  height: 8,
-                  borderRadius: 999,
-                  background: "#22c55e",
-                  flexShrink: 0,
-                  animation: "heroPulse 1.8s ease-in-out infinite",
-                }}
-              />
-            </div>
           </div>
         </div>
       </div>
 
       <style>{`
-        @keyframes heroPulse {
-          0%, 100% { opacity: 1; transform: scale(1); }
-          50%       { opacity: 0.4; transform: scale(1.3); }
-        }
         @keyframes heroWordIn {
           0% { opacity: 0; transform: translateY(12px); }
           100% { opacity: 1; transform: translateY(0); }

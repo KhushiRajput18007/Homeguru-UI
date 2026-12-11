@@ -173,9 +173,9 @@ export default function FlowSection() {
             gap: "clamp(32px, 5vw, 72px)",
           }}
         >
-          {/* Left Sticky Showcase Frame */}
+          {/* Left Sticky Showcase Frame (desktop) */}
           <div
-            className="lg:col-span-7 lg:sticky"
+            className="hidden lg:block lg:col-span-7 lg:sticky"
             style={{
               top: 88,
             }}
@@ -252,6 +252,7 @@ export default function FlowSection() {
                     stepRefs.current[idx] = el;
                   }}
                   onClick={() => setActiveIdx(idx)}
+                  className="flow-step-item"
                   style={{
                     cursor: "pointer",
                     opacity: isActive ? 1 : 0.48,
@@ -306,12 +307,54 @@ export default function FlowSection() {
                   >
                     {step.desc}
                   </p>
+
+                  {/* Mobile-only step preview image */}
+                  <div
+                    className="lg:hidden mt-5"
+                    style={{
+                      background: "#f4f4f3",
+                      border: "1px solid rgba(17, 17, 17, 0.08)",
+                      borderRadius: 6,
+                      padding: 14,
+                    }}
+                  >
+                    <div
+                      style={{
+                        borderRadius: 6,
+                        overflow: "hidden",
+                        background: "#ffffff",
+                        border: "1px solid rgba(17, 17, 17, 0.09)",
+                        aspectRatio: "16 / 10",
+                      }}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={step.img}
+                        alt={step.imgAlt}
+                        loading="lazy"
+                        style={{
+                          display: "block",
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                        }}
+                      />
+                    </div>
+                  </div>
                 </div>
               );
             })}
           </div>
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 1023px) {
+          .flow-step-item {
+            opacity: 1 !important;
+          }
+        }
+      `}</style>
     </section>
   );
 }

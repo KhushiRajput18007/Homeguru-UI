@@ -53,7 +53,7 @@ export default function HomePage() {
 
         <div style={{ background: "var(--pl-paper)" }}>
           <div className="pl-container" style={{ paddingBlock: "clamp(72px, 9vw, 128px)" }}>
-            <TestimonialSection />
+            <TestimonialSection showVideos />
           </div>
         </div>
 

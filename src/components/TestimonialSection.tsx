@@ -274,7 +274,11 @@ function VideoModal({ v, onClose }: { v: VideoItem; onClose: () => void }) {
   );
 }
 
-export default function TestimonialSection() {
+export default function TestimonialSection({
+  showVideos = false,
+}: {
+  showVideos?: boolean;
+}) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [activeVideo, setActiveVideo] = useState<VideoItem | null>(null);
   const [isMobile, setIsMobile] = useState(false);
@@ -299,111 +303,115 @@ export default function TestimonialSection() {
 
   return (
     <section className="flex flex-col gap-12 w-full">
-      <div className="flex flex-col items-center text-center gap-4">
-        <div
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full"
-          style={{ background: "#fdf1d8", border: "1px solid #FDDCBB" }}
-        >
-          <Stars count={5} />
-          <span className="font-matter text-xs font-semibold text-orange-500">4.6 / 5 on Google</span>
-        </div>
-        <h2 className="font-season-mix text-3xl md:text-[44px] text-black leading-[1.1] tracking-tight">
-          Real Stories, Real Results
-        </h2>
-        <p className="font-matter text-gray-400 text-base max-w-md">
-          Verified reviews from students, parents and tutors on Google.
-        </p>
-      </div>
-
-      <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <span
-            style={{
-              fontFamily: "Matter, sans-serif",
-              fontSize: "13px",
-              fontWeight: 600,
-              color: "#111",
-            }}
+      {showVideos && (
+        <div className="flex flex-col items-center text-center gap-4">
+          <div
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full"
+            style={{ background: "#fdf1d8", border: "1px solid #FDDCBB" }}
           >
-            Hear it from them, not us.
-          </span>
-          <span
-            style={{
-              fontFamily: "Matter, sans-serif",
-              fontSize: "12px",
-              color: "#C4C4C4",
-            }}
-          >
-            real stories
-          </span>
+            <Stars count={5} />
+            <span className="font-matter text-xs font-semibold text-orange-500">4.6 / 5 on Google</span>
+          </div>
+          <h2 className="font-season-mix text-3xl md:text-[44px] text-black leading-[1.1] tracking-tight">
+            Real Stories, Real Results
+          </h2>
+          <p className="font-matter text-gray-400 text-base max-w-md">
+            Verified reviews from students, parents and tutors on Google.
+          </p>
         </div>
+      )}
 
-        <DraggableMarquee
-          speed={0.6}
-          gapClassName="gap-4"
-          className="py-2"
-          items={VIDEOS.map((_, idx) => ({
-            id: idx,
-            src: VIDEO_THUMBS[idx],
-            alt: `Video ${idx + 1}`,
-          }))}
-          renderItem={(_, originalIndex) => {
-            const video = VIDEOS[originalIndex % VIDEOS.length];
-            return (
-              <div
-                onClick={() => setActiveVideo(video)}
-                style={{
-                  position: "relative",
-                  width: "180px",
-                  height: "240px",
-                  borderRadius: "20px",
-                  overflow: "hidden",
-                  cursor: "pointer",
-                  flexShrink: 0,
-                  background: "#0a0a0a",
-                  boxShadow: "0 4px 16px rgba(0,0,0,0.1)",
-                }}
-              >
-                <img
-                  src={VIDEO_THUMBS[originalIndex % VIDEOS.length]}
-                  alt={`Video ${(originalIndex % VIDEOS.length) + 1}`}
-                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-                  draggable={false}
-                />
+      {showVideos && (
+        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <span
+              style={{
+                fontFamily: "Matter, sans-serif",
+                fontSize: "13px",
+                fontWeight: 600,
+                color: "#111",
+              }}
+            >
+              Hear it from them, not us.
+            </span>
+            <span
+              style={{
+                fontFamily: "Matter, sans-serif",
+                fontSize: "12px",
+                color: "#C4C4C4",
+              }}
+            >
+              real stories
+            </span>
+          </div>
+
+          <DraggableMarquee
+            speed={0.6}
+            gapClassName="gap-4"
+            className="py-2"
+            items={VIDEOS.map((_, idx) => ({
+              id: idx,
+              src: VIDEO_THUMBS[idx],
+              alt: `Video ${idx + 1}`,
+            }))}
+            renderItem={(_, originalIndex) => {
+              const video = VIDEOS[originalIndex % VIDEOS.length];
+              return (
                 <div
+                  onClick={() => setActiveVideo(video)}
                   style={{
-                    position: "absolute",
-                    inset: 0,
-                    background: "linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 55%)",
-                    pointerEvents: "none",
-                  }}
-                />
-                <div
-                  style={{
-                    position: "absolute",
-                    top: "50%",
-                    left: "50%",
-                    transform: "translate(-50%,-50%)",
-                    width: "42px",
-                    height: "42px",
-                    borderRadius: "50%",
-                    background: "rgba(255,255,255,0.92)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    boxShadow: "0 4px 20px rgba(0,0,0,0.2)",
-                    pointerEvents: "none",
+                    position: "relative",
+                    width: "180px",
+                    height: "240px",
+                    borderRadius: "20px",
+                    overflow: "hidden",
+                    cursor: "pointer",
+                    flexShrink: 0,
+                    background: "#0a0a0a",
+                    boxShadow: "0 4px 16px rgba(0,0,0,0.1)",
                   }}
                 >
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="#111" style={{ marginLeft: "2px" }}>
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
+                  <img
+                    src={VIDEO_THUMBS[originalIndex % VIDEOS.length]}
+                    alt={`Video ${(originalIndex % VIDEOS.length) + 1}`}
+                    style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                    draggable={false}
+                  />
+                  <div
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      background: "linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 55%)",
+                      pointerEvents: "none",
+                    }}
+                  />
+                  <div
+                    style={{
+                      position: "absolute",
+                      top: "50%",
+                      left: "50%",
+                      transform: "translate(-50%,-50%)",
+                      width: "42px",
+                      height: "42px",
+                      borderRadius: "50%",
+                      background: "rgba(255,255,255,0.92)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      boxShadow: "0 4px 20px rgba(0,0,0,0.2)",
+                      pointerEvents: "none",
+                    }}
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#111" style={{ marginLeft: "2px" }}>
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </div>
                 </div>
-              </div>
-            );
-          }}
-        />
-      </div>
+              );
+            }}
+          />
+        </div>
+      )}
 
       {/* 3D Stacked Review Carousel (matching /teach, responsive on mobile) */}
       <div

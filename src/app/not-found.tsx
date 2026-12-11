@@ -1,12 +1,15 @@
+import Link from "next/link";
 import PageShell from "@/components/PageShell";
 
 export default function NotFound() {
   return (
     <PageShell>
       <main
+        className="pl"
         style={{
-          fontFamily: "Matter, sans-serif",
-          background: "#ffffff",
+          fontFamily:
+            'var(--font-site-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif',
+          background: "var(--pl-paper)",
           minHeight: "75vh",
           display: "flex",
           alignItems: "center",
@@ -17,61 +20,42 @@ export default function NotFound() {
         <div style={{ textAlign: "center", maxWidth: 520 }}>
           <span
             style={{
-              display: "inline-block",
-              fontSize: 12,
-              fontWeight: 600,
-              color: "#231c26",
-              background: "#fdf1d8",
-              padding: "5px 14px",
-              borderRadius: 999,
-              marginBottom: 14,
+              display: "inline-flex",
+              padding: "7px 14px",
+              borderRadius: 6,
+              border: "1px solid rgba(17, 17, 17, 0.14)",
+              fontSize: "0.6875rem",
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "#4a4a4a",
+              fontWeight: 500,
+              marginBottom: 18,
             }}
           >
-            404 • Page Not Found
+            404 · Page Not Found
           </span>
           <h1
             style={{
-              fontFamily: "'Season Mix', Georgia, serif",
-              fontSize: "clamp(28px, 4vw, 44px)",
-              color: "#231c26",
-              margin: "0 0 12px",
               fontWeight: 400,
+              fontSize: "clamp(1.85rem, 4vw, 2.85rem)",
+              letterSpacing: "-0.035em",
+              lineHeight: 1.08,
+              color: "#111111",
+              margin: "0 0 14px",
             }}
           >
-            We couldn&apos;t find that page
+            We couldn&apos;t find that page.
           </h1>
-          <p style={{ fontSize: 15, color: "#5d5562", margin: "0 0 26px", lineHeight: 1.7 }}>
+          <p className="pl-body" style={{ fontSize: "1rem", margin: "0 0 26px", lineHeight: 1.65 }}>
             The link may have moved, or you can explore our 10,000+ verified 1-on-1 tutors below.
           </p>
           <div style={{ display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
-            <a
-              href="/"
-              style={{
-                background: "#231c26",
-                color: "#fff",
-                padding: "12px 24px",
-                borderRadius: 999,
-                fontSize: 14,
-                fontWeight: 600,
-                textDecoration: "none",
-              }}
-            >
-              Back to Home
-            </a>
-            <a
-              href="/find-tutor"
-              style={{
-                background: "#231c26",
-                color: "#fff",
-                padding: "12px 24px",
-                borderRadius: 999,
-                fontSize: 14,
-                fontWeight: 600,
-                textDecoration: "none",
-              }}
-            >
+            <Link href="/" className="pl-btn">
+              Back to Home →
+            </Link>
+            <Link href="/find-tutor" className="pl-btn pl-btn-ghost">
               Find a Tutor
-            </a>
+            </Link>
           </div>
         </div>
       </main>

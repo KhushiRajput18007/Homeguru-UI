@@ -73,7 +73,7 @@ export default function TutorSection() {
           </div>
 
           {/* ── Clean image frame (no background image) ── */}
-          <div className="md:col-span-6 order-1 md:order-2">
+          <div className="md:col-span-6 order-1 md:order-2 mb-4 md:mb-0">
             <div
               style={{
                 position: "relative",

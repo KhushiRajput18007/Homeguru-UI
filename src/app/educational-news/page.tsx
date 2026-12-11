@@ -41,82 +41,104 @@ const NEWS_ITEMS = [
 export default function EducationalNewsPage() {
   return (
     <PageShell>
-      <main style={{ fontFamily: "Matter, sans-serif", background: "#ffffff", minHeight: "100vh" }}>
-        <div style={{ maxWidth: 1040, margin: "0 auto", padding: "112px 20px 0" }}>
-          <nav style={{ fontSize: 12, color: "#8c8591", display: "flex", gap: 6 }}>
-            <a href="/" style={{ color: "#8c8591", textDecoration: "none" }}>
+      <main
+        className="pl"
+        style={{
+          fontFamily:
+            'var(--font-site-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif',
+          background: "var(--pl-paper)",
+          minHeight: "100vh",
+        }}
+      >
+        <div className="pl-container" style={{ paddingTop: "clamp(88px, 10vw, 120px)" }}>
+          <nav style={{ fontSize: 12, color: "var(--pl-ink-faint)", display: "flex", gap: 6 }}>
+            <a href="/" style={{ color: "var(--pl-ink-faint)", textDecoration: "none" }}>
               Home
             </a>
             <span>/</span>
-            <span style={{ color: "#555", fontWeight: 500 }}>Educational News</span>
+            <span style={{ color: "var(--pl-ink)", fontWeight: 500 }}>Educational News</span>
           </nav>
         </div>
 
         <section
           style={{
-            background: "#fff",
-            borderBottom: "1px solid #e4e1dd",
-            padding: "40px 20px 36px",
+            background: "var(--pl-paper)",
+            borderBottom: "1px solid rgba(17, 17, 17, 0.08)",
+            padding: "clamp(32px, 5vw, 56px) 20px",
             textAlign: "center",
-            marginTop: 12,
           }}
         >
-          <div style={{ maxWidth: 640, margin: "0 auto" }}>
-            <h1
+          <div style={{ maxWidth: 680, margin: "0 auto", display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
+            <span
               style={{
-                fontFamily: "'Season Mix', Georgia, serif",
-                fontSize: "clamp(26px, 4vw, 42px)",
-                color: "#231c26",
-                margin: "0 0 12px",
-                fontWeight: 400,
+                display: "inline-flex",
+                padding: "7px 14px",
+                borderRadius: 6,
+                border: "1px solid rgba(17, 17, 17, 0.14)",
+                fontSize: "0.6875rem",
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                color: "#4a4a4a",
+                fontWeight: 500,
               }}
             >
-              Educational <span style={{ color: "#231c26" }}>News</span> &amp; Updates
+              Updates &amp; Notifications
+            </span>
+            <h1
+              style={{
+                fontWeight: 400,
+                fontSize: "clamp(2rem, 4.2vw, 3.25rem)",
+                lineHeight: 1.08,
+                letterSpacing: "-0.035em",
+                color: "#111111",
+                margin: 0,
+              }}
+            >
+              Educational News &amp; Updates
             </h1>
-            <p style={{ fontSize: 15, color: "#5d5562", margin: 0, lineHeight: 1.7 }}>
+            <p className="pl-body" style={{ fontSize: "1rem", margin: 0 }}>
               Board notifications, exam dates, syllabus updates, and study insights.
             </p>
           </div>
         </section>
 
         <div
+          className="pl-container"
           style={{
-            maxWidth: 1040,
-            margin: "0 auto",
-            padding: "40px 20px 72px",
+            paddingBlock: "clamp(36px, 5vw, 64px)",
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
-            gap: 18,
+            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+            gap: 20,
           }}
         >
           {NEWS_ITEMS.map((item) => (
             <div
               key={item.title}
+              className="pl-card"
               style={{
-                background: "#fff",
-                border: "1px solid #e4e1dd",
-                borderRadius: 18,
-                padding: "22px 20px",
+                padding: "24px 22px",
+                borderRadius: 12,
+                border: "1px solid rgba(17, 17, 17, 0.08)",
               }}
             >
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11.5, marginBottom: 10 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12, marginBottom: 12 }}>
                 <span
                   style={{
-                    color: "#231c26",
-                    fontWeight: 700,
-                    background: "#fdf1d8",
-                    padding: "3px 10px",
-                    borderRadius: 999,
+                    color: "#111111",
+                    fontWeight: 500,
+                    background: "var(--pl-honey-soft)",
+                    padding: "4px 10px",
+                    borderRadius: 6,
                   }}
                 >
                   {item.tag}
                 </span>
-                <span style={{ color: "#8c8591" }}>{item.date}</span>
+                <span style={{ color: "var(--pl-ink-faint)" }}>{item.date}</span>
               </div>
-              <h2 style={{ fontSize: 17, fontWeight: 600, color: "#231c26", margin: "0 0 8px", lineHeight: 1.35 }}>
+              <h2 style={{ fontSize: "1.125rem", fontWeight: 500, color: "#111111", margin: "0 0 8px", lineHeight: 1.35, letterSpacing: "-0.02em" }}>
                 {item.title}
               </h2>
-              <p style={{ fontSize: 13.5, color: "#5d5562", margin: 0, lineHeight: 1.65 }}>
+              <p className="pl-body" style={{ fontSize: "0.875rem", margin: 0, lineHeight: 1.6 }}>
                 {item.summary}
               </p>
             </div>

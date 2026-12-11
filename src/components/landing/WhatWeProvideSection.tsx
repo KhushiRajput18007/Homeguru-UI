@@ -472,10 +472,16 @@ export default function WhatWeProvideSection() {
             transform: none !important;
           }
           .wwp-word {
-            font-size: clamp(1.5rem, 6.5vw, 2.2rem);
+            font-size: clamp(1.45rem, 6.2vw, 2.2rem);
+          }
+          .wwp-icon-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
           }
           .wwp-callout {
             align-self: flex-start;
+            max-width: 100%;
           }
         }
       `}</style>

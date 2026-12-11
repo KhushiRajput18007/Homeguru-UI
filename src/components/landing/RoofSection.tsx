@@ -59,6 +59,7 @@ const TABS: Tab[] = [
 export default function RoofSection() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
   const manualLockUntil = useRef<number>(0);
 
@@ -126,8 +127,17 @@ export default function RoofSection() {
     >
       <div className="roof-sticky-wrap">
         <div className="roof-inner">
-          {/* Top hairline + tiny uppercase kicker */}
-          <div className="roof-kicker-bar">
+          {/* Top hairline + tiny uppercase kicker (+ mobile 3-dots switcher) */}
+          <div
+            className="roof-kicker-bar"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 12,
+              position: "relative",
+            }}
+          >
             <span
               style={{
                 fontSize: "0.7rem",
@@ -139,13 +149,93 @@ export default function RoofSection() {
             >
               The product · Everything under one roof
             </span>
+
+            {/* Mobile-only 3-dots menu button */}
+            <div className="roof-mobile-menu-wrap">
+              <button
+                type="button"
+                aria-label="Switch product feature"
+                aria-expanded={mobileMenuOpen}
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  width: 34,
+                  height: 34,
+                  borderRadius: 8,
+                  border: "1px solid #e4e4e7",
+                  background: "#ffffff",
+                  color: "#111111",
+                  cursor: "pointer",
+                }}
+              >
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <circle cx="3" cy="8" r="1.4" />
+                  <circle cx="8" cy="8" r="1.4" />
+                  <circle cx="13" cy="8" r="1.4" />
+                </svg>
+              </button>
+
+              {mobileMenuOpen && (
+                <div
+                  role="menu"
+                  aria-label="Product areas"
+                  style={{
+                    position: "absolute",
+                    top: "calc(100% + 6px)",
+                    right: 0,
+                    zIndex: 40,
+                    minWidth: 190,
+                    background: "#ffffff",
+                    border: "1px solid #e4e4e7",
+                    borderRadius: 10,
+                    boxShadow: "0 16px 36px rgba(17, 17, 17, 0.12)",
+                    padding: 6,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 2,
+                  }}
+                >
+                  {TABS.map((t, idx) => {
+                    const isActive = idx === activeIdx;
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          handleSelect(idx);
+                          setMobileMenuOpen(false);
+                        }}
+                        style={{
+                          textAlign: "left",
+                          padding: "10px 12px",
+                          borderRadius: 7,
+                          border: "none",
+                          background: isActive ? "#f4f4f5" : "transparent",
+                          color: isActive ? "#111111" : "#52525b",
+                          fontWeight: isActive ? 600 : 500,
+                          fontSize: "0.875rem",
+                          cursor: "pointer",
+                        }}
+                      >
+                        {t.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           </div>
 
-          {/* 3-Column Edge-to-Edge Showcase matching reference video */}
+          {/* 2-Column Showcase */}
           <div className="roof-usecases-grid">
-            {/* Column 1: Large stacked titles at top + active description at bottom */}
+            {/* Column 1: Desktop stacked titles + Mobile single active title + description */}
             <div className="roof-left-col">
+              {/* Desktop stacked tablist */}
               <div
+                className="roof-desktop-tabs"
                 role="tablist"
                 aria-label="Product areas"
                 style={{
@@ -176,7 +266,7 @@ export default function RoofSection() {
                         margin: 0,
                         textAlign: "left",
                         cursor: "pointer",
-                        fontSize: "clamp(2.1rem, 4.1vw, 3.6rem)",
+                        fontSize: "clamp(1.65rem, 4.1vw, 3.6rem)",
                         fontWeight: 500,
                         letterSpacing: "-0.04em",
                         lineHeight: 1.07,
@@ -193,6 +283,21 @@ export default function RoofSection() {
                   );
                 })}
               </div>
+
+              {/* Mobile-only active title */}
+              <h3
+                className="roof-mobile-active-title"
+                style={{
+                  margin: 0,
+                  fontSize: "1.85rem",
+                  fontWeight: 500,
+                  letterSpacing: "-0.035em",
+                  lineHeight: 1.1,
+                  color: "#111111",
+                }}
+              >
+                {tab.name}
+              </h3>
 
               {/* Bottom-left description */}
               <p
@@ -361,11 +466,24 @@ export default function RoofSection() {
           justify-content: center;
           padding: 12px;
         }
+        .roof-mobile-menu-wrap,
+        .roof-mobile-active-title {
+          display: none;
+        }
         @keyframes roofFadeIn {
           from { opacity: 0; transform: translateY(6px); }
           to   { opacity: 1; transform: translateY(0); }
         }
         @media (max-width: 899px) {
+          .roof-mobile-menu-wrap {
+            display: block;
+          }
+          .roof-desktop-tabs {
+            display: none !important;
+          }
+          .roof-mobile-active-title {
+            display: block;
+          }
           .roof-scroll-section {
             min-height: auto;
           }
@@ -373,14 +491,14 @@ export default function RoofSection() {
             position: relative;
             top: 0;
             height: auto;
-            padding: 40px 20px;
+            padding: 36px 20px;
           }
           .roof-usecases-grid {
             grid-template-columns: 1fr;
-            gap: 24px;
+            gap: 18px;
           }
           .roof-left-col {
-            gap: 20px;
+            gap: 10px;
             padding-bottom: 0;
           }
           .roof-media-box {

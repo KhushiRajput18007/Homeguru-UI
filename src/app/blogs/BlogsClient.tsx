@@ -23,7 +23,15 @@ export default function BlogsClient() {
   }, [search, category]);
 
   return (
-    <main style={{ fontFamily: "Matter, sans-serif", background: "var(--pl-paper)", minHeight: "100vh" }}>
+    <main
+      className="pl"
+      style={{
+        fontFamily:
+          'var(--font-site-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif',
+        background: "var(--pl-paper)",
+        minHeight: "100vh",
+      }}
+    >
 
       {/* Page hero */}
       <section

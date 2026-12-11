@@ -142,7 +142,7 @@ export default function FaqSection() {
                   >
                     <p
                       className="pl-body"
-                      style={{ margin: 0, padding: "0 52px 24px 0", fontSize: "0.9375rem" }}
+                      style={{ margin: 0, padding: "0 clamp(16px, 4vw, 52px) 22px 0", fontSize: "0.9375rem" }}
                     >
                       {item.a}
                     </p>

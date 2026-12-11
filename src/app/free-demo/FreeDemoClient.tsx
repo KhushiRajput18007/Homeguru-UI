@@ -46,13 +46,28 @@ const FAQS = [
 export default function FreeDemoClient() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("Mathematics");
   const [grade, setGrade] = useState("Class 10");
+  const [inquiry, setInquiry] = useState("");
+  const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !phone.trim()) return;
+    setError("");
+    if (!name.trim() || !phone.trim() || !email.trim() || !subject.trim() || !grade.trim()) {
+      setError("Please fill in all required fields.");
+      return;
+    }
+    if (!/^\d{10}$/.test(phone.trim())) {
+      setError("Mobile number must be exactly 10 digits.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.com$/i.test(email.trim())) {
+      setError("Please enter a valid email address ending with .com.");
+      return;
+    }
     setSubmitted(true);
   };
 

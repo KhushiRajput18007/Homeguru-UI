@@ -19,7 +19,8 @@ export default function ContactClient() {
     borderRadius: 10,
     border: "1px solid var(--pl-line)",
     fontSize: "0.9375rem",
-    fontFamily: "Matter, sans-serif",
+    fontFamily:
+      'var(--font-site-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif',
     color: "var(--pl-ink)",
     background: "var(--pl-paper)",
     outline: "none",
@@ -27,7 +28,15 @@ export default function ContactClient() {
   };
 
   return (
-    <main style={{ fontFamily: "Matter, sans-serif", background: "var(--pl-paper)", minHeight: "100vh" }}>
+    <main
+      className="pl"
+      style={{
+        fontFamily:
+          'var(--font-site-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif',
+        background: "var(--pl-paper)",
+        minHeight: "100vh",
+      }}
+    >
 
       {/* Hero */}
       <section

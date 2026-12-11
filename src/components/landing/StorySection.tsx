@@ -64,7 +64,7 @@ export default function StorySection() {
         background: "var(--pl-paper)",
         borderTop: "1px solid var(--pl-line)",
         borderBottom: "1px solid var(--pl-line)",
-        paddingBlock: "clamp(88px, 12vw, 156px)",
+        paddingBlock: "clamp(56px, 12vw, 156px)",
         overflow: "hidden",
       }}
     >
@@ -123,7 +123,7 @@ export default function StorySection() {
             className="pl-display"
             style={{
               margin: 0,
-              fontSize: "clamp(1.85rem, 3.6vw, 3rem)",
+              fontSize: "clamp(1.5rem, 3.6vw, 3rem)",
               lineHeight: 1.18,
               letterSpacing: "-0.028em",
             }}

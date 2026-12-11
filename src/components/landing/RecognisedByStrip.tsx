@@ -18,18 +18,17 @@ export default function RecognisedByStrip() {
         borderTop:    "1px solid var(--pl-line)",
         borderBottom: "1px solid var(--pl-line)",
         background:   "var(--pl-paper)",
-        padding:      "clamp(28px, 3.5vw, 40px) 24px",
+        padding:      "clamp(22px, 3.5vw, 40px) clamp(14px, 4vw, 24px)",
       }}
     >
       <div
+        className="recog-wrap"
         style={{
           maxWidth:     1160,
           marginInline: "auto",
           display:      "flex",
-          flexWrap:     "wrap",
           alignItems:   "center",
           justifyContent: "center",
-          gap:          "12px 40px",
         }}
       >
         {/* Label */}
@@ -42,30 +41,66 @@ export default function RecognisedByStrip() {
             textTransform: "uppercase",
             color:         "var(--pl-ink-faint)",
             whiteSpace:    "nowrap",
+            flexShrink:    0,
           }}
         >
           Recognised &amp; partners with
         </p>
 
-        {/* Logos */}
-        {LOGOS.map((logo) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={logo.alt}
-            src={logo.src}
-            alt={logo.alt}
-            loading="lazy"
-            style={{
-              height:      30,
-              width:       "auto",
-              objectFit:   "contain",
-              filter:      "grayscale(1)",
-              opacity:     0.65,
-              flexShrink:  0,
-            }}
-          />
-        ))}
+        {/* Logos — always stays in a single horizontal line even on mobile */}
+        <div className="recog-logos">
+          {LOGOS.map((logo) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={logo.alt}
+              src={logo.src}
+              alt={logo.alt}
+              loading="lazy"
+              className="recog-logo"
+              style={{
+                objectFit:  "contain",
+                filter:     "grayscale(1)",
+                opacity:    0.68,
+              }}
+            />
+          ))}
+        </div>
       </div>
+
+      <style>{`
+        .recog-wrap {
+          flex-direction: row;
+          gap: 16px 36px;
+        }
+        .recog-logos {
+          display: flex;
+          flex-wrap: nowrap;
+          align-items: center;
+          justify-content: center;
+          gap: clamp(14px, 3.5vw, 40px);
+        }
+        .recog-logo {
+          height: 30px;
+          width: auto;
+          flex-shrink: 0;
+        }
+        @media (max-width: 767px) {
+          .recog-wrap {
+            flex-direction: column;
+            gap: 14px;
+          }
+          .recog-logos {
+            width: 100%;
+            justify-content: space-between;
+            gap: 10px;
+          }
+          .recog-logo {
+            height: clamp(15px, 4.4vw, 22px);
+            max-width: 23%;
+            min-width: 0;
+          }
+        }
+      `}</style>
     </section>
   );
 }
