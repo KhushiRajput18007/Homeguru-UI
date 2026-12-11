@@ -279,8 +279,8 @@ export default function HeroPlenora() {
       {/* ── Framed Background Image with Side Spacing from Screen Edges ── */}
       <div
         style={{
-          paddingInline: "clamp(20px, 5vw, 72px)",
-          maxWidth: 1400,
+          paddingInline: "clamp(28px, 7vw, 108px)",
+          maxWidth: 1320,
           margin: "0 auto",
         }}
       >
@@ -291,16 +291,17 @@ export default function HeroPlenora() {
             backgroundImage: "url(/hero-bg.jpg)",
             backgroundSize: "cover",
             backgroundPosition: "center",
-            padding: "clamp(36px, 5.5vw, 76px) clamp(20px, 5vw, 72px)",
+            padding: "clamp(40px, 6vw, 84px) clamp(24px, 5.5vw, 80px)",
             overflow: "hidden",
             borderRadius: 6,
+            border: "1px solid rgba(17, 17, 17, 0.08)",
           }}
         >
           <div
             ref={windowWrapRef}
             style={{
               position: "relative",
-              maxWidth: 1020,
+              maxWidth: 780,
               margin: "0 auto",
               willChange: "transform",
             }}

@@ -210,7 +210,7 @@ export default function RoofSection() {
               </p>
             </div>
 
-            {/* Column 2: Tall sharp-edged vertical sliding image stack + Explore link */}
+            {/* Column 2: Uncropped vertical sliding image stack + Get started at bottom */}
             <div
               role="tabpanel"
               id={`pl-panel-${tab.id}`}
@@ -236,8 +236,8 @@ export default function RoofSection() {
                           display: "block",
                           width: "100%",
                           height: "100%",
-                          objectFit: "cover",
-                          objectPosition: "center top",
+                          objectFit: "contain",
+                          objectPosition: "center center",
                         }}
                       />
                     </div>
@@ -245,7 +245,36 @@ export default function RoofSection() {
                 </div>
               </div>
 
-              <div style={{ marginTop: 12, flexShrink: 0 }}>
+              <div
+                style={{
+                  marginTop: 14,
+                  flexShrink: 0,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: 16,
+                  flexWrap: "wrap",
+                }}
+              >
+                <Link
+                  href="/student-signup"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    background: "#000000",
+                    color: "#ffffff",
+                    borderRadius: 0,
+                    padding: "12px 26px",
+                    fontSize: "0.825rem",
+                    fontWeight: 500,
+                    textDecoration: "none",
+                    whiteSpace: "nowrap",
+                    transition: "background 0.2s ease",
+                  }}
+                >
+                  Get started
+                </Link>
                 <Link
                   href="/student-signup"
                   style={{
@@ -256,32 +285,9 @@ export default function RoofSection() {
                     textDecoration: "none",
                   }}
                 >
-                  {tab.ctaLabel}
+                  {tab.ctaLabel} →
                 </Link>
               </div>
-            </div>
-
-            {/* Column 3: Top-right sharp black Get started button */}
-            <div className="roof-right-col">
-              <Link
-                href="/student-signup"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  background: "#000000",
-                  color: "#ffffff",
-                  borderRadius: 0,
-                  padding: "13px 28px",
-                  fontSize: "0.825rem",
-                  fontWeight: 500,
-                  textDecoration: "none",
-                  whiteSpace: "nowrap",
-                  transition: "background 0.2s ease",
-                }}
-              >
-                Get started
-              </Link>
             </div>
           </div>
         </div>
@@ -317,7 +323,7 @@ export default function RoofSection() {
           flex: 1;
           min-height: 0;
           display: grid;
-          grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr) auto;
+          grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
           gap: clamp(18px, 2.5vw, 36px);
           align-items: stretch;
         }
@@ -339,7 +345,7 @@ export default function RoofSection() {
           min-height: 0;
           width: 100%;
           overflow: hidden;
-          background: #f4f4f5;
+          background: #f4f4f3;
           border: 1px solid #e4e4e7;
         }
         .roof-media-track {
@@ -350,11 +356,10 @@ export default function RoofSection() {
           width: 100%;
           height: 100%;
           flex-shrink: 0;
-        }
-        .roof-right-col {
           display: flex;
-          align-items: flex-start;
-          justify-content: flex-end;
+          align-items: center;
+          justify-content: center;
+          padding: 12px;
         }
         @keyframes roofFadeIn {
           from { opacity: 0; transform: translateY(6px); }
@@ -380,10 +385,8 @@ export default function RoofSection() {
           }
           .roof-media-box {
             flex: none;
-            height: 260px;
-          }
-          .roof-right-col {
-            justify-content: flex-start;
+            height: auto;
+            aspect-ratio: 16 / 10;
           }
         }
       `}</style>

@@ -128,17 +128,32 @@ const RIBBON_PATH =
   "C 960 1425, 1040 1510, 920 1595 " +
   "C 790 1685, 480 1690, 140 1715";
 
+// Winding SVG path for mobile viewports (viewBox 0 0 390 1260)
+const MOBILE_RIBBON_PATH =
+  "M 340 20 " +
+  "C 310 90, 210 110, 195 190 " +
+  "C 180 265, 290 310, 250 375 " +
+  "C 210 435, 95 400, 125 490 " +
+  "C 155 575, 300 590, 275 685 " +
+  "C 250 775, 90 770, 115 865 " +
+  "C 140 955, 295 960, 260 1055 " +
+  "C 225 1145, 110 1175, 65 1240";
+
 export default function WhatWeProvideSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const activePathRef = useRef<SVGPathElement | null>(null);
+  const mobilePathRef = useRef<SVGPathElement | null>(null);
   const [pathLen, setPathLen] = useState(0);
+  const [mobilePathLen, setMobilePathLen] = useState(0);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const pathEl = activePathRef.current;
-    if (!pathEl) return;
-    const len = pathEl.getTotalLength();
-    setPathLen(len);
+    if (activePathRef.current) {
+      setPathLen(activePathRef.current.getTotalLength());
+    }
+    if (mobilePathRef.current) {
+      setMobilePathLen(mobilePathRef.current.getTotalLength());
+    }
   }, []);
 
   useEffect(() => {
@@ -177,6 +192,7 @@ export default function WhatWeProvideSection() {
   }, []);
 
   const dashOffset = pathLen > 0 ? pathLen * (1 - progress) : 0;
+  const mobileDashOffset = mobilePathLen > 0 ? mobilePathLen * (1 - progress) : 0;
 
   return (
     <section
@@ -259,6 +275,39 @@ export default function WhatWeProvideSection() {
             style={{
               strokeDasharray: pathLen || undefined,
               strokeDashoffset: pathLen ? dashOffset : undefined,
+              transition: "stroke-dashoffset 0.06s linear",
+            }}
+          />
+        </svg>
+
+        {/* Mobile SVG Strip: Light grey track + Black scroll-drawn strip */}
+        <svg
+          viewBox="0 0 390 1260"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="wwp-svg wwp-svg-mobile"
+        >
+          <path
+            d={MOBILE_RIBBON_PATH}
+            fill="none"
+            stroke="#e4e4e7"
+            strokeWidth="5.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+          />
+          <path
+            ref={mobilePathRef}
+            d={MOBILE_RIBBON_PATH}
+            fill="none"
+            stroke="#111111"
+            strokeWidth="5.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+            style={{
+              strokeDasharray: mobilePathLen || undefined,
+              strokeDashoffset: mobilePathLen ? mobileDashOffset : undefined,
               transition: "stroke-dashoffset 0.06s linear",
             }}
           />
@@ -393,6 +442,9 @@ export default function WhatWeProvideSection() {
           color: #18181b;
           box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
         }
+        .wwp-svg-mobile {
+          display: none;
+        }
         @media (max-width: 899px) {
           .wwp-header-grid {
             grid-template-columns: 1fr;
@@ -404,10 +456,13 @@ export default function WhatWeProvideSection() {
           .wwp-svg {
             display: none;
           }
+          .wwp-svg-mobile {
+            display: block;
+          }
           .wwp-items-layer {
-            gap: 48px;
-            padding-top: 0;
-            padding-bottom: 16px;
+            gap: 56px;
+            padding-top: 16px;
+            padding-bottom: 24px;
           }
           .wwp-item {
             align-self: flex-start !important;
@@ -415,6 +470,9 @@ export default function WhatWeProvideSection() {
             margin-right: 0 !important;
             opacity: 1 !important;
             transform: none !important;
+          }
+          .wwp-word {
+            font-size: clamp(1.5rem, 6.5vw, 2.2rem);
           }
           .wwp-callout {
             align-self: flex-start;
