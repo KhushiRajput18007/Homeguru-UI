@@ -1,419 +1,389 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-
-type FeaturePoint = {
-  heading: string;
-  text: string;
-};
 
 type Tab = {
   id: string;
   name: string;
-  headline: string;
-  features: FeaturePoint[];
+  desc: string;
   img: string;
   imgAlt: string;
-  paint: string;
-  icon: React.ReactNode;
-};
-
-const stroke = {
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 1.7,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
+  ctaLabel: string;
 };
 
 const TABS: Tab[] = [
   {
     id: "live",
     name: "Live Classes",
-    headline: "Teach and learn, without leaving the room.",
-    features: [
-      {
-        heading: "Private 1-on-1 video rooms",
-        text: "HD video and audio built for focused tutoring — no batch noise, no distractions.",
-      },
-      {
-        heading: "Shared whiteboard & screen",
-        text: "Sketch equations, annotate diagrams and solve problems side by side in real time.",
-      },
-      {
-        heading: "Every session saved",
-        text: "Class notes, recordings and next steps stay linked to your learning record.",
-      },
-    ],
-    img: "/videocall-new.png",
-    imgAlt: "A live 1-on-1 video class",
-    paint: "/roof-bg-live.jpg",
-    icon: (
-      <svg viewBox="0 0 24 24" {...stroke} width="16" height="16" aria-hidden="true">
-        <rect x="3" y="5" width="13" height="14" rx="2" />
-        <path d="m16 10 5-3v10l-5-3z" />
-      </svg>
-    ),
+    desc: "Private 1-on-1 sessions with HD video, a shared whiteboard, and screen sharing. No batch, no noise — just you and your tutor.",
+    img: "/roof-live.png",
+    imgAlt:
+      "HomeGuru live 1-on-1 classroom with shared whiteboard and classroom tools",
+    ctaLabel: "Explore Live Classes",
   },
   {
     id: "ai",
     name: "Guru AI",
-    headline: "Instant doubt solving, right beside your tutor.",
-    features: [
-      {
-        heading: "Exam pattern prediction",
-        text: "Spots high-yield topics and question trends across CBSE, ICSE, JEE and NEET.",
-      },
-      {
-        heading: "Adaptive micro-quizzes",
-        text: "Generates targeted practice sets based on what you missed in your last session.",
-      },
-      {
-        heading: "24/7 step-by-step help",
-        text: "Resolve doubts between classes with guided hints instead of just final answers.",
-      },
-    ],
+    desc: "AI built for education. Predicts exam patterns, generates adaptive micro-quizzes, and resolves doubts right inside the session.",
     img: "/guruaislide.png",
     imgAlt: "Guru AI resolving a doubt inside a session",
-    paint: "/roof-bg-ai.jpg",
-    icon: (
-      <svg viewBox="0 0 24 24" {...stroke} width="16" height="16" aria-hidden="true">
-        <path d="m5 19 10-10" />
-        <path d="m7 5 .7 2.3L10 8l-2.3.7L7 11l-.7-2.3L4 8l2.3-.7z" />
-        <path d="m17 3 .5 1.5L19 5l-1.5.5L17 7l-.5-1.5L15 5l1.5-.5z" />
-        <path d="m19 13 .5 1.5L21 15l-1.5.5L19 17l-.5-1.5L17 15l1.5-.5z" />
-      </svg>
-    ),
+    ctaLabel: "Explore Guru AI",
   },
   {
     id: "practice",
     name: "Practice",
-    headline: "Turn daily drills into exam-day confidence.",
-    features: [
-      {
-        heading: "Previous-year question banks",
-        text: "Curated PYQs and chapter-wise drills aligned with your board and target exam.",
-      },
-      {
-        heading: "Assigned by your tutor",
-        text: "Practice sets flow directly from what was covered in your 1-on-1 class.",
-      },
-      {
-        heading: "Clear accuracy tracking",
-        text: "See speed, weak topics and improvement trends after every completed set.",
-      },
-    ],
-    img: "/vc.png",
-    imgAlt: "Adaptive practice dashboard",
-    paint: "/roof-bg-practice.jpg",
-    icon: (
-      <svg viewBox="0 0 24 24" {...stroke} width="16" height="16" aria-hidden="true">
-        <path d="M4 19.5V6a2 2 0 0 1 2-2h12v14H6a2 2 0 0 0-2 2Z" />
-        <path d="M6 18h12v3H6a2 2 0 0 1 0-3Z" />
-      </svg>
-    ),
+    desc: "Interactive Desmos graphing, previous-year papers, and exam-aligned drills for JEE, NEET, and boards — set between sessions.",
+    img: "/roof-practice.jpg",
+    imgAlt: "Interactive graphing and practice tools inside the classroom",
+    ctaLabel: "Explore Practice",
   },
   {
     id: "timetable",
     name: "Timetable",
-    headline: "A weekly plan that bends around real life.",
-    features: [
-      {
-        heading: "Built around school & coaching",
-        text: "Balances live tutoring, self-study and revision without overloading your week.",
-      },
-      {
-        heading: "Smart rescheduling",
-        text: "When an exam date or class moves, your study blocks adjust automatically.",
-      },
-      {
-        heading: "Visible to parents & tutors",
-        text: "Everyone stays aligned on upcoming sessions, tests and milestones.",
-      },
-    ],
-    img: "/findtutor.png",
-    imgAlt: "Smart weekly study timetable",
-    paint: "/bg-paint-peach.webp",
-    icon: (
-      <svg viewBox="0 0 24 24" {...stroke} width="16" height="16" aria-hidden="true">
-        <rect x="3" y="4.5" width="18" height="17" rx="2" />
-        <path d="M16 2v5M8 2v5M3 9h18" />
-      </svg>
-    ),
+    desc: "A weekly study plan that fits around school, coaching, and life — and reshuffles itself cleanly when something moves.",
+    img: "/roof-timetable.png",
+    imgAlt: "HomeGuru weekly study timetable",
+    ctaLabel: "Explore Timetable",
   },
   {
     id: "focus",
     name: "Focus",
-    headline: "Quiet study blocks that build real recall.",
-    features: [
-      {
-        heading: "Distraction-free timer",
-        text: "Structured Pomodoro and deep-work sessions designed for calm concentration.",
-      },
-      {
-        heading: "Ambient soundscapes",
-        text: "Gentle background audio options to help learners settle into study mode.",
-      },
-      {
-        heading: "Daily streak & insights",
-        text: "Track focused hours alongside your classes so revision stays consistent.",
-      },
-    ],
+    desc: "Deep-work sessions with ambient sound and gentle insights, so revision time turns into actual recall.",
     img: "/bookdemo.png",
     imgAlt: "Focus timer with ambient background",
-    paint: "/roof-bg-focus.jpg",
-    icon: (
-      <svg viewBox="0 0 24 24" {...stroke} width="16" height="16" aria-hidden="true">
-        <circle cx="12" cy="13" r="8" />
-        <path d="M12 9v4l2.5 2.5M9 2h6" />
-      </svg>
-    ),
+    ctaLabel: "Explore Focus",
   },
 ];
 
 export default function RoofSection() {
-  const [active, setActive] = useState(TABS[0].id);
-  const tab = TABS.find((t) => t.id === active) ?? TABS[0];
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const manualLockUntil = useRef<number>(0);
+
+  const tab = TABS[activeIdx] ?? TABS[0];
+
+  /* Scroll-driven step switching (works now that html/body use overflow-x: clip) */
+  useEffect(() => {
+    let rafId = 0;
+    const updateFromScroll = () => {
+      rafId = 0;
+      if (performance.now() < manualLockUntil.current) return;
+      const el = sectionRef.current;
+      if (!el) return;
+
+      const rect = el.getBoundingClientRect();
+      const scrollable = el.offsetHeight - window.innerHeight;
+      if (scrollable <= 120) return;
+
+      const progress = Math.max(0, Math.min(0.9999, -rect.top / scrollable));
+      const nextIdx = Math.min(
+        TABS.length - 1,
+        Math.floor(progress * TABS.length)
+      );
+      setActiveIdx((prev) => (prev === nextIdx ? prev : nextIdx));
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateFromScroll);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    updateFromScroll();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const handleSelect = (idx: number) => {
+    manualLockUntil.current = performance.now() + 700;
+    setActiveIdx(idx);
+
+    const el = sectionRef.current;
+    if (!el) return;
+    const scrollable = el.offsetHeight - window.innerHeight;
+    if (scrollable > 120 && window.innerWidth >= 900) {
+      const targetTop =
+        window.scrollY +
+        el.getBoundingClientRect().top +
+        ((idx + 0.35) / TABS.length) * scrollable;
+      window.scrollTo({ top: targetTop, behavior: "smooth" });
+    }
+  };
 
   return (
-    <section id="product" className="pl pl-section">
-      <div className="pl-container">
-        {/* Heading + subtext, 7+5 grid */}
-        <div
-          className="grid md:grid-cols-12 gap-6 md:gap-10 items-end"
-          style={{ marginBottom: "clamp(32px, 4.5vw, 48px)" }}
-        >
-          <div className="md:col-span-7">
-            <p className="pl-kicker" style={{ margin: 0, marginBottom: 14 }}>
-              The product
-            </p>
-            <h2
-              className="pl-display"
-              style={{ margin: 0, fontSize: "clamp(1.85rem, 3.4vw, 2.85rem)" }}
-            >
-              Everything your learning needs, under one roof.
-            </h2>
-          </div>
-          <div className="md:col-span-5">
-            <p className="pl-body" style={{ margin: 0, fontSize: "1.025rem" }}>
-              Each area is a complete tool. Together they share the same tutor,
-              the same plan and the same progress record.
-            </p>
-          </div>
-        </div>
-
-        {/* Unified white card matching reference video */}
-        <div
-          style={{
-            background: "var(--pl-paper)",
-            border: "1px solid var(--pl-line)",
-            borderRadius: 22,
-            overflow: "hidden",
-            boxShadow: "0 16px 48px rgba(35, 28, 38, 0.05)",
-          }}
-        >
-          {/* Top 5-column tab bar */}
-          <div
-            role="tablist"
-            aria-label="Product areas"
-            className="roof-tablist"
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(5, minmax(0, 1fr))",
-              borderBottom: "1px solid var(--pl-line)",
-              background: "var(--pl-paper)",
-            }}
-          >
-            {TABS.map((t) => {
-              const isActive = t.id === active;
-              return (
-                <button
-                  key={t.id}
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-controls={`pl-panel-${t.id}`}
-                  id={`pl-tab-${t.id}`}
-                  type="button"
-                  onClick={() => setActive(t.id)}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: 8,
-                    padding: "16px 12px",
-                    border: "none",
-                    borderBottom: isActive
-                      ? "2px solid var(--pl-ink)"
-                      : "2px solid transparent",
-                    background: isActive ? "var(--pl-mist)" : "transparent",
-                    color: isActive ? "var(--pl-ink)" : "var(--pl-ink-soft)",
-                    fontFamily: "inherit",
-                    fontSize: "0.875rem",
-                    fontWeight: isActive ? 600 : 500,
-                    cursor: "pointer",
-                    transition:
-                      "background 0.2s ease, color 0.2s ease, border-color 0.2s ease",
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  <span
-                    style={{
-                      display: "inline-flex",
-                      color: isActive
-                        ? "var(--pl-ink)"
-                        : "var(--pl-ink-faint)",
-                    }}
-                  >
-                    {t.icon}
-                  </span>
-                  <span>{t.name}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Two-column panel body: Left framed visual, Right editorial details + Get started */}
-          <div
-            key={tab.id}
-            role="tabpanel"
-            id={`pl-panel-${tab.id}`}
-            aria-labelledby={`pl-tab-${tab.id}`}
-            className="roof-panel-grid"
-            style={{
-              display: "grid",
-              gridTemplateColumns: "minmax(0, 1.35fr) minmax(0, 1fr)",
-              gap: "clamp(24px, 3.5vw, 48px)",
-              padding: "clamp(18px, 2.5vw, 28px)",
-              alignItems: "center",
-              animation: "pl-panel-in 0.4s var(--pl-ease, ease) both",
-            }}
-          >
-            {/* Left: Paint background canvas + inner screenshot */}
-            <div
+    <section
+      id="product"
+      ref={sectionRef}
+      className="pl roof-scroll-section"
+      style={{
+        background: "#ffffff",
+      }}
+    >
+      <div className="roof-sticky-wrap">
+        <div className="roof-inner">
+          {/* Top hairline + tiny uppercase kicker */}
+          <div className="roof-kicker-bar">
+            <span
               style={{
-                borderRadius: 16,
-                padding: "clamp(14px, 2vw, 22px)",
-                backgroundImage: `url(${tab.paint})`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                border: "1px solid var(--pl-line)",
-                overflow: "hidden",
+                fontSize: "0.7rem",
+                fontWeight: 600,
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+                color: "#9ca3af",
               }}
             >
-              <div
-                style={{
-                  borderRadius: 12,
-                  overflow: "hidden",
-                  background: "var(--pl-paper)",
-                  border: "1px solid rgba(255,255,255,0.8)",
-                  boxShadow: "0 12px 32px rgba(35,28,38,0.12)",
-                }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={tab.img}
-                  alt={tab.imgAlt}
-                  loading="lazy"
-                  style={{
-                    display: "block",
-                    width: "100%",
-                    height: "auto",
-                    aspectRatio: "16 / 10",
-                    objectFit: "cover",
-                  }}
-                />
-              </div>
-            </div>
+              The product · Everything under one roof
+            </span>
+          </div>
 
-            {/* Right: Headline, 3 feature blocks, Get started -> /student-signup */}
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: 20,
-                paddingRight: "clamp(0px, 1vw, 12px)",
-              }}
-            >
-              <h3
-                style={{
-                  margin: 0,
-                  fontFamily: '"Season Mix", Georgia, serif',
-                  fontWeight: 400,
-                  fontSize: "clamp(1.45rem, 2.4vw, 2rem)",
-                  lineHeight: 1.15,
-                  letterSpacing: "-0.025em",
-                  color: "var(--pl-ink)",
-                }}
-              >
-                {tab.headline}
-              </h3>
-
+          {/* 3-Column Edge-to-Edge Showcase matching reference video */}
+          <div className="roof-usecases-grid">
+            {/* Column 1: Large stacked titles at top + active description at bottom */}
+            <div className="roof-left-col">
               <div
+                role="tablist"
+                aria-label="Product areas"
                 style={{
                   display: "flex",
                   flexDirection: "column",
-                  gap: 14,
+                  alignItems: "flex-start",
+                  gap: 0,
                 }}
               >
-                {tab.features.map((f) => (
-                  <div key={f.heading}>
-                    <p
+                {TABS.map((t, idx) => {
+                  const isActive = idx === activeIdx;
+                  const isHovered = idx === hoveredIdx;
+                  return (
+                    <button
+                      key={t.id}
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-controls={`pl-panel-${t.id}`}
+                      id={`pl-tab-${t.id}`}
+                      type="button"
+                      onClick={() => handleSelect(idx)}
+                      onMouseEnter={() => setHoveredIdx(idx)}
+                      onMouseLeave={() => setHoveredIdx(null)}
                       style={{
-                        margin: "0 0 3px",
-                        fontSize: "0.9375rem",
-                        fontWeight: 600,
-                        color: "var(--pl-ink)",
-                        lineHeight: 1.35,
-                      }}
-                    >
-                      {f.heading}
-                    </p>
-                    <p
-                      style={{
+                        background: "none",
+                        border: "none",
+                        padding: "1px 0",
                         margin: 0,
-                        fontSize: "0.875rem",
-                        lineHeight: 1.55,
-                        color: "var(--pl-ink-soft)",
+                        textAlign: "left",
+                        cursor: "pointer",
+                        fontSize: "clamp(2.1rem, 4.1vw, 3.6rem)",
+                        fontWeight: 500,
+                        letterSpacing: "-0.04em",
+                        lineHeight: 1.07,
+                        color: isActive
+                          ? "#111111"
+                          : isHovered
+                            ? "#71717a"
+                            : "#d4d4d8",
+                        transition: "color 0.28s ease",
                       }}
                     >
-                      {f.text}
-                    </p>
-                  </div>
-                ))}
+                      {t.name}
+                    </button>
+                  );
+                })}
               </div>
 
-              <div style={{ marginTop: 4 }}>
-                <Link
-                  href="/student-signup"
-                  className="pl-btn"
+              {/* Bottom-left description */}
+              <p
+                key={tab.id}
+                style={{
+                  margin: 0,
+                  maxWidth: "32ch",
+                  fontSize: "0.95rem",
+                  lineHeight: 1.5,
+                  color: "#3f3f46",
+                  animation: "roofFadeIn 0.3s ease both",
+                }}
+              >
+                {tab.desc}
+              </p>
+            </div>
+
+            {/* Column 2: Tall sharp-edged vertical sliding image stack + Explore link */}
+            <div
+              role="tabpanel"
+              id={`pl-panel-${tab.id}`}
+              aria-labelledby={`pl-tab-${tab.id}`}
+              className="roof-center-col"
+            >
+              <div className="roof-media-box">
+                <div
+                  className="roof-media-track"
                   style={{
-                    width: "100%",
-                    justifyContent: "center",
-                    padding: "14px 24px",
+                    transform: `translateY(-${activeIdx * 100}%)`,
+                    transition: "transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)",
                   }}
                 >
-                  Get started
+                  {TABS.map((t, idx) => (
+                    <div key={t.id} className="roof-media-slide">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={t.img}
+                        alt={t.imgAlt}
+                        loading={idx === 0 ? "eager" : "lazy"}
+                        style={{
+                          display: "block",
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                          objectPosition: "center top",
+                        }}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div style={{ marginTop: 12, flexShrink: 0 }}>
+                <Link
+                  href="/student-signup"
+                  style={{
+                    display: "inline-block",
+                    fontSize: "0.85rem",
+                    fontWeight: 500,
+                    color: "#111111",
+                    textDecoration: "none",
+                  }}
+                >
+                  {tab.ctaLabel}
                 </Link>
               </div>
+            </div>
+
+            {/* Column 3: Top-right sharp black Get started button */}
+            <div className="roof-right-col">
+              <Link
+                href="/student-signup"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  background: "#000000",
+                  color: "#ffffff",
+                  borderRadius: 0,
+                  padding: "13px 28px",
+                  fontSize: "0.825rem",
+                  fontWeight: 500,
+                  textDecoration: "none",
+                  whiteSpace: "nowrap",
+                  transition: "background 0.2s ease",
+                }}
+              >
+                Get started
+              </Link>
             </div>
           </div>
         </div>
       </div>
 
       <style>{`
-        @keyframes pl-panel-in {
-          from { opacity: 0; transform: translateY(8px); }
+        .roof-scroll-section {
+          position: relative;
+          min-height: 320vh;
+        }
+        .roof-sticky-wrap {
+          position: sticky;
+          top: 64px;
+          height: calc(100vh - 64px);
+          display: flex;
+          flex-direction: column;
+          padding: 16px clamp(16px, 2.5vw, 32px) 24px;
+        }
+        .roof-inner {
+          width: 100%;
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          min-height: 0;
+        }
+        .roof-kicker-bar {
+          border-top: 1px solid #e4e4e7;
+          padding-top: 10px;
+          margin-bottom: 14px;
+          flex-shrink: 0;
+        }
+        .roof-usecases-grid {
+          flex: 1;
+          min-height: 0;
+          display: grid;
+          grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr) auto;
+          gap: clamp(18px, 2.5vw, 36px);
+          align-items: stretch;
+        }
+        .roof-left-col {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          min-height: 0;
+          padding-bottom: 24px;
+        }
+        .roof-center-col {
+          display: flex;
+          flex-direction: column;
+          min-height: 0;
+        }
+        .roof-media-box {
+          position: relative;
+          flex: 1;
+          min-height: 0;
+          width: 100%;
+          overflow: hidden;
+          background: #f4f4f5;
+          border: 1px solid #e4e4e7;
+        }
+        .roof-media-track {
+          width: 100%;
+          height: 100%;
+        }
+        .roof-media-slide {
+          width: 100%;
+          height: 100%;
+          flex-shrink: 0;
+        }
+        .roof-right-col {
+          display: flex;
+          align-items: flex-start;
+          justify-content: flex-end;
+        }
+        @keyframes roofFadeIn {
+          from { opacity: 0; transform: translateY(6px); }
           to   { opacity: 1; transform: translateY(0); }
         }
-        @media (max-width: 900px) {
-          .roof-panel-grid {
-            grid-template-columns: 1fr !important;
+        @media (max-width: 899px) {
+          .roof-scroll-section {
+            min-height: auto;
           }
-        }
-        @media (max-width: 720px) {
-          .roof-tablist {
-            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          .roof-sticky-wrap {
+            position: relative;
+            top: 0;
+            height: auto;
+            padding: 40px 20px;
+          }
+          .roof-usecases-grid {
+            grid-template-columns: 1fr;
+            gap: 24px;
+          }
+          .roof-left-col {
+            gap: 20px;
+            padding-bottom: 0;
+          }
+          .roof-media-box {
+            flex: none;
+            height: 260px;
+          }
+          .roof-right-col {
+            justify-content: flex-start;
           }
         }
       `}</style>

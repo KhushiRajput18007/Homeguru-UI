@@ -6,6 +6,7 @@ import RoofSection from "@/components/landing/RoofSection";
 import FlowSection from "@/components/landing/FlowSection";
 import PrinciplesSection from "@/components/landing/PrinciplesSection";
 import TutorSection from "@/components/landing/TutorSection";
+import WhatWeProvideSection from "@/components/landing/WhatWeProvideSection";
 import TestimonialSection from "@/components/TestimonialSection";
 import FaqSection from "@/components/landing/FaqSection";
 import ClosingCta from "@/components/landing/ClosingCta";
@@ -41,11 +42,14 @@ export default function HomePage() {
 
       <main className="pl flex-1" style={{ background: "var(--pl-paper)" }}>
         <HeroPlenora />
+        <RecognisedByStrip />
         <StorySection />
         <RoofSection />
         <FlowSection />
         <PrinciplesSection />
         <TutorSection />
+
+        <WhatWeProvideSection />
 
         <div style={{ background: "var(--pl-paper)" }}>
           <div className="pl-container" style={{ paddingBlock: "clamp(72px, 9vw, 128px)" }}>

@@ -1,5 +1,13 @@
 import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+
+const siteSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-site-sans",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "India's #1 One-on-One Online Tutoring Platform | HomeGuru",
@@ -79,48 +87,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" style={{ scrollBehavior: "smooth" }} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={siteSans.variable}
+      style={{ scrollBehavior: "smooth" }}
+      suppressHydrationWarning
+    >
       <head>
         <link rel="preload" href="/desktop.png" as="image" fetchPriority="high" />
         <link rel="preload" href="/phone.png" as="image" fetchPriority="high" />
-        <link
-          rel="preload"
-          href="/fonts/MatterRegular.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/fonts/MatterMedium.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/fonts/MatterSemiBold.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/fonts/SeasonMix-Regular.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/fonts/SeasonMix-Medium.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
         <link rel="stylesheet" href="/lp.css" />
       </head>
-      <body className="flex flex-col min-h-screen" suppressHydrationWarning>{children}</body>
+      <body className={`${siteSans.className} flex flex-col min-h-screen`} suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }

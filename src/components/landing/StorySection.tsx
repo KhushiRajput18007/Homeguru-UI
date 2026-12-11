@@ -77,7 +77,7 @@ export default function StorySection() {
           {/* ── Left: story text ── */}
           <div className="md:col-span-6 flex flex-col gap-5">
             <p className="pl-kicker" style={{ margin: 0 }}>Why HomeGuru exists</p>
-            <h2 className="pl-display" style={{ margin: 0, fontSize: "clamp(1.85rem, 3.4vw, 2.85rem)" }}>
+            <h2 className="pl-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 3.4vw, 2.85rem)" }}>
               We built HomeGuru because every learner deserves a tutor who actually knows them.
             </h2>
             <p className="pl-body" style={{ margin: 0, fontSize: "1.0625rem" }}>
@@ -97,14 +97,28 @@ export default function StorySection() {
             </p>
           </div>
 
-          {/* ── Right: paint canvas ── */}
+          {/* ── Right: paint canvas (hidden on mobile, replaced by card list) ── */}
           <div className="md:col-span-6">
+            {/* Mobile fallback — simple feature list */}
+            <div className="story-mobile-list" style={{ display: "none" }}>
+              {CARDS.map((card) => (
+                <div key={card.label} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 0", borderBottom: "1px solid var(--pl-line)" }}>
+                  <span style={{ width: 36, height: 36, borderRadius: 10, background: "#f4f3f1", color: "var(--pl-ink-soft)", display: "grid", placeItems: "center", flexShrink: 0 }}>
+                    {card.icon}
+                  </span>
+                  <span style={{ flex: 1, fontSize: "0.9375rem", fontWeight: 600, color: "var(--pl-ink)", fontFamily: "Matter, sans-serif" }}>{card.label}</span>
+                  <span style={{ fontSize: "0.75rem", color: "var(--pl-honey-deep)", fontFamily: "Matter, sans-serif", fontWeight: 500 }}>{card.status}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop canvas */}
+            <div className="story-desktop-canvas">
             <div
               style={{
                 position: "relative",
                 borderRadius: 22,
                 aspectRatio: "1 / 1.05",
-                /* use Plenora's plum/pink paint — matches the reference screenshot */
                 backgroundImage: "url(/paint-rose.webp)",
                 backgroundSize: "cover",
                 backgroundPosition: "center",
@@ -336,10 +350,18 @@ export default function StorySection() {
                 </div>
               </div>
 
-            </div>
+            </div>{/* end desktop canvas inner div */}
+            </div>{/* end story-desktop-canvas */}
           </div>
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .story-desktop-canvas { display: none !important; }
+          .story-mobile-list    { display: block !important; }
+        }
+      `}</style>
     </section>
   );
 }
