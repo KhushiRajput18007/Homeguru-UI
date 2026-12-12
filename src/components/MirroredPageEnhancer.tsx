@@ -39,25 +39,173 @@ function getSubjectIconSvg(name: string): string {
 
 function getCityGraphicSvg(city: string): string {
   const c = city.toLowerCase();
-  let accent = "#d9911e";
-  if (c.includes("delhi")) accent = "#b45309";
-  else if (c.includes("mumbai")) accent = "#0369a1";
-  else if (c.includes("bangalore") || c.includes("bengaluru")) accent = "#0f766e";
-  else if (c.includes("hyderabad")) accent = "#7c3aed";
-  else if (c.includes("chennai")) accent = "#be123c";
-  else if (c.includes("kolkata")) accent = "#1d4ed8";
+  const cityPhotos: Record<string, string> = {
+    delhi: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Forecourt%2C_Rashtrapati_Bhavan_-_1.jpg/330px-Forecourt%2C_Rashtrapati_Bhavan_-_1.jpg",
+    mumbai: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Mumbai_Bandra-Worli_Sea_Link.jpg/330px-Mumbai_Bandra-Worli_Sea_Link.jpg",
+    bangalore: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/UB_City%2C_Bangalore.JPG/330px-UB_City%2C_Bangalore.JPG",
+    bengaluru: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/UB_City%2C_Bangalore.JPG/330px-UB_City%2C_Bangalore.JPG",
+    hyderabad: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Aerial_view_of_Durgam_cheruvu_and_Hitech_CIty.jpg/330px-Aerial_view_of_Durgam_cheruvu_and_Hitech_CIty.jpg",
+    chennai: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Chennai_Central.jpg/330px-Chennai_Central.jpg",
+    kolkata: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Kolkata_maidan.jpg/330px-Kolkata_maidan.jpg",
+    pune: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Pune_West_skyline_-_March_2017.jpg/330px-Pune_West_skyline_-_March_2017.jpg",
+    jaipur: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/330px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg",
+    ahmedabad: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Sabarmati_riverside.jpg/330px-Sabarmati_riverside.jpg",
+    lucknow: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harzratganj_Market%2C_Lucknow.jpg/330px-Harzratganj_Market%2C_Lucknow.jpg",
+    chandigarh: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Open_Hand_monument%2C_Chandigarh.jpg/330px-Open_Hand_monument%2C_Chandigarh.jpg",
+    kochi: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Kochi_Skyline.jpg/330px-Kochi_Skyline.jpg",
+    noida: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/HCL_Tech_Noida_SEZ_Campus.png/330px-HCL_Tech_Noida_SEZ_Campus.png",
+    gurgaon: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Cyber_City_View.jpg/330px-Cyber_City_View.jpg",
+    indore: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Indore_Rajwada01.jpg/330px-Indore_Rajwada01.jpg",
+    bhopal: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Deewali_New_market.jpg/330px-Deewali_New_market.jpg",
+    patna: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Patna_high_court1.jpg/330px-Patna_high_court1.jpg",
+    surat: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Gezicht_op_de_haven_van_S%C5%ABrat_%28Gujar%C4%81t%29%2C_SK-A-4778.jpg/330px-Gezicht_op_de_haven_van_S%C5%ABrat_%28Gujar%C4%81t%29%2C_SK-A-4778.jpg",
+    dehradun: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Dehradun_view_from_maggi_point.jpg/330px-Dehradun_view_from_maggi_point.jpg",
+    nagpur: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Deekshabhoomi_Nagpur.jpg/330px-Deekshabhoomi_Nagpur.jpg",
+    visakhapatnam: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/What_is_Shipyard.jpg/330px-What_is_Shipyard.jpg",
+    coimbatore: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Adiyogi_Shiva_steel_burst_2018.jpg/330px-Adiyogi_Shiva_steel_burst_2018.jpg",
+    vadodara: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Lakshmi_Vilas_Palace%2C_Vadodara.jpg/330px-Lakshmi_Vilas_Palace%2C_Vadodara.jpg",
+    varanasi: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Varanasi%2C_India%2C_Ghats%2C_Cremation_ceremony_in_progress.jpg/330px-Varanasi%2C_India%2C_Ghats%2C_Cremation_ceremony_in_progress.jpg",
+    agra: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Taj_Mahal%2C_Agra%2C_India.jpg/330px-Taj_Mahal%2C_Agra%2C_India.jpg",
+    meerut: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Mustafa_Castle_--_night_shot.jpg/330px-Mustafa_Castle_--_night_shot.jpg",
+    kanpur: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/JKTemple.JPG/330px-JKTemple.JPG",
+    bhubaneswar: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Bhubaneswar_skyline_121224.jpg/330px-Bhubaneswar_skyline_121224.jpg",
+    ranchi: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Hundru_Falls%2C_Jharkhand%2C_India_4.jpg/330px-Hundru_Falls%2C_Jharkhand%2C_India_4.jpg",
+    udaipur: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Evening_view%2C_City_Palace%2C_Udaipur.jpg/330px-Evening_view%2C_City_Palace%2C_Udaipur.jpg",
+    nashik: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Trimbakeshwar_Temple-Nashik-Maharashtra-1.jpg/330px-Trimbakeshwar_Temple-Nashik-Maharashtra-1.jpg",
+    mysore: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Mysuru_Montage.jpg/330px-Mysuru_Montage.jpg",
+    madurai: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg/330px-An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg",
+    ludhiana: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/The_Golden_Temple_of_Amrithsar_7.jpg/330px-The_Golden_Temple_of_Amrithsar_7.jpg",
+    amritsar: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/The_Golden_Temple_of_Amrithsar_7.jpg/330px-The_Golden_Temple_of_Amrithsar_7.jpg",
+    raipur: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Sri_Ram_Mandir_raipur_.jpg/330px-Sri_Ram_Mandir_raipur_.jpg",
+    vijayawada: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Prakasham_Barriage%2C_Vijayawada.jpg/330px-Prakasham_Barriage%2C_Vijayawada.jpg",
+    allahabad: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/NorthIndiaCircuit_250.jpg/330px-NorthIndiaCircuit_250.jpg",
+    prayagraj: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/NorthIndiaCircuit_250.jpg/330px-NorthIndiaCircuit_250.jpg",
+    jodhpur: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Mehrangarh_Fort_sanhita.jpg/330px-Mehrangarh_Fort_sanhita.jpg",
+    uae: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg/330px-Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg",
+    uk: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg/330px-Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg",
+    usa: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Front_view_of_Statue_of_Liberty_%28cropped%29.jpg/330px-Front_view_of_Statue_of_Liberty_%28cropped%29.jpg",
+    maharashtra: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Mumbai_Bandra-Worli_Sea_Link.jpg/330px-Mumbai_Bandra-Worli_Sea_Link.jpg",
+    karnataka: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/UB_City%2C_Bangalore.JPG/330px-UB_City%2C_Bangalore.JPG",
+    kerala: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Kochi_Skyline.jpg/330px-Kochi_Skyline.jpg",
+    "tamil nadu": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Chennai_Central.jpg/330px-Chennai_Central.jpg",
+    rajasthan: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/330px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg",
+    gujarat: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Sabarmati_riverside.jpg/330px-Sabarmati_riverside.jpg",
+    "uttar pradesh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harzratganj_Market%2C_Lucknow.jpg/330px-Harzratganj_Market%2C_Lucknow.jpg",
+    "west bengal": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Kolkata_maidan.jpg/330px-Kolkata_maidan.jpg",
+    bihar: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Patna_high_court1.jpg/330px-Patna_high_court1.jpg",
+    punjab: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/The_Golden_Temple_of_Amrithsar_7.jpg/330px-The_Golden_Temple_of_Amrithsar_7.jpg",
+    telangana: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Aerial_view_of_Durgam_cheruvu_and_Hitech_CIty.jpg/330px-Aerial_view_of_Durgam_cheruvu_and_Hitech_CIty.jpg",
+  };
+
+  let imgUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Taj_Mahal%2C_Agra%2C_India.jpg/330px-Taj_Mahal%2C_Agra%2C_India.jpg";
+  for (const [key, url] of Object.entries(cityPhotos)) {
+    if (c.includes(key)) {
+      imgUrl = url;
+      break;
+    }
+  }
 
   return `
-    <div style="width:100%;height:56px;border-radius:8px;background:linear-gradient(135deg,#fafaf9 0%,#f3f2ef 100%);border:1px solid rgba(17,17,17,0.06);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;overflow:hidden;">
-      <svg width="64" height="36" viewBox="0 0 64 36" fill="none" aria-hidden="true">
-        <rect x="6" y="16" width="8" height="18" rx="1" fill="${accent}" fill-opacity="0.22"/>
-        <rect x="17" y="10" width="10" height="24" rx="1" fill="#111111" fill-opacity="0.16"/>
-        <path d="M30 34V14a6 6 0 0 1 12 0v20H30z" fill="${accent}" fill-opacity="0.32"/>
-        <rect x="45" y="12" width="11" height="22" rx="1" fill="#111111" fill-opacity="0.18"/>
-        <line x1="2" y1="34" x2="62" y2="34" stroke="#111111" stroke-opacity="0.25" stroke-width="1.2"/>
-      </svg>
+    <div style="width:100%;height:76px;border-radius:8px;overflow:hidden;border:1px solid rgba(17,17,17,0.06);background:#f4f4f3;">
+      <img src="${imgUrl}" alt="${city}" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;display:block;" />
     </div>
   `;
+}
+
+interface FlowStep {
+  n: string;
+  title: string;
+  desc: string;
+  img: string;
+}
+
+function renderLandingFlowHtml({
+  kicker,
+  headline,
+  ctaHref,
+  ctaLabel,
+  steps,
+}: {
+  kicker: string;
+  headline: string;
+  ctaHref: string;
+  ctaLabel: string;
+  steps: FlowStep[];
+}): string {
+  return `
+    <div style="width:100vw;max-width:1320px;margin-left:50%;transform:translateX(-50%);padding:clamp(48px,7vw,88px) clamp(20px,4.5vw,64px);border-top:1px solid rgba(17,17,17,0.08);border-bottom:1px solid rgba(17,17,17,0.08);box-sizing:border-box;">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:28px;margin-bottom:32px;border-bottom:1px solid rgba(17,17,17,0.08);">
+        <div>
+          <p style="margin:0 0 10px;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#555;">${kicker}</p>
+          <h2 style="margin:0;font-weight:400;font-size:clamp(2rem,3.8vw,3rem);line-height:1.08;letter-spacing:-0.035em;color:#111111;">${headline}</h2>
+        </div>
+        <a href="${ctaHref}" style="display:inline-flex;align-items:center;padding:12px 24px;border-radius:6px;background:#111111;color:#ffffff;font-size:14px;font-weight:500;text-decoration:none;">${ctaLabel}</a>
+      </div>
+      <div class="hg-teach-flow-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:clamp(28px,5vw,64px);align-items:start;">
+        <div style="position:sticky;top:88px;background:#f4f4f3;border:1px solid rgba(17,17,17,0.08);border-radius:4px;padding:clamp(32px,5vw,64px) clamp(20px,3vw,44px);display:flex;align-items:center;justify-content:center;">
+          <div style="width:100%;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#ffffff;border:1px solid rgba(17,17,17,0.09);box-shadow:0 18px 44px rgba(17,17,17,0.07);">
+            <img class="hg-flow-preview-img" src="${steps[0]?.img || "/findtutor.png"}" alt="${headline}" style="width:100%;height:100%;object-fit:cover;display:block;transition:opacity 0.25s ease;" />
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;">
+          ${steps
+            .map(
+              (s, i) => `
+            <div class="hg-teach-step" data-img="${s.img}" style="cursor:pointer;padding:clamp(28px,4vw,48px) 0;${i < steps.length - 1 ? "border-bottom:1px solid rgba(17,17,17,0.08);" : ""}opacity:${i === 0 ? "1" : "0.48"};transition:opacity 0.3s ease;">
+              <p style="margin:0 0 12px;font-family:ui-monospace,monospace;font-size:13px;letter-spacing:0.08em;color:#111111;">[ ${s.n} ]</p>
+              <h3 style="margin:0 0 12px;font-weight:400;font-size:clamp(1.5rem,2.5vw,2.15rem);letter-spacing:-0.03em;line-height:1.12;color:#111111;">${s.title}</h3>
+              <p style="margin:0;font-size:15px;line-height:1.6;color:#6b6b6b;max-width:44ch;">${s.desc}</p>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function bindLandingFlowInteractions(container: HTMLElement, root: HTMLElement) {
+  let anc: HTMLElement | null = container;
+  while (anc && anc !== root) {
+    anc.style.overflow = "visible";
+    anc = anc.parentElement;
+  }
+
+  const imgEl = container.querySelector<HTMLImageElement>(".hg-flow-preview-img");
+  const stepEls = Array.from(container.querySelectorAll<HTMLElement>(".hg-teach-step"));
+  const activateStep = (targetStep: HTMLElement) => {
+    const src = targetStep.getAttribute("data-img");
+    if (imgEl && src && !imgEl.src.endsWith(src)) {
+      imgEl.src = src;
+    }
+    stepEls.forEach((el) => (el.style.opacity = el === targetStep ? "1" : "0.48"));
+  };
+
+  stepEls.forEach((stepEl) => {
+    stepEl.addEventListener("click", () => activateStep(stepEl));
+  });
+
+  let flowRaf = 0;
+  const syncFlowOnScroll = () => {
+    flowRaf = 0;
+    const centerY = window.innerHeight * 0.44;
+    let closest: HTMLElement | null = null;
+    let minDist = Infinity;
+    stepEls.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      const d = Math.abs(rect.top + rect.height * 0.5 - centerY);
+      if (d < minDist) {
+        minDist = d;
+        closest = el;
+      }
+    });
+    if (closest) activateStep(closest);
+  };
+  const onFlowScroll = () => {
+    if (!flowRaf) flowRaf = requestAnimationFrame(syncFlowOnScroll);
+  };
+  window.addEventListener("scroll", onFlowScroll, { passive: true });
 }
 
 export default function MirroredPageEnhancer({
@@ -217,6 +365,207 @@ export default function MirroredPageEnhancer({
       });
     }
 
+    // 6b. Upgrade /free-demo: form attached on complete right side, subject logos, landing-page How It Works & FAQs
+    if (pathname === "/free-demo") {
+      const mainEl = root.querySelector<HTMLElement>("main");
+      const asideEl = root.querySelector<HTMLElement>("aside");
+      const splitWrap = asideEl?.parentElement as HTMLElement | null;
+      const leftCol = splitWrap?.firstElementChild as HTMLElement | null;
+      const breadcrumbWrap = mainEl?.firstElementChild as HTMLElement | null;
+
+      if (mainEl && asideEl && splitWrap && leftCol && splitWrap.dataset.hgFreeDemoUpgraded !== "1") {
+        splitWrap.dataset.hgFreeDemoUpgraded = "1";
+        mainEl.style.background = "#ffffff";
+
+        if (breadcrumbWrap && breadcrumbWrap !== splitWrap) {
+          breadcrumbWrap.style.maxWidth = "1320px";
+          breadcrumbWrap.style.padding = "16px clamp(20px, 4vw, 48px) 0";
+        }
+
+        splitWrap.classList.add("hg-fd-split");
+        splitWrap.style.cssText =
+          "max-width:1320px;margin:0 auto;padding:32px clamp(20px,4vw,48px) 56px;display:flex;gap:clamp(24px,3.5vw,48px);align-items:flex-start;justify-content:space-between;";
+        leftCol.style.cssText = "flex:1;min-width:0;display:flex;flex-direction:column;gap:32px;";
+        asideEl.classList.add("hg-fd-aside");
+        asideEl.style.cssText = "width:clamp(320px,34vw,420px);flex-shrink:0;margin-left:auto;position:sticky;top:88px;";
+
+        if (!root.querySelector("#hg-fd-responsive-style")) {
+          const styleTag = document.createElement("style");
+          styleTag.id = "hg-fd-responsive-style";
+          styleTag.textContent = `
+            @media (max-width: 767px) {
+              .hg-fd-split { flex-direction: column !important; gap: 32px !important; }
+              .hg-fd-aside { width: 100% !important; position: static !important; margin-left: 0 !important; }
+            }
+          `;
+          root.appendChild(styleTag);
+        }
+
+        // Add subject logos to "Popular Subjects for Free Demo"
+        const sections = Array.from(leftCol.querySelectorAll<HTMLElement>(":scope > section"));
+        sections.forEach((sec) => {
+          const h2Text = sec.querySelector("h2")?.textContent?.trim().toLowerCase() || "";
+          if (h2Text.includes("popular subjects")) {
+            const links = Array.from(sec.querySelectorAll<HTMLAnchorElement>("a[href]"));
+            const grid = links[0]?.parentElement;
+            if (grid) {
+              grid.style.cssText =
+                "display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px;margin-top:12px;";
+            }
+            links.forEach((a) => {
+              const rawLabel = a.textContent?.trim() || "";
+              const cleanLabel = rawLabel.replace(/^Free\s+/i, "").replace(/\s+Demo$/i, "").trim() || rawLabel;
+              a.style.cssText =
+                "display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 10px;border-radius:10px;background:#ffffff;border:1px solid rgba(17,17,17,0.08);text-decoration:none;color:#111111;font-size:12.5px;font-weight:500;text-align:center;transition:border-color 0.2s,box-shadow 0.2s;";
+              a.innerHTML = `${getSubjectIconSvg(cleanLabel)}<span>${cleanLabel}</span><span style="font-size:10.5px;color:#6b6b6b;font-weight:400;">Free Demo</span>`;
+            });
+          } else if (h2Text.includes("how the free demo works")) {
+            // Move out of narrow left column so it spans full width like landing page
+            mainEl.appendChild(sec);
+            sec.dataset.hgUpgraded = "1";
+            sec.innerHTML = renderLandingFlowHtml({
+              kicker: "How it works",
+              headline: "How the free demo works.",
+              ctaHref: "/find-tutor",
+              ctaLabel: "Find a Tutor",
+              steps: [
+                { n: "01", title: "Fill the form", desc: "Tell us your subject, city, and preferred time so we can match your needs.", img: "/findtutor.png" },
+                { n: "02", title: "Get matched", desc: "We match you with the best available verified tutor for your board and goals.", img: "/bookdemo.png" },
+                { n: "03", title: "Attend your demo", desc: "Join the live 1-on-1 video session with shared whiteboard and ask questions freely.", img: "/videocall-new.png" },
+                { n: "04", title: "Decide freely", desc: "Continue only if you are 100% satisfied. Zero obligation and no hidden charges.", img: "/guruaislide.png" },
+              ],
+            });
+            bindLandingFlowInteractions(sec, root);
+          } else if (h2Text === "faqs" || h2Text.includes("frequently asked")) {
+            // Move FAQs out of left column so Section 8 upgrades it full-width like landing page
+            mainEl.appendChild(sec);
+          }
+        });
+      }
+    }
+
+    // 6c. Upgrade /tutors: subject logos in Browse by Subject, city images in Popular Combinations & Browse by City
+    if (pathname === "/tutors") {
+      const sections = Array.from(root.querySelectorAll<HTMLElement>("section"));
+      sections.forEach((sec) => {
+        if (sec.dataset.hgTutorsUpgraded === "1") return;
+        const heading = sec.querySelector("p, h2, h3");
+        const title = heading?.textContent?.trim().toLowerCase() || "";
+        const links = Array.from(sec.querySelectorAll<HTMLAnchorElement>("a[href]"));
+        if (links.length === 0) return;
+        const grid = links[0].parentElement;
+        if (!grid) return;
+
+        if (title.includes("browse by subject")) {
+          sec.dataset.hgTutorsUpgraded = "1";
+          grid.style.cssText =
+            "display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;";
+          links.forEach((a) => {
+            const label = a.textContent?.trim() || "";
+            a.removeAttribute("onmouseover");
+            a.removeAttribute("onmouseout");
+            a.style.cssText =
+              "display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 12px;border-radius:12px;background:#ffffff;border:1px solid rgba(17,17,17,0.08);text-decoration:none;color:#111111;text-align:center;transition:border-color 0.2s,box-shadow 0.2s;";
+            a.innerHTML = `${getSubjectIconSvg(label)}<span style="font-size:13px;font-weight:600;color:#111111;">${label}</span><span style="font-size:11px;color:#6b6b6b;">Verified 1-on-1 Tutors</span>`;
+          });
+        } else if (title.includes("popular combinations")) {
+          sec.dataset.hgTutorsUpgraded = "1";
+          grid.style.cssText =
+            "display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;";
+          links.forEach((a) => {
+            const spans = Array.from(a.querySelectorAll("span"));
+            const subject = spans[0]?.textContent?.trim() || "";
+            const city = spans[2]?.textContent?.trim() || a.textContent?.split(" in ").pop()?.trim() || "";
+            a.removeAttribute("onmouseover");
+            a.removeAttribute("onmouseout");
+            a.style.cssText =
+              "display:flex;flex-direction:column;gap:10px;padding:10px;border-radius:12px;background:#ffffff;border:1px solid rgba(17,17,17,0.08);text-decoration:none;color:#111111;transition:border-color 0.2s,box-shadow 0.2s;";
+            a.innerHTML = `${getCityGraphicSvg(city)}<div style="padding:0 4px 4px;font-size:13px;font-weight:600;color:#111111;">${subject} <span style="font-weight:400;color:#6b6b6b;">in</span> <span style="color:#d9911e;">${city}</span></div>`;
+          });
+        } else if (title.includes("browse by city")) {
+          sec.dataset.hgTutorsUpgraded = "1";
+          grid.style.cssText =
+            "display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;";
+          links.forEach((a) => {
+            const spans = Array.from(a.querySelectorAll("span"));
+            const city = spans[0]?.textContent?.trim() || a.textContent?.trim() || "";
+            const state = spans[1]?.textContent?.trim() || "";
+            a.removeAttribute("onmouseover");
+            a.removeAttribute("onmouseout");
+            a.style.cssText =
+              "display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;border-radius:12px;background:#ffffff;border:1px solid rgba(17,17,17,0.08);text-decoration:none;color:#111111;text-align:center;transition:border-color 0.2s,box-shadow 0.2s;";
+            a.innerHTML = `${getCityGraphicSvg(city)}<div style="display:flex;flex-direction:column;gap:2px;padding-bottom:2px;"><span style="font-size:13px;font-weight:600;color:#111111;">${city}</span>${state ? `<span style="font-size:11px;color:#6b6b6b;">${state}</span>` : ""}</div>`;
+          });
+        }
+      });
+    }
+
+    // 6d. Upgrade /how-it-works: full landing-page step flow for For Students & rich 4-step content for For Tutors
+    if (pathname === "/how-it-works") {
+      const sections = Array.from(root.querySelectorAll<HTMLElement>("section"));
+      sections.forEach((sec) => {
+        if (sec.dataset.hgHowPageUpgraded === "1") return;
+        const h2 = sec.querySelector("h2");
+        const title = h2?.textContent?.trim().toLowerCase() || "";
+
+        if (title === "for students") {
+          sec.dataset.hgHowPageUpgraded = "1";
+          sec.innerHTML = `
+            ${renderLandingFlowHtml({
+              kicker: "For Students & Parents",
+              headline: "From first search to first A+.",
+              ctaHref: "/find-tutor",
+              ctaLabel: "Find Your Tutor — Free Demo",
+              steps: [
+                { n: "01", title: "Browse & match with verified tutors", desc: "Search 10,000+ background-verified tutors by subject, board (CBSE, ICSE, IB, IGCSE), city, or competitive exam. Compare ratings, experience, and hourly rates.", img: "/findtutor.png" },
+                { n: "02", title: "Book a free 30–45 min demo", desc: "Pick any tutor and select a convenient time slot for a live 1-on-1 trial session. No credit card required and zero obligation to continue.", img: "/bookdemo.png" },
+                { n: "03", title: "Learn 1-on-1 live with zero distractions", desc: "Attend interactive HD video classes with a shared whiteboard, screen sharing, and personalised attention tailored to your pace and goals.", img: "/videocall-new.png" },
+                { n: "04", title: "Practise, revise and track progress", desc: "Guru AI predicts exam patterns, sets adaptive practice between sessions, and keeps weekly progress reports visible to you and your parents.", img: "/guruaislide.png" },
+              ],
+            })}
+          `;
+          bindLandingFlowInteractions(sec, root);
+        } else if (title === "for tutors") {
+          sec.dataset.hgHowPageUpgraded = "1";
+          const tutorSteps = [
+            { n: "01", title: "Create Your Tutor Profile", desc: "Sign up in 5 minutes, list your subjects, boards, qualifications, and teaching style, and set your own hourly fee (₹500–₹3,000+/hr)." },
+            { n: "02", title: "Complete Verification & Demo", desc: "Upload your ID and academic certificates, pass a quick subject check, and complete a short live demo evaluation to earn the HomeGuru Verified badge." },
+            { n: "03", title: "Teach 1-on-1 Live Online", desc: "Receive pre-matched student requests with zero cold calls or bidding wars. Teach from anywhere using built-in HD video, shared whiteboard, and Guru AI." },
+            { n: "04", title: "Get Paid Weekly, On Time", desc: "Track every completed session in your dashboard and receive reliable weekly payouts directly to your bank account." },
+          ];
+          const highlights = ["₹40k–₹1.2L+/mo Earning Potential", "100% Remote & Flexible", "Zero Batch Noise", "Guaranteed Weekly Payouts"];
+
+          sec.innerHTML = `
+            <div style="padding:clamp(32px,5vw,56px) 0;">
+              <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px;">
+                <div>
+                  <p style="margin:0 0 8px;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6b6b6b;">For Tutors</p>
+                  <h2 style="margin:0;font-weight:400;font-size:clamp(1.75rem,3.2vw,2.5rem);line-height:1.1;letter-spacing:-0.03em;color:#111111;">Teach on your own terms, from anywhere.</h2>
+                </div>
+                <a href="/become-a-tutor" style="display:inline-flex;align-items:center;gap:8px;background:#111111;color:#ffffff;font-size:14px;font-weight:500;padding:12px 24px;border-radius:999px;text-decoration:none;">Become a Tutor →</a>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;">
+                ${highlights.map((h) => `<span style="font-size:12px;font-weight:500;color:#111111;background:#f7f6f4;border:1px solid rgba(17,17,17,0.08);padding:6px 12px;border-radius:999px;">✓ ${h}</span>`).join("")}
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px;">
+                ${tutorSteps
+                  .map(
+                    (s) => `
+                  <div style="background:#ffffff;border:1px solid rgba(17,17,17,0.1);border-radius:16px;padding:24px 22px;display:flex;flex-direction:column;gap:12px;">
+                    <span style="font-family:ui-monospace,monospace;font-size:12px;font-weight:600;letter-spacing:0.08em;color:#d9911e;">[ ${s.n} ]</span>
+                    <h3 style="margin:0;font-size:1.1rem;font-weight:600;color:#111111;line-height:1.3;">${s.title}</h3>
+                    <p style="margin:0;font-size:13.5px;color:#5d5562;line-height:1.65;">${s.desc}</p>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>
+          `;
+        }
+      });
+    }
+
     // 7. Upgrade "How It Works" & "Why Choose HomeGuru / Why Teach..." across all mirrored pages
     {
       const isTeachPage = Boolean(pathname?.startsWith("/teach-") && pathname.endsWith("-online"));
@@ -226,7 +575,7 @@ export default function MirroredPageEnhancer({
         const t = h.textContent?.trim().toLowerCase() || "";
         return t === "how it works" || t.startsWith("how it works") || t.startsWith("how homeguru works");
       });
-      if (howHeading && howHeading.parentElement && howHeading.dataset.hgUpgraded !== "1") {
+      if (howHeading && howHeading.parentElement && howHeading.dataset.hgUpgraded !== "1" && !howHeading.closest("[data-hg-upgraded='1'], [data-hg-how-page-upgraded='1']")) {
         howHeading.dataset.hgUpgraded = "1";
         const container = howHeading.parentElement;
         const steps = isTeachPage
@@ -246,79 +595,14 @@ export default function MirroredPageEnhancer({
         const flowCtaHref = isTeachPage ? "/become-a-tutor" : "/find-tutor";
         const flowCtaLabel = isTeachPage ? "Apply to Teach" : "Find a Tutor";
 
-        container.innerHTML = `
-          <div style="width:100vw;max-width:1320px;margin-left:50%;transform:translateX(-50%);padding:clamp(48px,7vw,88px) clamp(20px,4.5vw,64px);border-top:1px solid rgba(17,17,17,0.08);border-bottom:1px solid rgba(17,17,17,0.08);box-sizing:border-box;">
-            <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:28px;margin-bottom:32px;border-bottom:1px solid rgba(17,17,17,0.08);">
-              <div>
-                <p style="margin:0 0 10px;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#555;">How it works</p>
-                <h2 style="margin:0;font-weight:400;font-size:clamp(2rem,3.8vw,3rem);line-height:1.08;letter-spacing:-0.035em;color:#111111;">${flowHeadline}</h2>
-              </div>
-              <a href="${flowCtaHref}" style="display:inline-flex;align-items:center;padding:12px 24px;border-radius:6px;background:#111111;color:#ffffff;font-size:14px;font-weight:500;text-decoration:none;">${flowCtaLabel}</a>
-            </div>
-            <div class="hg-teach-flow-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:clamp(28px,5vw,64px);align-items:start;">
-              <div style="position:sticky;top:88px;background:#f4f4f3;border:1px solid rgba(17,17,17,0.08);border-radius:4px;padding:clamp(32px,5vw,64px) clamp(20px,3vw,44px);display:flex;align-items:center;justify-content:center;">
-                <div style="width:100%;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#ffffff;border:1px solid rgba(17,17,17,0.09);box-shadow:0 18px 44px rgba(17,17,17,0.07);">
-                  <img id="hg-teach-flow-img" src="/findtutor.png" alt="How HomeGuru teaching works" style="width:100%;height:100%;object-fit:cover;display:block;transition:opacity 0.25s ease;" />
-                </div>
-              </div>
-              <div style="display:flex;flex-direction:column;">
-                ${steps
-                  .map(
-                    (s, i) => `
-                  <div class="hg-teach-step" data-img="${s.img}" style="cursor:pointer;padding:clamp(28px,4vw,48px) 0;${i < steps.length - 1 ? "border-bottom:1px solid rgba(17,17,17,0.08);" : ""}opacity:${i === 0 ? "1" : "0.48"};transition:opacity 0.3s ease;">
-                    <p style="margin:0 0 12px;font-family:ui-monospace,monospace;font-size:13px;letter-spacing:0.08em;color:#111111;">[ ${s.n} ]</p>
-                    <h3 style="margin:0 0 12px;font-weight:400;font-size:clamp(1.5rem,2.5vw,2.15rem);letter-spacing:-0.03em;line-height:1.12;color:#111111;">${s.title}</h3>
-                    <p style="margin:0;font-size:15px;line-height:1.6;color:#6b6b6b;max-width:42ch;">${s.desc}</p>
-                  </div>
-                `
-                  )
-                  .join("")}
-              </div>
-            </div>
-          </div>
-        `;
-
-        // Ensure no ancestor clips sticky positioning
-        let anc: HTMLElement | null = container;
-        while (anc && anc !== root) {
-          anc.style.overflow = "visible";
-          anc = anc.parentElement;
-        }
-
-        const imgEl = container.querySelector<HTMLImageElement>("#hg-teach-flow-img");
-        const stepEls = Array.from(container.querySelectorAll<HTMLElement>(".hg-teach-step"));
-        const activateStep = (targetStep: HTMLElement) => {
-          const src = targetStep.getAttribute("data-img");
-          if (imgEl && src && !imgEl.src.endsWith(src)) {
-            imgEl.src = src;
-          }
-          stepEls.forEach((el) => (el.style.opacity = el === targetStep ? "1" : "0.48"));
-        };
-
-        stepEls.forEach((stepEl) => {
-          stepEl.addEventListener("click", () => activateStep(stepEl));
+        container.innerHTML = renderLandingFlowHtml({
+          kicker: "How it works",
+          headline: flowHeadline,
+          ctaHref: flowCtaHref,
+          ctaLabel: flowCtaLabel,
+          steps,
         });
-
-        let flowRaf = 0;
-        const syncFlowOnScroll = () => {
-          flowRaf = 0;
-          const centerY = window.innerHeight * 0.44;
-          let closest: HTMLElement | null = null;
-          let minDist = Infinity;
-          stepEls.forEach((el) => {
-            const rect = el.getBoundingClientRect();
-            const d = Math.abs(rect.top + rect.height * 0.5 - centerY);
-            if (d < minDist) {
-              minDist = d;
-              closest = el;
-            }
-          });
-          if (closest) activateStep(closest);
-        };
-        const onFlowScroll = () => {
-          if (!flowRaf) flowRaf = requestAnimationFrame(syncFlowOnScroll);
-        };
-        window.addEventListener("scroll", onFlowScroll, { passive: true });
+        bindLandingFlowInteractions(container, root);
       }
 
       const whyHeading = headings.find((h) => {

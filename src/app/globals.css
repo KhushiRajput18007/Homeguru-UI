@@ -689,3 +689,19 @@ html, body {
   .pf-tabs { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start !important; padding-bottom: 4px; }
   .pf-tabs::-webkit-scrollbar { display: none; }
 }
+
+/* Global mobile polish across all pages */
+@media (max-width: 639px) {
+  html, body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+  .pl-btn {
+    padding: 11px 18px;
+    font-size: 0.84rem;
+    white-space: nowrap;
+  }
+  footer {
+    padding-bottom: 84px !important;
+  }
+}

@@ -123,6 +123,12 @@ const UNIFIED_THEME_OVERRIDE = `
       padding-left: 16px !important;
       padding-right: 16px !important;
     }
+    .hg-mirrored-root div,
+    .hg-mirrored-root section,
+    .hg-mirrored-root article {
+      max-width: 100%;
+      min-width: 0;
+    }
     .hg-mirrored-root h1 {
       font-size: clamp(1.75rem, 7vw, 2.5rem) !important;
       line-height: 1.12 !important;

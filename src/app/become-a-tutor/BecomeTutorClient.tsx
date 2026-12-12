@@ -1,206 +1,528 @@
 "use client";
 
-import { useState } from "react";
-
-const BENEFITS = [
-  "Earn ₹500–₹2,000 per session — set your own rates",
-  "Flexible schedule — teach mornings, evenings, or weekends",
-  "100% online — teach from anywhere in India or abroad",
-  "Free demo sessions to attract new students",
-  "Dedicated tutor dashboard to manage bookings and payments",
-  "Weekly payouts directly to your bank account",
-];
-
-const STEPS = [
-  { n: "01", text: "Sign up and create your tutor profile with your qualifications and subjects" },
-  { n: "02", text: "Upload your ID and educational certificates for verification" },
-  { n: "03", text: "Pass a short teaching demo evaluation" },
-  { n: "04", text: "Pay the one-time ₹599 listing fee (valid 365 days)" },
-  { n: "05", text: "Go live and start receiving student booking requests" },
-];
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
 
 const inputStyle: React.CSSProperties = {
   padding: "11px 14px",
   borderRadius: 10,
   border: "1px solid var(--pl-line)",
   fontSize: "0.9375rem",
-  fontFamily: "Matter, sans-serif",
+  fontFamily:
+    'var(--font-site-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif',
   color: "var(--pl-ink)",
   background: "var(--pl-paper)",
   outline: "none",
   width: "100%",
 };
 
+const JOURNEY_STEPS = [
+  { n: "01", label: "Register & verify your email" },
+  { n: "02", label: "Pay Rs.599 (incl. GST) listing fee" },
+  { n: "03", label: "Upload ID verification" },
+  { n: "04", label: "Create your tutor profile" },
+  { n: "05", label: "Share your teaching journey" },
+  { n: "06", label: "Add subjects and skills" },
+  { n: "07", label: "Complete qualification test" },
+  { n: "08", label: "Add bank details & go live" },
+];
+
+const ACTIVITY_ITEMS = [
+  { icon: "👤", label: "New Student" },
+  { icon: "✓", label: "Session Completed" },
+  { icon: "🎥", label: "Online Demo" },
+  { icon: "₹", label: "Payment Received" },
+  { icon: "★", label: "5-Star Review" },
+];
+
 export default function BecomeTutorClient() {
-  const [name, setName] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [subject, setSubject] = useState("");
-  const [experience, setExperience] = useState("2–5 years");
+  const [password, setPassword] = useState("");
+  const [showPass, setShowPass] = useState(false);
+  const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
+
+  // Looping 0..8 checked step counter matching reference video
+  const [checkedCount, setCheckedCount] = useState(0);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setCheckedCount(JOURNEY_STEPS.length);
+      return;
+    }
+
+    const timer = setInterval(() => {
+      setCheckedCount((prev) => (prev >= JOURNEY_STEPS.length + 2 ? 0 : prev + 1));
+    }, 900);
+    return () => clearInterval(timer);
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !phone.trim()) return;
+    setError("");
+    if (!firstName.trim() || !lastName.trim() || !email.trim() || !phone.trim() || !password.trim()) {
+      setError("Please fill in all required fields.");
+      return;
+    }
+    if (!/^\d{10}$/.test(phone.trim())) {
+      setError("Phone number must be exactly 10 digits.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.com$/i.test(email.trim())) {
+      setError("Please enter a valid email address ending with .com.");
+      return;
+    }
+    if (password.length < 8) {
+      setError("Password must be at least 8 characters.");
+      return;
+    }
     setSubmitted(true);
   };
 
   return (
     <div
+      className="pl"
       style={{
         minHeight: "100vh",
         display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
-        fontFamily: "Matter, sans-serif",
+        gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))",
+        fontFamily:
+          'var(--font-site-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif',
         background: "var(--pl-paper)",
       }}
     >
-      {/* ── Left: form ── */}
+      {/* ── Left: Tutor Signup Form ── */}
       <div
         style={{
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "28px clamp(24px, 5vw, 64px)",
+          padding: "28px clamp(20px, 5vw, 64px)",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 8, textDecoration: "none" }}>
+        {/* Top bar */}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
+          <Link href="/" style={{ display: "inline-flex", alignItems: "center", textDecoration: "none" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo.webp" alt="HomeGuru" style={{ height: 32, width: "auto" }} />
-          </a>
+          </Link>
           <div style={{ display: "inline-flex", background: "var(--pl-mist)", borderRadius: 999, padding: 4, gap: 4 }}>
-            <a href="/student-signup" style={{ padding: "6px 16px", borderRadius: 999, fontSize: "0.8125rem", fontWeight: 500, color: "var(--pl-ink-soft)", textDecoration: "none" }}>
+            <Link
+              href="/student-signup"
+              style={{
+                padding: "6px 16px",
+                borderRadius: 999,
+                fontSize: "0.8125rem",
+                fontWeight: 500,
+                color: "var(--pl-ink-soft)",
+                textDecoration: "none",
+              }}
+            >
               Student
-            </a>
-            <a href="/become-a-tutor" style={{ padding: "6px 16px", borderRadius: 999, fontSize: "0.8125rem", fontWeight: 600, background: "var(--pl-ink)", color: "var(--pl-paper)", textDecoration: "none" }}>
+            </Link>
+            <Link
+              href="/become-a-tutor"
+              style={{
+                padding: "6px 16px",
+                borderRadius: 999,
+                fontSize: "0.8125rem",
+                fontWeight: 600,
+                background: "#111111",
+                color: "#ffffff",
+                textDecoration: "none",
+              }}
+            >
               Tutor
-            </a>
+            </Link>
           </div>
         </div>
 
-        <div style={{ maxWidth: 460, width: "100%", margin: "28px auto" }}>
-          <p style={{ margin: "0 0 10px", fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--pl-honey-deep)" }}>
-            Join 10,000+ Educators
-          </p>
+        {/* Form body */}
+        <div style={{ maxWidth: 440, width: "100%", margin: "32px auto" }}>
           <h1
             style={{
-              fontFamily: "'Season Mix', Georgia, serif",
-              fontSize: "clamp(1.75rem, 3.2vw, 2.4rem)",
-              color: "var(--pl-ink)",
-              margin: "0 0 10px",
+              fontSize: "clamp(1.75rem, 3.2vw, 2.35rem)",
+              color: "#111111",
+              margin: "0 0 6px",
               fontWeight: 400,
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.03em",
               lineHeight: 1.1,
             }}
           >
-            Become a tutor on HomeGuru.
+            Start teaching today
           </h1>
-          <p style={{ fontSize: "0.9375rem", color: "var(--pl-ink-soft)", margin: "0 0 24px", lineHeight: 1.65 }}>
-            Teach any subject online 1-on-1, set your own schedule, and earn ₹500–₹2,000 per session.
+          <p style={{ fontSize: "0.9375rem", color: "var(--pl-ink-soft)", margin: "0 0 24px", lineHeight: 1.6 }}>
+            Create your tutor account — ₹599 (incl. GST) / year
           </p>
 
           {submitted ? (
             <div style={{ background: "var(--pl-honey-soft)", border: "1px solid var(--pl-line)", borderRadius: 16, padding: "24px 20px" }}>
-              <p style={{ fontSize: "1.0625rem", fontWeight: 600, color: "var(--pl-ink)", margin: "0 0 8px" }}>
-                Application received, {name}!
+              <p style={{ fontSize: "1.0625rem", fontWeight: 600, color: "#111111", margin: "0 0 8px" }}>
+                Welcome to HomeGuru, {firstName}!
               </p>
               <p style={{ fontSize: "0.875rem", color: "var(--pl-ink-soft)", margin: "0 0 16px", lineHeight: 1.6 }}>
-                Our onboarding team will reach out on <strong>{phone}</strong> for your verification &amp; demo evaluation.
+                Your tutor account request has been received. Our verification team will reach out on{" "}
+                <strong>{phone}</strong> to complete your onboarding.
               </p>
-              <a href="https://app.homeguruworld.com" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "var(--pl-ink)", color: "var(--pl-paper)", padding: "11px 22px", borderRadius: 999, fontSize: "0.875rem", fontWeight: 600, textDecoration: "none" }}>
-                Go to tutor dashboard →
-              </a>
+              <Link href="/teach" className="pl-btn">
+                Explore Teaching Tools →
+              </Link>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              <input type="text" required placeholder="Full name" value={name} onChange={(e) => setName(e.target.value)} style={inputStyle} />
-              <input type="email" required placeholder="Email address" value={email} onChange={(e) => setEmail(e.target.value)} style={inputStyle} />
-              <input type="tel" required placeholder="Phone / WhatsApp number" value={phone} onChange={(e) => setPhone(e.target.value)} style={inputStyle} />
-              <input type="text" required placeholder="Primary subjects (e.g. Maths, Physics, English)" value={subject} onChange={(e) => setSubject(e.target.value)} style={inputStyle} />
-              <select value={experience} onChange={(e) => setExperience(e.target.value)} style={{ ...inputStyle }}>
-                <option value="0–2 years">0–2 years teaching experience</option>
-                <option value="2–5 years">2–5 years teaching experience</option>
-                <option value="5–10 years">5–10 years teaching experience</option>
-                <option value="10+ years">10+ years teaching experience</option>
-              </select>
+            <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+              <div>
+                <p style={{ fontSize: "0.6875rem", fontWeight: 600, color: "var(--pl-ink-faint)", textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 10px" }}>
+                  Personal info
+                </p>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+                  <div>
+                    <p style={{ fontSize: "0.6875rem", color: "var(--pl-ink-faint)", margin: "0 0 5px", letterSpacing: "0.06em", textTransform: "uppercase", fontWeight: 600 }}>First name</p>
+                    <input type="text" required placeholder="Ravi" value={firstName} onChange={(e) => setFirstName(e.target.value)} style={inputStyle} />
+                  </div>
+                  <div>
+                    <p style={{ fontSize: "0.6875rem", color: "var(--pl-ink-faint)", margin: "0 0 5px", letterSpacing: "0.06em", textTransform: "uppercase", fontWeight: 600 }}>Last name</p>
+                    <input type="text" required placeholder="Sharma" value={lastName} onChange={(e) => setLastName(e.target.value)} style={inputStyle} />
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+                <div>
+                  <p style={{ fontSize: "0.6875rem", color: "var(--pl-ink-faint)", margin: "0 0 5px", letterSpacing: "0.06em", textTransform: "uppercase", fontWeight: 600 }}>Email address</p>
+                  <input type="email" required placeholder="ravi@example.com" value={email} onChange={(e) => setEmail(e.target.value)} style={inputStyle} />
+                </div>
+                <div>
+                  <p style={{ fontSize: "0.6875rem", color: "var(--pl-ink-faint)", margin: "0 0 5px", letterSpacing: "0.06em", textTransform: "uppercase", fontWeight: 600 }}>Phone number</p>
+                  <input
+                    type="tel"
+                    required
+                    maxLength={10}
+                    inputMode="numeric"
+                    placeholder="9876543210"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
+                    style={inputStyle}
+                  />
+                </div>
+              </div>
+
+              <div>
+                <p style={{ fontSize: "0.6875rem", fontWeight: 600, color: "var(--pl-ink-faint)", textTransform: "uppercase", letterSpacing: "0.1em", margin: "4px 0 8px" }}>
+                  Security
+                </p>
+                <p style={{ fontSize: "0.6875rem", color: "var(--pl-ink-faint)", margin: "0 0 5px", letterSpacing: "0.06em", textTransform: "uppercase", fontWeight: 600 }}>Password</p>
+                <div style={{ position: "relative" }}>
+                  <input
+                    type={showPass ? "text" : "password"}
+                    required
+                    minLength={8}
+                    placeholder="Min. 8 characters"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    style={{ ...inputStyle, paddingRight: 52 }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPass(!showPass)}
+                    style={{
+                      position: "absolute",
+                      right: 12,
+                      top: "50%",
+                      transform: "translateY(-50%)",
+                      background: "none",
+                      border: "none",
+                      cursor: "pointer",
+                      color: "var(--pl-ink-faint)",
+                      fontSize: 13,
+                      fontFamily: "inherit",
+                    }}
+                  >
+                    {showPass ? "hide" : "show"}
+                  </button>
+                </div>
+              </div>
+
+              {error && (
+                <div
+                  style={{
+                    padding: "10px 12px",
+                    borderRadius: 8,
+                    background: "#fef2f2",
+                    border: "1px solid #fecaca",
+                    color: "#b91c1c",
+                    fontSize: "0.8125rem",
+                    fontWeight: 500,
+                  }}
+                >
+                  {error}
+                </div>
+              )}
 
               <button
                 type="submit"
-                style={{ background: "var(--pl-ink)", color: "var(--pl-paper)", border: "none", borderRadius: 999, padding: "13px 20px", fontSize: "0.9375rem", fontWeight: 600, cursor: "pointer", fontFamily: "Matter, sans-serif", marginTop: 4, transition: "background 0.2s" }}
-                onMouseEnter={(e) => ((e.currentTarget as HTMLButtonElement).style.background = "#3a313f")}
-                onMouseLeave={(e) => ((e.currentTarget as HTMLButtonElement).style.background = "var(--pl-ink)")}
+                className="pl-btn"
+                style={{ width: "100%", justifyContent: "center", marginTop: 4 }}
               >
-                Apply as tutor — Free
+                Create Account — ₹599 (incl. GST) / year →
               </button>
 
-              <p style={{ fontSize: "0.75rem", color: "var(--pl-ink-faint)", textAlign: "center", margin: 0 }}>
-                By applying you agree to our{" "}
-                <a href="/tutor-agreement" style={{ color: "var(--pl-honey-deep)" }}>Tutor Agreement</a>{" "}
-                &amp;{" "}
-                <a href="/privacy-policy" style={{ color: "var(--pl-honey-deep)" }}>Privacy Policy</a>
+              <p style={{ fontSize: "0.72rem", color: "var(--pl-ink-faint)", textAlign: "center", margin: 0, lineHeight: 1.5 }}>
+                Annual membership fee · By signing up you agree to our{" "}
+                <Link href="/terms-of-use" style={{ color: "var(--pl-honey-deep)" }}>Terms</Link>
+                {" "}&amp;{" "}
+                <Link href="/privacy-policy" style={{ color: "var(--pl-honey-deep)" }}>Privacy Policy</Link>
               </p>
             </form>
           )}
         </div>
 
         <p style={{ fontSize: "0.75rem", color: "var(--pl-ink-faint)", margin: 0 }}>
-          ©2026 HomeGuru · Already registered?{" "}
-          <a href="https://app.homeguruworld.com/login?source=homeguruworld" style={{ color: "var(--pl-honey-deep)", fontWeight: 600 }}>Tutor login</a>
+          ©2026 HomeGuru · Already have an account?{" "}
+          <a href="https://app.homeguruworld.com/login?source=homeguruworld" style={{ color: "var(--pl-honey-deep)", fontWeight: 600 }}>Login</a>
         </p>
       </div>
 
-      {/* ── Right: benefits panel ── */}
+      {/* ── Right: Animated Tutor Onboarding Panel matching reference video ── */}
       <div
         style={{
-          position: "relative",
-          background: "var(--pl-ink)",
-          color: "var(--pl-paper)",
-          padding: "48px clamp(28px, 5vw, 64px)",
+          padding: "clamp(14px, 2vw, 24px)",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          gap: 28,
-          overflow: "hidden",
+          alignItems: "stretch",
         }}
       >
-        {/* subtle paint wash */}
-        <div aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: "url(/paint-honey.webp)", backgroundSize: "cover", backgroundPosition: "center", opacity: 0.06, pointerEvents: "none" }} />
-
-        <div style={{ position: "relative" }}>
-          <h2
-            style={{
-              fontFamily: "'Season Mix', Georgia, serif",
-              fontSize: "clamp(1.6rem, 3vw, 2.4rem)",
-              fontWeight: 400,
-              margin: "0 0 20px",
-              lineHeight: 1.15,
-              letterSpacing: "-0.025em",
-            }}
-          >
-            Why teach on HomeGuru?
-          </h2>
-          <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 12 }}>
-            {BENEFITS.map((b) => (
-              <li key={b} style={{ fontSize: "0.9375rem", color: "rgba(255,255,255,0.75)", display: "flex", gap: 12, lineHeight: 1.5 }}>
-                <span style={{ color: "var(--pl-honey)", fontWeight: 700, flexShrink: 0 }}>✓</span>
-                <span>{b}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div style={{ position: "relative", background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 18, padding: "22px 20px" }}>
-          <p style={{ fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--pl-honey)", margin: "0 0 14px" }}>
-            How it works
-          </p>
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            {STEPS.map((st) => (
-              <div key={st.n} style={{ display: "flex", gap: 12 }}>
-                <span style={{ fontFamily: "'Season Mix', Georgia, serif", fontSize: "1.1rem", color: "var(--pl-honey)", opacity: 0.8, flexShrink: 0, lineHeight: 1.5 }}>{st.n}</span>
-                <p style={{ fontSize: "0.875rem", color: "rgba(255,255,255,0.7)", margin: 0, lineHeight: 1.55 }}>{st.text}</p>
-              </div>
-            ))}
+        <div
+          style={{
+            flex: 1,
+            borderRadius: 24,
+            background: "linear-gradient(160deg, #fdf7eb 0%, #faf1df 100%)",
+            border: "1px solid rgba(217, 145, 30, 0.16)",
+            padding: "clamp(24px, 3.2vw, 36px)",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            gap: 24,
+            overflow: "hidden",
+          }}
+        >
+          {/* Top Heading */}
+          <div style={{ textAlign: "center", maxWidth: 460, margin: "0 auto" }}>
+            <span
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
+                padding: "5px 12px",
+                borderRadius: 999,
+                background: "#ffffff",
+                border: "1px solid rgba(217, 145, 30, 0.25)",
+                fontSize: "0.6875rem",
+                fontWeight: 600,
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                color: "var(--pl-honey-deep)",
+                marginBottom: 14,
+              }}
+            >
+              <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--pl-honey-deep)" }} />
+              Now Accepting Tutors
+            </span>
+            <h2
+              style={{
+                margin: "0 0 8px",
+                fontWeight: 500,
+                fontSize: "clamp(1.65rem, 2.8vw, 2.25rem)",
+                lineHeight: 1.12,
+                letterSpacing: "-0.03em",
+                color: "#111111",
+              }}
+            >
+              Become a Tutor
+              <br />
+              on <span style={{ color: "var(--pl-honey-deep)" }}>HomeGuru</span>
+            </h2>
+            <p style={{ margin: 0, fontSize: "0.875rem", color: "#52525b" }}>
+              Join 10,000+ verified tutors teaching 1-on-1 across India.
+            </p>
           </div>
+
+          {/* 3-Card Bento Grid matching reference video */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "minmax(0, 0.85fr) minmax(0, 1.35fr) minmax(0, 0.75fr)",
+              gap: 12,
+              alignItems: "center",
+            }}
+            className="tutor-bento-grid"
+          >
+            {/* Left Mini Card: Features */}
+            <div
+              className="hidden sm:flex"
+              style={{
+                background: "#ffffff",
+                border: "1px solid rgba(17,17,17,0.08)",
+                borderRadius: 16,
+                padding: 14,
+                flexDirection: "column",
+                gap: 12,
+                boxShadow: "0 8px 24px rgba(17,17,17,0.05)",
+              }}
+            >
+              <div
+                style={{
+                  padding: "6px 10px",
+                  borderRadius: 8,
+                  border: "1px solid rgba(17,17,17,0.08)",
+                  fontSize: "0.72rem",
+                  color: "#6b6b6b",
+                }}
+              >
+                ✦ Features...
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+                {["Smart AI App", "AI Insights", "Lesson Hub", "Live Share"].map((feat) => (
+                  <div
+                    key={feat}
+                    style={{
+                      padding: "10px 6px",
+                      borderRadius: 8,
+                      background: "#fafaf9",
+                      border: "1px solid rgba(17,17,17,0.06)",
+                      fontSize: "0.68rem",
+                      fontWeight: 500,
+                      color: "#111111",
+                      textAlign: "center",
+                    }}
+                  >
+                    {feat}
+                  </div>
+                ))}
+              </div>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.68rem", color: "#8c8591", paddingTop: 4 }}>
+                <span>Help</span>
+                <span style={{ color: "var(--pl-honey-deep)", fontWeight: 600 }}>Add</span>
+              </div>
+            </div>
+
+            {/* Center Card: Animated "Your Journey" 8-Step Checklist */}
+            <div
+              style={{
+                background: "#ffffff",
+                border: "1px solid rgba(17,17,17,0.09)",
+                borderRadius: 18,
+                padding: "18px 16px",
+                boxShadow: "0 16px 38px rgba(17,17,17,0.08)",
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
+                <strong style={{ fontSize: "0.875rem", color: "#111111" }}>Your Journey</strong>
+                <span style={{ fontSize: "0.72rem", color: "var(--pl-honey-deep)", fontWeight: 600 }}>
+                  {Math.min(checkedCount, JOURNEY_STEPS.length)}/{JOURNEY_STEPS.length}
+                </span>
+              </div>
+
+              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                {JOURNEY_STEPS.map((step, idx) => {
+                  const isDone = idx < checkedCount;
+                  return (
+                    <div
+                      key={step.n}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 10,
+                        padding: "5px 6px",
+                        borderRadius: 8,
+                        background: isDone ? "rgba(22, 163, 74, 0.05)" : "transparent",
+                        transition: "background 0.3s ease",
+                      }}
+                    >
+                      <span
+                        style={{
+                          width: 22,
+                          height: 22,
+                          borderRadius: "50%",
+                          background: isDone ? "#16a34a" : "#f4f4f3",
+                          color: isDone ? "#ffffff" : "#6b6b6b",
+                          fontSize: "0.65rem",
+                          fontWeight: 700,
+                          display: "grid",
+                          placeItems: "center",
+                          flexShrink: 0,
+                          transition: "all 0.3s ease",
+                        }}
+                      >
+                        {isDone ? "✓" : step.n}
+                      </span>
+                      <span
+                        style={{
+                          fontSize: "0.76rem",
+                          fontWeight: isDone ? 500 : 400,
+                          color: isDone ? "#111111" : "#6b6b6b",
+                          transition: "color 0.3s ease",
+                        }}
+                      >
+                        {step.label}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Right Mini Card: Activity */}
+            <div
+              className="hidden sm:flex"
+              style={{
+                background: "#ffffff",
+                border: "1px solid rgba(17,17,17,0.08)",
+                borderRadius: 16,
+                padding: 14,
+                flexDirection: "column",
+                gap: 10,
+                boxShadow: "0 8px 24px rgba(17,17,17,0.05)",
+              }}
+            >
+              <strong style={{ fontSize: "0.8rem", color: "#111111" }}>Activity</strong>
+              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                {ACTIVITY_ITEMS.map((act) => (
+                  <div key={act.label} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.72rem", color: "#3f3f46" }}>
+                    <span
+                      style={{
+                        width: 22,
+                        height: 22,
+                        borderRadius: 6,
+                        background: "var(--pl-honey-soft)",
+                        color: "var(--pl-honey-deep)",
+                        display: "grid",
+                        placeItems: "center",
+                        fontSize: "0.68rem",
+                        fontWeight: 700,
+                        flexShrink: 0,
+                      }}
+                    >
+                      {act.icon}
+                    </span>
+                    <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{act.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <style>{`
+            @media (max-width: 639px) {
+              .tutor-bento-grid {
+                grid-template-columns: 1fr !important;
+              }
+            }
+          `}</style>
         </div>
       </div>
     </div>

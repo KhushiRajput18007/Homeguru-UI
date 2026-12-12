@@ -160,7 +160,7 @@ export default function HeroPlenora() {
       aria-labelledby="hero-title"
       className="pl"
       style={{
-        paddingTop: "clamp(48px, 6.5vw, 84px)",
+        paddingTop: "clamp(78px, 7.5vw, 96px)",
         paddingBottom: 0,
         textAlign: "center",
         background: "var(--pl-paper)",
@@ -170,7 +170,7 @@ export default function HeroPlenora() {
       <div
         className="pl-container"
         style={{
-          paddingBottom: "clamp(44px, 6vw, 76px)",
+          paddingBottom: "clamp(28px, 5.5vw, 76px)",
         }}
       >
         <div
@@ -243,16 +243,17 @@ export default function HeroPlenora() {
           {/* CTAs */}
           <div
             ref={ctasRef}
+            className="hero-ctas-row"
             style={{
               display: "flex",
               flexWrap: "wrap",
-              gap: 12,
+              gap: 10,
               justifyContent: "center",
-              marginTop: 6,
+              marginTop: 4,
               willChange: "transform, opacity",
             }}
           >
-            <a href="/find-tutor" className="pl-btn">
+            <a href="/find-tutor" className="pl-btn hero-cta-btn">
               Find your tutor
               <svg
                 width="14"
@@ -270,7 +271,7 @@ export default function HeroPlenora() {
                 />
               </svg>
             </a>
-            <a href="/become-a-tutor" className="pl-btn pl-btn-ghost">
+            <a href="/become-a-tutor" className="pl-btn pl-btn-ghost hero-cta-btn">
               Become a tutor
             </a>
           </div>
@@ -337,6 +338,18 @@ export default function HeroPlenora() {
         @keyframes heroWordIn {
           0% { opacity: 0; transform: translateY(12px); }
           100% { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 639px) {
+          .hero-ctas-row {
+            flex-wrap: nowrap !important;
+            gap: 8px !important;
+            width: 100%;
+          }
+          .hero-cta-btn {
+            padding: 10px 15px !important;
+            font-size: 0.8125rem !important;
+            white-space: nowrap !important;
+          }
         }
       `}</style>
     </section>

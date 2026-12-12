@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import MirroredPage from "@/components/MirroredPage";
-import { fetchMirroredPage } from "@/lib/liveMirror";
+import PageShell from "@/components/PageShell";
+import BecomeTutorClient from "./BecomeTutorClient";
 
-export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Become a Tutor — Start Teaching 1-on-1 | HomeGuru",
+  description:
+    "Join 10,000+ verified tutors teaching 1-on-1 across India on HomeGuru. Set your own schedule and earn ₹500–₹2,000+ per session.",
+};
 
-export async function generateMetadata(): Promise<Metadata> {
-  const data = await fetchMirroredPage("/become-a-tutor");
-  return { title: data?.title || "Become a Tutor | HomeGuru", description: data?.description };
-}
-
-export default async function BecomeTutorPage() {
-  const data = await fetchMirroredPage("/become-a-tutor");
-  if (!data) notFound();
-  return <MirroredPage data={data} hideHeader hideFooter />;
+export default function BecomeTutorPage() {
+  return (
+    <PageShell hideHeader hideFooter>
+      <BecomeTutorClient />
+    </PageShell>
+  );
 }
