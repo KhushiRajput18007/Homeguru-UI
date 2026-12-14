@@ -1,17 +1,25 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import MirroredPage from "@/components/MirroredPage";
-import { fetchMirroredPage } from "@/lib/liveMirror";
+import PageShell from "@/components/PageShell";
+import ExamsClient from "./ExamsClient";
 
-export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Competitive Exam Tutors & Prep | JEE, NEET, UPSC, CLAT & More | HomeGuru",
+  description:
+    "Crack JEE, NEET UG, UPSC, CLAT, SAT, IELTS, GATE, and CAT with personalized 1-on-1 coaching, study roadmaps, PYQ drills, and mock analysis on HomeGuru.",
+};
 
-export async function generateMetadata(): Promise<Metadata> {
-  const data = await fetchMirroredPage("/exams");
-  return { title: data?.title || "Exams | HomeGuru", description: data?.description };
-}
-
-export default async function ExamsPage() {
-  const data = await fetchMirroredPage("/exams");
-  if (!data) notFound();
-  return <MirroredPage data={data} />;
+export default function ExamsPage() {
+  return (
+    <PageShell>
+      <main
+        className="pl flex-1"
+        style={{
+          background: "var(--pl-paper)",
+          minHeight: "100vh",
+        }}
+      >
+        <ExamsClient />
+      </main>
+    </PageShell>
+  );
 }

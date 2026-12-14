@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
-import TestimonialSection from "@/components/TestimonialSection";
+import ReviewsClient from "./ReviewsClient";
 
 export const metadata: Metadata = {
-  title: "Student, Parent & Tutor Reviews | HomeGuru",
+  title: "Why Reviews Matter & Student, Parent & Tutor Reviews | HomeGuru",
   description:
-    "Verified 4.6/5 Google reviews and real video stories from students, parents, and tutors on HomeGuru.",
+    "Discover why honest reviews matter for 1-on-1 tutoring and explore verified 4.6/5 Google reviews and video stories from students, parents, and tutors on HomeGuru.",
 };
 
 export default function ReviewsPage() {
@@ -21,7 +21,7 @@ export default function ReviewsPage() {
         }}
       >
         <div className="pl-container">
-          <TestimonialSection />
+          <ReviewsClient />
         </div>
       </main>
     </PageShell>

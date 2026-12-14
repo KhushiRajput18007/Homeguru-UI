@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import MirroredPage from "@/components/MirroredPage";
-import { fetchMirroredPage } from "@/lib/liveMirror";
+import PageShell from "@/components/PageShell";
+import BlogDetailClient from "./BlogDetailClient";
+import { fetchBlogDetail, fetchBlogs } from "@/lib/blogsData";
 
 export const dynamic = "force-dynamic";
 
@@ -11,8 +12,11 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const data = await fetchMirroredPage(`/blogs/${slug}`);
-  return { title: data?.title || "HomeGuru Blog", description: data?.description };
+  const post = await fetchBlogDetail(slug);
+  return {
+    title: post ? `${post.title} | HomeGuru` : "HomeGuru Blog",
+    description: post?.excerpt || undefined,
+  };
 }
 
 export default async function BlogDetailPage({
@@ -21,7 +25,24 @@ export default async function BlogDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const data = await fetchMirroredPage(`/blogs/${slug}`);
-  if (!data) notFound();
-  return <MirroredPage data={data} />;
+  const [post, allPosts] = await Promise.all([
+    fetchBlogDetail(slug),
+    fetchBlogs(),
+  ]);
+
+  if (!post) notFound();
+
+  const sameCategory = allPosts.filter(
+    (p) => p.slug !== slug && p.category === post.category
+  );
+  const others = allPosts.filter(
+    (p) => p.slug !== slug && p.category !== post.category
+  );
+  const relatedPosts = [...sameCategory, ...others].slice(0, 4);
+
+  return (
+    <PageShell>
+      <BlogDetailClient post={post} relatedPosts={relatedPosts} />
+    </PageShell>
+  );
 }

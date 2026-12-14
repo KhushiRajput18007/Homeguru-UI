@@ -608,7 +608,17 @@ export default function TestimonialSection({
         </div>
 
         {/* Pagination Dots */}
-        <div style={{ display: "flex", gap: "10px", marginTop: "24px", alignItems: "center" }}>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "center",
+            gap: "10px",
+            marginTop: "24px",
+            alignItems: "center",
+            paddingInline: "16px",
+          }}
+        >
           {REVIEWS.map((r, idx) => (
             <button
               key={r.name + idx}

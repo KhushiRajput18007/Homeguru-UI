@@ -643,10 +643,64 @@ export default function MirroredPageEnhancer({
           return `<span style="font-size:12.5px;color:#52525b;font-weight:500;">${val}</span>`;
         };
 
+        const preComparisonLead = isTeachPage
+          ? "Before you decide where to teach online, compare how HomeGuru stacks up on payout reliability, rate flexibility, and classroom tools — so you can focus on teaching instead of chasing students or payments."
+          : "Choosing the right tutoring platform matters for your child's confidence and consistency. Before comparing features below, here is what actually separates 1-on-1 HomeGuru sessions from crowded batches and rigid annual subscriptions.";
+
+        const preComparisonCards = isTeachPage
+          ? [
+              {
+                num: "01",
+                title: "Set your rate & schedule",
+                desc: "Choose your own hourly fee and teach at hours that fit your routine, with zero commute.",
+              },
+              {
+                num: "02",
+                title: "Weekly on-time payouts",
+                desc: "Track every completed session transparently and receive reliable weekly bank payouts.",
+              },
+              {
+                num: "03",
+                title: "All-in-one classroom",
+                desc: "Teach with HD video, shared whiteboard, Guru AI, and dedicated tutor support built in.",
+              },
+            ]
+          : [
+              {
+                num: "01",
+                title: "1-on-1, never a batch",
+                desc: "Every class is tailored to one student's pace — doubts are cleared immediately without peer pressure.",
+              },
+              {
+                num: "02",
+                title: "Free demo, zero lock-in",
+                desc: "Take a free 30–45 minute trial class first, and pay hourly from ₹150+ without forced annual packs.",
+              },
+              {
+                num: "03",
+                title: "Verified mentors & parent clarity",
+                desc: "Background-checked tutors, weekly progress updates, and counselor support whenever you need a change.",
+              },
+            ];
+
         container.innerHTML = `
           <div style="width:100vw;max-width:1320px;margin-left:50%;transform:translateX(-50%);padding:clamp(48px,7vw,88px) clamp(20px,4.5vw,64px);box-sizing:border-box;">
             <p style="margin:0 0 10px;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#555;">Side-by-Side Comparison</p>
-            <h2 style="margin:0 0 28px;font-weight:400;font-size:clamp(1.85rem,3.6vw,2.75rem);line-height:1.08;letter-spacing:-0.035em;color:#111111;">${headingTitle}</h2>
+            <h2 style="margin:0 0 14px;font-weight:400;font-size:clamp(1.85rem,3.6vw,2.75rem);line-height:1.08;letter-spacing:-0.035em;color:#111111;">${headingTitle}</h2>
+            <p style="margin:0 0 28px;max-width:720px;font-size:15.5px;line-height:1.68;color:#52525b;">${preComparisonLead}</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:32px;">
+              ${preComparisonCards
+                .map(
+                  (c) => `
+                <div style="background:#f7f6f4;border:1px solid #e4e1dd;border-radius:14px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px;">
+                  <span style="font-size:11px;font-weight:600;letter-spacing:0.12em;color:#d9911e;">${c.num}</span>
+                  <h3 style="margin:0;font-size:16px;font-weight:600;color:#111111;line-height:1.3;">${c.title}</h3>
+                  <p style="margin:0;font-size:13.5px;line-height:1.6;color:#52525b;">${c.desc}</p>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
             <div style="border:1px solid rgba(17,17,17,0.1);border-radius:14px;overflow-x:auto;background:#ffffff;box-shadow:0 12px 36px rgba(17,17,17,0.05);">
               <table class="hg-comparison-table" style="width:100%;display:table;border-collapse:collapse;min-width:760px;text-align:center;">
                 <thead>
@@ -913,6 +967,16 @@ export default function MirroredPageEnhancer({
       const card = (h.closest("section") || h.parentElement) as HTMLElement | null;
       if (!card || card.dataset.hgCtaUpgraded === "1") return;
       card.dataset.hgCtaUpgraded = "1";
+
+      // Clear any dark background / border / padding from the original mirrored container
+      card.style.setProperty("background", "transparent", "important");
+      card.style.setProperty("background-color", "transparent", "important");
+      card.style.setProperty("border", "none", "important");
+      card.style.setProperty("box-shadow", "none", "important");
+      card.style.setProperty("padding", "0", "important");
+      Array.from(card.classList).forEach((cls) => {
+        if (/^bg-/.test(cls)) card.classList.remove(cls);
+      });
 
       const titleHtml = h.innerHTML;
       const pEl = card.querySelector("p");
