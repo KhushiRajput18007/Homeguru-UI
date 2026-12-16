@@ -129,8 +129,8 @@ export default function AboutSection() {
             </svg>
 
             <div className="relative w-full aspect-[460/360] overflow-hidden rounded-[28px] border border-[#e4e1dd] bg-[#fdf1d8] shadow-[0_12px_32px_rgba(0,0,0,0.06)]">
-              <img
-                src="/videocall-new.png"
+              <img loading="lazy" decoding="async"
+                src="/videocall-new.webp"
                 alt="HomeGuru tutor guiding a student during a personalised 1-on-1 session"
                 className="w-full h-full object-cover object-center"
               />

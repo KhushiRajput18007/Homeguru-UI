@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import DraggableMarquee from "./DraggableMarquee";
 
 interface Review {
   quote: string;
@@ -155,7 +154,7 @@ function Stars({ count }: { count: number }) {
           width="14"
           height="14"
           viewBox="0 0 24 24"
-          fill={i < count ? "#231c26" : "#e4e1dd"}
+          fill={i < count ? "#f59e0b" : "#e4e1dd"}
         >
           <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
         </svg>
@@ -274,6 +273,307 @@ function VideoModal({ v, onClose }: { v: VideoItem; onClose: () => void }) {
   );
 }
 
+/* ──────────────────────────────────────────────────────────────
+   Video + text story rail (home page)
+   Each card = one video review (left) + 1–2 written reviews (right),
+   laid out in a horizontally scrollable, snap-aligned rail.
+   ────────────────────────────────────────────────────────────── */
+
+// Distribute the 12 written reviews across the 8 video cards (first cards get 2)
+const STORY_CARDS = VIDEOS.map((video, i) => ({
+  video,
+  thumb: VIDEO_THUMBS[i],
+  reviews: REVIEWS.filter((_, r) => r % VIDEOS.length === i),
+}));
+
+function ReviewerAvatar({ review, size = 32 }: { review: Review; size?: number }) {
+  if (review.avatar) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={review.avatar}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        style={{ width: size, height: size, borderRadius: "50%", objectFit: "cover", flexShrink: 0 }}
+      />
+    );
+  }
+  const initials = review.name
+    .split(" ")
+    .map((p) => p[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+  return (
+    <span
+      aria-hidden="true"
+      style={{
+        width: size,
+        height: size,
+        borderRadius: "50%",
+        background: "linear-gradient(135deg, #E07B2A, #231c26)",
+        color: "#fff",
+        fontFamily: "Matter, sans-serif",
+        fontWeight: 700,
+        fontSize: size * 0.34,
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        flexShrink: 0,
+      }}
+    >
+      {initials}
+    </span>
+  );
+}
+
+function StoryRail({ onPlay }: { onPlay: (v: VideoItem) => void }) {
+  const railRef = useRef<HTMLDivElement | null>(null);
+  const drag = useRef({ down: false, startX: 0, startScroll: 0, moved: false });
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
+
+  const updateArrows = () => {
+    const el = railRef.current;
+    if (!el) return;
+    setCanPrev(el.scrollLeft > 4);
+    setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  };
+
+  useEffect(() => {
+    updateArrows();
+    window.addEventListener("resize", updateArrows);
+    return () => window.removeEventListener("resize", updateArrows);
+  }, []);
+
+  const scrollByCard = (dir: 1 | -1) => {
+    const el = railRef.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>(".sr-card");
+    const step = card ? card.offsetWidth + 16 : el.clientWidth * 0.8;
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
+  };
+
+  /* Mouse drag-to-scroll (touch devices use native swipe) */
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse" || !railRef.current) return;
+    drag.current = { down: true, startX: e.clientX, startScroll: railRef.current.scrollLeft, moved: false };
+    railRef.current.classList.add("is-dragging");
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    const d = drag.current;
+    if (!d.down || !railRef.current) return;
+    const dx = e.clientX - d.startX;
+    if (Math.abs(dx) > 5) d.moved = true;
+    railRef.current.scrollLeft = d.startScroll - dx;
+  };
+  const endDrag = () => {
+    drag.current.down = false;
+    railRef.current?.classList.remove("is-dragging");
+  };
+  const handlePlay = (v: VideoItem) => {
+    if (drag.current.moved) return; // ignore click that ended a drag
+    onPlay(v);
+  };
+
+  const arrowBtn = (dir: 1 | -1, enabled: boolean) => (
+    <button
+      type="button"
+      className="sr-arrow"
+      aria-label={dir === 1 ? "Next stories" : "Previous stories"}
+      disabled={!enabled}
+      onClick={() => scrollByCard(dir)}
+    >
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path
+          d={dir === 1 ? "M6 3l5 5-5 5" : "M10 3L5 8l5 5"}
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </button>
+  );
+
+  return (
+    <div className="sr-wrap">
+      <div className="sr-top">
+        <span className="sr-label">Hear it from them, not us.</span>
+        <div className="sr-arrows">
+          {arrowBtn(-1, canPrev)}
+          {arrowBtn(1, canNext)}
+        </div>
+      </div>
+
+      <div
+        ref={railRef}
+        className="sr-rail"
+        role="region"
+        aria-label="Student, parent and tutor stories. Scroll horizontally."
+        tabIndex={0}
+        onScroll={updateArrows}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerLeave={endDrag}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") scrollByCard(1);
+          if (e.key === "ArrowLeft") scrollByCard(-1);
+        }}
+      >
+        {STORY_CARDS.map((card, i) => (
+          <article key={i} className={`sr-card ${card.reviews.length > 1 ? "sr-card--pair" : ""}`}>
+            {/* Video review */}
+            <button
+              type="button"
+              className="sr-video"
+              aria-label={`Play video story ${i + 1}`}
+              onClick={() => handlePlay(card.video)}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={card.thumb} alt="" loading="lazy" decoding="async" draggable={false} />
+              <span className="sr-video-shade" aria-hidden="true" />
+              <span className="sr-play" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#111" style={{ marginLeft: 2 }}>
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+              <span className="sr-video-tag">Video story</span>
+            </button>
+
+            {/* Written reviews */}
+            <div className="sr-texts">
+              {card.reviews.map((review) => (
+                <figure key={review.name} className="sr-review">
+                  <blockquote className="sr-quote">“{review.quote}”</blockquote>
+                  <figcaption className="sr-author">
+                    <ReviewerAvatar review={review} />
+                    <span className="sr-author-meta">
+                      <span className="sr-name">{review.name}</span>
+                      <span className="sr-role">
+                        {review.role} · {review.time}
+                      </span>
+                    </span>
+                  </figcaption>
+                </figure>
+              ))}
+              {card.reviews.length === 1 && (
+                <div className="sr-verified">
+                  <Stars count={5} />
+                  <span>Verified review on Google</span>
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <style>{`
+        .sr-wrap { display: flex; flex-direction: column; gap: 16px; }
+        .sr-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .sr-label { font-family: Matter, sans-serif; font-size: 13px; font-weight: 600; color: #111; }
+        .sr-arrows { display: flex; gap: 8px; }
+        .sr-arrow {
+          width: 38px; height: 38px; border-radius: 50%;
+          border: 1px solid #e4e1dd; background: #fff; color: #231c26;
+          display: inline-flex; align-items: center; justify-content: center;
+          cursor: pointer; transition: border-color .2s, background .2s, opacity .2s;
+        }
+        .sr-arrow:hover:not(:disabled) { border-color: #231c26; background: #fdf1d8; }
+        .sr-arrow:disabled { opacity: .35; cursor: default; }
+
+        .sr-rail {
+          display: flex; gap: 16px;
+          overflow-x: auto; overflow-y: hidden;
+          scroll-snap-type: x mandatory;
+          scroll-padding-inline: 2px;
+          padding: 4px 2px 18px;
+          scrollbar-width: none;
+          cursor: grab;
+          -webkit-overflow-scrolling: touch;
+          outline-offset: 4px;
+        }
+        .sr-rail::-webkit-scrollbar { display: none; }
+        .sr-rail.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+
+        .sr-card {
+          scroll-snap-align: start;
+          flex: 0 0 auto;
+          width: min(520px, 86vw);
+          display: grid;
+          grid-template-columns: 200px minmax(0, 1fr);
+          gap: 14px;
+          padding: 10px;
+          background: #fff;
+          border: 1px solid #e4e1dd;
+          border-radius: 18px;
+          box-shadow: 0 6px 20px -12px rgba(35, 28, 38, .18);
+        }
+
+        .sr-video {
+          position: relative; display: block;
+          width: 100%; height: 290px;
+          border: 0; padding: 0; border-radius: 12px; overflow: hidden;
+          background: #0a0a0a; cursor: pointer;
+        }
+        .sr-video img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.22,1,.36,1); }
+        .sr-video:hover img { transform: scale(1.04); }
+        .sr-video-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.6) 0%, transparent 55%); pointer-events: none; }
+        .sr-play {
+          position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+          width: 46px; height: 46px; border-radius: 50%;
+          background: rgba(255,255,255,.94);
+          display: flex; align-items: center; justify-content: center;
+          box-shadow: 0 4px 20px rgba(0,0,0,.25);
+          transition: transform .25s ease;
+        }
+        .sr-video:hover .sr-play { transform: translate(-50%, -50%) scale(1.08); }
+        .sr-video-tag {
+          position: absolute; left: 10px; bottom: 10px;
+          font-family: Matter, sans-serif; font-size: 11px; font-weight: 600;
+          letter-spacing: .04em; text-transform: uppercase; color: #fff;
+        }
+
+        .sr-texts { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 2px 4px 2px 0; }
+        .sr-review { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+        .sr-quote {
+          margin: 0;
+          background: #f4f3f1;
+          border-radius: 6px;
+          padding: 10px 12px;
+          font-family: Matter, sans-serif; font-size: 13px; line-height: 1.5;
+          color: #3f3a42;
+          display: -webkit-box; -webkit-box-orient: vertical;
+          -webkit-line-clamp: 9; overflow: hidden;
+        }
+        .sr-card--pair .sr-quote { -webkit-line-clamp: 4; }
+        .sr-author { display: flex; align-items: center; gap: 10px; padding-inline: 2px; }
+        .sr-author-meta { display: flex; flex-direction: column; min-width: 0; }
+        .sr-name { font-family: Matter, sans-serif; font-size: 13px; font-weight: 600; color: #111; line-height: 1.3; }
+        .sr-role { font-family: Matter, sans-serif; font-size: 11.5px; color: #9a949d; line-height: 1.35; }
+        .sr-verified {
+          margin-top: auto;
+          display: inline-flex; align-items: center; gap: 8px;
+          font-family: Matter, sans-serif; font-size: 11.5px; color: #8c8591;
+        }
+
+        @media (max-width: 560px) {
+          .sr-card { width: 86vw; grid-template-columns: 42% minmax(0, 1fr); gap: 10px; padding: 8px; }
+          .sr-video { height: 250px; }
+          .sr-quote { font-size: 12.5px; padding: 9px 10px; -webkit-line-clamp: 8; }
+          .sr-card--pair .sr-quote { -webkit-line-clamp: 3; }
+          .sr-arrows { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .sr-video img, .sr-play { transition: none; }
+        }
+      `}</style>
+    </div>
+  );
+}
+
 export default function TestimonialSection({
   showVideos = false,
 }: {
@@ -321,99 +621,10 @@ export default function TestimonialSection({
         </div>
       )}
 
-      {showVideos && (
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <span
-              style={{
-                fontFamily: "Matter, sans-serif",
-                fontSize: "13px",
-                fontWeight: 600,
-                color: "#111",
-              }}
-            >
-              Hear it from them, not us.
-            </span>
-            <span
-              style={{
-                fontFamily: "Matter, sans-serif",
-                fontSize: "12px",
-                color: "#C4C4C4",
-              }}
-            >
-              real stories
-            </span>
-          </div>
+      {showVideos && <StoryRail onPlay={setActiveVideo} />}
 
-          <DraggableMarquee
-            speed={0.6}
-            gapClassName="gap-4"
-            className="py-2"
-            items={VIDEOS.map((_, idx) => ({
-              id: idx,
-              src: VIDEO_THUMBS[idx],
-              alt: `Video ${idx + 1}`,
-            }))}
-            renderItem={(_, originalIndex) => {
-              const video = VIDEOS[originalIndex % VIDEOS.length];
-              return (
-                <div
-                  onClick={() => setActiveVideo(video)}
-                  style={{
-                    position: "relative",
-                    width: "180px",
-                    height: "240px",
-                    borderRadius: "20px",
-                    overflow: "hidden",
-                    cursor: "pointer",
-                    flexShrink: 0,
-                    background: "#0a0a0a",
-                    boxShadow: "0 4px 16px rgba(0,0,0,0.1)",
-                  }}
-                >
-                  <img
-                    src={VIDEO_THUMBS[originalIndex % VIDEOS.length]}
-                    alt={`Video ${(originalIndex % VIDEOS.length) + 1}`}
-                    style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-                    draggable={false}
-                  />
-                  <div
-                    style={{
-                      position: "absolute",
-                      inset: 0,
-                      background: "linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 55%)",
-                      pointerEvents: "none",
-                    }}
-                  />
-                  <div
-                    style={{
-                      position: "absolute",
-                      top: "50%",
-                      left: "50%",
-                      transform: "translate(-50%,-50%)",
-                      width: "42px",
-                      height: "42px",
-                      borderRadius: "50%",
-                      background: "rgba(255,255,255,0.92)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      boxShadow: "0 4px 20px rgba(0,0,0,0.2)",
-                      pointerEvents: "none",
-                    }}
-                  >
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#111" style={{ marginLeft: "2px" }}>
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </div>
-                </div>
-              );
-            }}
-          />
-        </div>
-      )}
-
-      {/* 3D Stacked Review Carousel (matching /teach, responsive on mobile) */}
+      {/* 3D Stacked Review Carousel (used on pages without the video+text rail) */}
+      {!showVideos && (
       <div
         style={{
           width: "100%",
@@ -540,7 +751,7 @@ export default function TestimonialSection({
                   }}
                 >
                   {review.avatar ? (
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={review.avatar}
                       alt={review.name}
                       style={{
@@ -639,6 +850,7 @@ export default function TestimonialSection({
           ))}
         </div>
       </div>
+      )}
 
       <div className="flex justify-center">
         <a

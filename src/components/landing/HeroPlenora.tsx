@@ -2,13 +2,24 @@
 
 import React, { useEffect, useRef, useState } from "react";
 
+// Alternates academics ↔ non-academics to show the full breadth of what HomeGuru teaches
 const SUBJECTS = [
-  "Coding",
-  "Music",
-  "Science",
-  "English",
-  "Chess",
   "Maths",
+  "Guitar",
+  "Physics",
+  "Chess",
+  "Coding",
+  "Dance",
+  "Biology",
+  "Spanish",
+  "Painting",
+  "Accounts",
+  "Yoga",
+  "English",
+  "Singing",
+  "Chemistry",
+  "Public Speaking",
+  "Anything",
 ];
 
 // Deterministic per-letter scatter profile so scroll animation looks organic like the Brik video
@@ -229,6 +240,7 @@ export default function HeroPlenora() {
                 key={activeSubject}
                 style={{
                   display: "inline-block",
+                  color: "#f5a524",
                   animation: "heroWordIn 0.42s cubic-bezier(0.22, 1, 0.36, 1)",
                 }}
               >
@@ -236,7 +248,9 @@ export default function HeroPlenora() {
               </span>
             </span>
             <span style={{ display: "block" }}>
-              {renderAnimatedText("1 on 1 With the Right Tutor.")}
+              {renderAnimatedText("1")}{"\u00A0"}
+              <span style={{ color: "#f59e0b" }}>{renderAnimatedText("on")}</span>
+              {"\u00A0"}{renderAnimatedText("1 With the Right Tutor.")}
             </span>
           </h1>
 
@@ -271,8 +285,8 @@ export default function HeroPlenora() {
                 />
               </svg>
             </a>
-            <a href="/become-a-tutor" className="pl-btn pl-btn-ghost hero-cta-btn">
-              Become a tutor
+            <a href="/free-demo" className="pl-btn pl-btn-ghost hero-cta-btn">
+              Book a free demo
             </a>
           </div>
         </div>
@@ -290,10 +304,10 @@ export default function HeroPlenora() {
           style={{
             position: "relative",
             width: "100%",
-            backgroundImage: "url(/hero-bg.jpg)",
+            backgroundImage: "url(/hero-bg.webp)",
             backgroundSize: "cover",
             backgroundPosition: "center",
-            padding: "clamp(22px, 6vw, 84px) clamp(14px, 5.5vw, 80px)",
+            padding: "clamp(16px, 3.5vw, 52px) clamp(12px, 3vw, 44px)",
             overflow: "hidden",
             borderRadius: 6,
             border: "1px solid rgba(17, 17, 17, 0.08)",
@@ -303,7 +317,7 @@ export default function HeroPlenora() {
             ref={windowWrapRef}
             style={{
               position: "relative",
-              maxWidth: 780,
+              maxWidth: 1040,
               margin: "0 auto",
               willChange: "transform",
             }}
@@ -320,7 +334,7 @@ export default function HeroPlenora() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/dashboard-light.png"
+                src="/dashboard-light.webp"
                 alt="HomeGuru tutor dashboard"
                 fetchPriority="high"
                 style={{

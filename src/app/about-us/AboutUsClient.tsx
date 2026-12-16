@@ -356,7 +356,7 @@ const BENEFITS = [
 const LIFE_PHOTOS = [
   { src: "/assets/life-team.jpg", alt: "HomeGuru team with 100,000+ Teaching Experts banner", rotate: -3.5 },
   { src: "/assets/life-founder-stage.jpg", alt: "Vikram Ahuja speaking at HomeGuru event", rotate: 3 },
-  { src: "/assets/founders.jpeg", alt: "Vikram Ahuja and Vansh Ahuja, Founders of HomeGuru", rotate: -2 },
+  { src: "/assets/founders.webp", alt: "Vikram Ahuja and Vansh Ahuja, Founders of HomeGuru", rotate: -2 },
 ];
 
 const RECOGNITIONS = [
@@ -418,8 +418,8 @@ export default function AboutUsClient() {
       <section className="about-banner-wrap">
         <div className="about-banner-frame">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/assets/founders.jpeg"
+          <img loading="lazy" decoding="async"
+            src="/assets/founders.webp"
             alt="Vikram Ahuja (Founder) and Vansh Ahuja (Co-Founder) of HomeGuru"
             className="about-banner-img"
           />
@@ -665,7 +665,7 @@ export default function AboutUsClient() {
                   }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={photo.src} alt={photo.alt} />
+                  <img loading="lazy" decoding="async" src={photo.src} alt={photo.alt} />
                 </div>
               );
             })}

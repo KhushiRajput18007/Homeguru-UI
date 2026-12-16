@@ -214,7 +214,7 @@ export default function OneOnOneClient() {
             <div className="cmp-hero-media">
               <div className="cmp-hero-img-wrap">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <img loading="lazy" decoding="async"
                   src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80"
                   alt="Student and tutor collaborating in a 1-on-1 online learning session"
                 />
@@ -413,7 +413,7 @@ export default function OneOnOneClient() {
         <div className="cmp-container cmp-upgrade-grid">
           <div className="cmp-upgrade-img">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <img loading="lazy" decoding="async"
               src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1000&q=80"
               alt="Student learning online with a dedicated mentor"
             />
@@ -543,7 +543,7 @@ export default function OneOnOneClient() {
               <Link key={item.title} href={item.href} className="cmp-res-card">
                 <div className="cmp-res-img">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={item.image} alt={item.title} />
+                  <img loading="lazy" decoding="async" src={item.image} alt={item.title} />
                 </div>
                 <div className="cmp-res-body">
                   <span className="cmp-res-tag">{item.tag}</span>

@@ -124,8 +124,8 @@ export default function WhyHomeGuruSection() {
               padding: "16px",
             }}
           >
-            <img
-              src="/vc.png"
+            <img loading="lazy" decoding="async"
+              src="/vc.webp"
               alt="Live tutoring session"
               style={{
                 width: "100%",

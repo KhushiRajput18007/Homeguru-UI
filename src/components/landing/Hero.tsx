@@ -32,7 +32,7 @@ export default function Hero() {
                 fontSize: "clamp(2.35rem, 4.6vw, 3.9rem)",
               }}
             >
-              Learn anything, 1 on 1 with the right tutor.
+              Learn anything, 1 <span style={{ color: "#f59e0b" }}>on</span> 1 with the right tutor.
             </h1>
           </div>
 
@@ -114,7 +114,7 @@ export default function Hero() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/desktop.png"
+              src="/desktop.webp"
               alt="The HomeGuru learning workspace: live 1-on-1 class, practice and progress in one place"
               width={1920}
               height={1080}

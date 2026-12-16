@@ -585,7 +585,7 @@ export default function ReviewsClient() {
                   style={{ borderTop: "1px solid var(--pl-line)" }}
                 >
                   {review.avatar ? (
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={review.avatar}
                       alt={review.name}
                       className="w-9 h-9 rounded-full object-cover shrink-0"

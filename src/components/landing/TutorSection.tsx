@@ -2,10 +2,10 @@ import React from "react";
 import Link from "next/link";
 
 const PERKS = [
-  "Students come directly to you",
-  "Teach on your own hours, from home",
-  "Weekly, on-time payments",
-  "Reach learners across India and abroad",
+  "Students come to you — no bidding, no cold calls",
+  "Set your own hours and your own rates",
+  "Weekly payouts for every completed session",
+  "One-time ₹599 listing fee, valid for a full year",
 ];
 
 export default function TutorSection() {
@@ -25,9 +25,9 @@ export default function TutorSection() {
               Teach what you love, on your own terms.
             </h2>
             <p className="pl-body" style={{ margin: 0, fontSize: "1.0625rem", maxWidth: "46ch" }}>
-              Earn by sharing your expertise with students who genuinely want to
-              learn. Sign up, verify your credentials once, and start tutoring
-              online with HomeGuru.
+              Join 10,000+ tutors teaching academics, exams and skills to
+              learners across India and abroad. Verify your profile once, then
+              teach from home with all the classroom tools built in.
             </p>
 
             <ul
@@ -86,7 +86,7 @@ export default function TutorSection() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/tutor.png"
+                src="/tutor.webp"
                 alt="A HomeGuru tutor in an online session"
                 loading="lazy"
                 style={{ display: "block", width: "100%", height: "auto", borderRadius: 13 }}

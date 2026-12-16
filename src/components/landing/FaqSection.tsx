@@ -4,16 +4,20 @@ import React, { useState } from "react";
 
 const FAQS = [
   {
-    q: "What subjects do you cover?",
-    a: "Academics for grades 1–12 across CBSE, ICSE, IB, IGCSE and State boards; competitive exams like JEE, NEET and IELTS; and non-academic subjects such as coding, music, dance, art, languages and yoga — all as 1-on-1 online sessions.",
+    q: "What does a session cost?",
+    a: "Tutors set their own rates, typically ₹500–2,000 per session depending on subject, level and experience. Rates are visible on each profile, the first demo class is free, and flexible packages are available for long-term learning.",
+  },
+  {
+    q: "What if the tutor isn't the right fit?",
+    a: "Tell us — after the demo or any time later — and we'll match you with another verified tutor at no extra cost. There's no lock-in, so you only continue when you're happy.",
   },
   {
     q: "How are the tutors verified?",
     a: "Every tutor goes through identity verification, educational background checks, a qualification test, a teaching demo evaluation, and continuous performance monitoring before going live on the platform.",
   },
   {
-    q: "What does a session cost?",
-    a: "Tutors set their own rates, typically ₹500–2,000 per session depending on subject, level and experience. Rates are visible on each profile, and flexible packages are available for long-term learning.",
+    q: "What do I need to join a class?",
+    a: "A laptop, tablet or phone with a stable internet connection. Classes run on HomeGuru with HD video, a shared whiteboard and screen sharing built in — nothing extra to install or buy.",
   },
   {
     q: "How do I become a tutor on HomeGuru?",

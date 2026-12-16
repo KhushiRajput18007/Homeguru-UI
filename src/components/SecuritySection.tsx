@@ -24,8 +24,8 @@ export default function SecuritySection() {
         }}
       >
         <div style={{ overflow: "hidden", minHeight: "300px" }}>
-          <img
-            src="/tutor.png"
+          <img loading="lazy" decoding="async"
+            src="/tutor.webp"
             alt="Become a Tutor"
             style={{
               width: "100%",

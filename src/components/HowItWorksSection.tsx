@@ -8,7 +8,7 @@ const STEPS = [
     label: "Find a Tutor",
     title: "Find your perfect tutor in minutes",
     desc: "Browse 10,000+ verified tutors by subject, board, budget and city. Read reviews, check availability, and pick the right fit.",
-    img: "/findtutor.png",
+    img: "/findtutor.webp",
     imgAlt: "Student dashboard showing tutor search",
     icon: (
       <svg
@@ -31,7 +31,7 @@ const STEPS = [
     label: "Book a Session",
     title: "Schedule a free demo, no commitment",
     desc: "Pick a time that works for you. Reschedule anytime. Your first session is always free — no credit card required.",
-    img: "/bookdemo.png",
+    img: "/bookdemo.webp",
     imgAlt: "Video call booking interface",
     icon: (
       <svg
@@ -54,7 +54,7 @@ const STEPS = [
     label: "Learn with Guru AI",
     title: "AI that works alongside your tutor",
     desc: "Guru AI predicts exam patterns, resolves doubts instantly, and builds smart revision schedules between sessions.",
-    img: "/guruaislide.png",
+    img: "/guruaislide.webp",
     imgAlt: "Guru AI interface",
     icon: (
       <svg
@@ -79,7 +79,7 @@ const STEPS = [
     label: "1-on-1 Sessions",
     title: "Private live classes, zero distractions",
     desc: "Every session is just you and your tutor. HD video calls, shared whiteboard, and screen sharing — built for focused, effective learning.",
-    img: "/videocall-new.png",
+    img: "/videocall-new.webp",
     imgAlt: "1-on-1 video session",
     icon: (
       <svg

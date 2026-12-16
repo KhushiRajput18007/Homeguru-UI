@@ -449,7 +449,7 @@ export default function HeroNew() {
                 }}
               >
                 <div style={{ borderRadius: "16px", overflow: "hidden" }}>
-                  <ShimmerImage src="/desktop.png" alt="Homeguru Student Dashboard" />
+                  <ShimmerImage src="/desktop.webp" alt="Homeguru Student Dashboard" />
                 </div>
               </div>
             </FollowerPointerCard>
@@ -472,7 +472,7 @@ export default function HeroNew() {
                 }}
               >
                 <div style={{ borderRadius: "28px", overflow: "hidden" }}>
-                  <ShimmerImage src="/phone.png" alt="HomeGuru Mobile App" />
+                  <ShimmerImage src="/phone.webp" alt="HomeGuru Mobile App" />
                 </div>
               </div>
             </FollowerPointerCard>

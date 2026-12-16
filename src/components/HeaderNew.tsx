@@ -983,8 +983,8 @@ export default function HeaderNew({
                           }}
                         >
                           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                            <img
-                              src="/assets/spoken.png"
+                            <img loading="lazy" decoding="async"
+                              src="/assets/spoken.webp"
                               alt="School Education"
                               style={{
                                 width: 48,
@@ -1106,8 +1106,8 @@ export default function HeaderNew({
                           }}
                         >
                           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                            <img
-                              src="/assets/spoken.png"
+                            <img loading="lazy" decoding="async"
+                              src="/assets/spoken.webp"
                               alt="Competitive Exams"
                               style={{
                                 width: 48,
@@ -1208,8 +1208,8 @@ export default function HeaderNew({
                           }}
                         >
                           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                            <img
-                              src="/assets/spoken.png"
+                            <img loading="lazy" decoding="async"
+                              src="/assets/spoken.webp"
                               alt="Non-Academic"
                               style={{
                                 width: 48,
@@ -1283,8 +1283,8 @@ export default function HeaderNew({
                           }}
                         >
                           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                            <img
-                              src="/assets/spoken.png"
+                            <img loading="lazy" decoding="async"
+                              src="/assets/spoken.webp"
                               alt="Languages"
                               style={{
                                 width: 48,

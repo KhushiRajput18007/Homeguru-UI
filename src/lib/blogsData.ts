@@ -16,7 +16,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Parent Guide",
     readTime: "5 min read",
     date: "Dec 2026",
-    image: "/uploads/1780866186188-0lye4g.jpg",
+    image: "/uploads/1780866186188-0lye4g.webp",
     excerpt:
       "A practical guide for parents on how verified 1-on-1 tutoring platforms protect student privacy, safety, and academic focus.",
     content: [
@@ -32,7 +32,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Study Skills",
     readTime: "4 min read",
     date: "Dec 2026",
-    image: "/uploads/1780866186188-0lye4g.jpg",
+    image: "/uploads/1780866186188-0lye4g.webp",
     excerpt:
       "Deep reading builds comprehension, vocabulary, and analytical stamina across every subject — from Science to Mathematics word problems.",
     content: [
@@ -46,7 +46,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Exam Prep",
     readTime: "4 min read",
     date: "Dec 2026",
-    image: "/uploads/1780866186188-0lye4g.jpg",
+    image: "/uploads/1780866186188-0lye4g.webp",
     excerpt:
       "Small daily study habits and weekly 1-on-1 check-ins compound far more reliably than last-minute cramming.",
     content: [
@@ -60,7 +60,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Learning Science",
     readTime: "5 min read",
     date: "Dec 2026",
-    image: "/uploads/1780866186188-0lye4g.jpg",
+    image: "/uploads/1780866186188-0lye4g.webp",
     excerpt:
       "Missing one foundational concept in Class 7 or 8 often snowballs into exam anxiety in Class 10 and 12.",
     content: [
@@ -74,7 +74,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "EdTech",
     readTime: "6 min read",
     date: "Dec 2026",
-    image: "/uploads/1780866186188-0lye4g.jpg",
+    image: "/uploads/1780866186188-0lye4g.webp",
     excerpt:
       "AI tools like Guru AI accelerate practice and instant doubt solving — but human mentors provide empathy, accountability, and true inspiration.",
     content: [
@@ -89,7 +89,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Education",
     readTime: "4 min read",
     date: "Dec 2026",
-    image: "/uploads/1780866186188-0lye4g.jpg",
+    image: "/uploads/1780866186188-0lye4g.webp",
     excerpt:
       "Students in Jaipur, Jodhpur, Lucknow, Patna, and Dehradun now access India's top 1-on-1 subject experts from home.",
     content: [

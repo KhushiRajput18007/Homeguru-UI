@@ -669,7 +669,7 @@ export default function GuruAiChat() {
 
       {!open && (
         <button className="gc-fab" onClick={() => setOpen(true)} aria-label="Open Guru AI">
-          <img src="/guruai.png" alt="Guru AI" />
+          <img loading="lazy" decoding="async" src="/guruai.webp" alt="Guru AI" />
           <span className="gc-fab-label">Guru AI</span>
           <span className="gc-fab-dot" />
         </button>
@@ -679,8 +679,8 @@ export default function GuruAiChat() {
         <div className={`gc-panel${closing ? " gc-out" : ""}`}>
           <div className="gc-hdr">
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <img
-                src="/guruai.png"
+              <img loading="lazy" decoding="async"
+                src="/guruai.webp"
                 alt=""
                 style={{ width: 28, height: 28, objectFit: "contain" }}
               />
@@ -733,8 +733,8 @@ export default function GuruAiChat() {
                     marginBottom: 16,
                   }}
                 >
-                  <img
-                    src="/guruai.png"
+                  <img loading="lazy" decoding="async"
+                    src="/guruai.webp"
                     alt=""
                     style={{ width: 32, height: 32, objectFit: "contain" }}
                   />
@@ -797,8 +797,8 @@ export default function GuruAiChat() {
                           marginTop: 2,
                         }}
                       >
-                        <img
-                          src="/guruai.png"
+                        <img loading="lazy" decoding="async"
+                          src="/guruai.webp"
                           alt=""
                           style={{ width: 16, height: 16, objectFit: "contain" }}
                         />
@@ -843,8 +843,8 @@ export default function GuruAiChat() {
                         marginTop: 2,
                       }}
                     >
-                      <img
-                        src="/guruai.png"
+                      <img loading="lazy" decoding="async"
+                        src="/guruai.webp"
                         alt=""
                         style={{ width: 16, height: 16, objectFit: "contain" }}
                       />

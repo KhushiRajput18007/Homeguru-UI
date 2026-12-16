@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 
 const STORY_TEXT =
-  "We built HomeGuru because every learner deserves a tutor who actually knows them. HomeGuru pairs every student with one verified tutor and one shared record — so learning compounds instead of restarting every week.";
+  "30,000+ students. 10,000+ verified tutors. 3 lakh+ hours taught. And one simple promise — your first class is free, and if your tutor isn't the right fit, we'll switch them. No questions, no lock-in.";
 
 const WORDS = STORY_TEXT.split(" ");
 
@@ -57,7 +57,7 @@ export default function StorySection() {
     <section
       id="story"
       ref={sectionRef}
-      aria-label="Why HomeGuru exists"
+      aria-label="Our promise"
       className="pl"
       style={{
         position: "relative",
@@ -114,7 +114,7 @@ export default function StorySection() {
               }}
             />
             <span className="pl-kicker" style={{ margin: 0 }}>
-              Why HomeGuru exists
+              Our promise
             </span>
           </div>
 

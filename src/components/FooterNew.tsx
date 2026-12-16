@@ -181,7 +181,7 @@ export default function FooterNew() {
 
         <div className="fn-badges">
           <a href="https://www.startupindia.gov.in/" target="_blank" rel="noopener noreferrer">
-            <img
+            <img loading="lazy" decoding="async"
               src="/dpiitstartupindia.png"
               alt="DPIIT Recognised Startup"
               style={{ height: 44, width: "auto", opacity: 0.55 }}
@@ -195,14 +195,14 @@ export default function FooterNew() {
             />
           </a>
           <a href="https://aws.amazon.com/startups/" target="_blank" rel="noopener noreferrer">
-            <img
+            <img loading="lazy" decoding="async"
               src="https://cdn.prod.website-files.com/6094875660e7caf817a85eb9/699318644845d93bb8086cad_5luo0onxm97j1kd6wuta4c8n3m3t.png"
               alt="AWS Startups"
               style={{ height: 28, width: "auto", opacity: 0.55 }}
             />
           </a>
           <a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer">
-            <img
+            <img loading="lazy" decoding="async"
               src="/nvidiainception.png"
               alt="NVIDIA Inception"
               style={{ height: 44, width: "auto", opacity: 0.55 }}

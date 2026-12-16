@@ -350,7 +350,7 @@ export default function FocusTimerWorkspace() {
       <HeaderNew
         latestBlogTitle="Are Online Classes Safe for Students?"
         latestBlogHref="/blogs/are-online-classes-safe-for-students"
-        latestBlogImage="/uploads/1780866186188-0lye4g.jpg"
+        latestBlogImage="/uploads/1780866186188-0lye4g.webp"
       />
 
       {/* ── Body: sidebar + main ── */}

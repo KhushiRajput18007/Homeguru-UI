@@ -12,29 +12,36 @@ function slugifyName(name: string): string {
 
 function getSubjectIconSvg(name: string): string {
   const n = name.toLowerCase();
-  const s = 'width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+  const s = 'width="40" height="40" viewBox="0 0 40 40" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  const ink = "#231c26";
+  const accent = "#d9911e";
+  const soft = "#fdf1d8";
+
   if (n.includes("math")) {
-    return `<svg ${s}><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg>`;
+    return `<svg ${s}><rect x="8" y="5" width="24" height="30" rx="3.5" fill="#ffffff" stroke="${ink}" stroke-width="1.8"/><rect x="12" y="9" width="16" height="6" rx="1.5" fill="${accent}" stroke="${ink}" stroke-width="1.4"/><circle cx="14" cy="20" r="1.4" fill="${ink}"/><circle cx="20" cy="20" r="1.4" fill="${ink}"/><circle cx="26" cy="20" r="1.4" fill="${accent}"/><circle cx="14" cy="25" r="1.4" fill="${ink}"/><circle cx="20" cy="25" r="1.4" fill="${ink}"/><circle cx="26" cy="25" r="1.4" fill="${accent}"/><circle cx="14" cy="30" r="1.4" fill="${ink}"/><path d="M19 30h8" stroke="${accent}" stroke-width="2"/></svg>`;
   }
   if (n.includes("phys")) {
-    return `<svg ${s}><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(-30 12 12)"/></svg>`;
+    return `<svg ${s}><ellipse cx="20" cy="20" rx="14" ry="5.5" transform="rotate(30 20 20)" stroke="${ink}" stroke-width="1.7"/><ellipse cx="20" cy="20" rx="14" ry="5.5" transform="rotate(-30 20 20)" stroke="${ink}" stroke-width="1.7"/><ellipse cx="20" cy="20" rx="14" ry="5.5" transform="rotate(90 20 20)" stroke="${accent}" stroke-width="1.5"/><circle cx="20" cy="20" r="3.5" fill="${accent}" stroke="${ink}" stroke-width="1.6"/></svg>`;
   }
   if (n.includes("chem")) {
-    return `<svg ${s}><path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 14h9"/></svg>`;
+    return `<svg ${s}><path d="M15 6h10" stroke="${ink}" stroke-width="1.8"/><path d="M17 6v7.5L9.5 28.5A3.5 3.5 0 0 0 12.6 33.5h14.8a3.5 3.5 0 0 0 3.1-5L23 13.5V6" fill="#ffffff" stroke="${ink}" stroke-width="1.8"/><path d="M12.2 24h15.6l2.3 4.5a2.2 2.2 0 0 1-2 3.2H11.9a2.2 2.2 0 0 1-2-3.2L12.2 24z" fill="${soft}" stroke="${accent}" stroke-width="1.5"/><circle cx="17" cy="27.5" r="1.3" fill="${accent}"/><circle cx="23" cy="26" r="1.1" fill="${accent}"/></svg>`;
   }
   if (n.includes("bio") || n.includes("scien")) {
-    return `<svg ${s}><path d="M6 3v12a6 6 0 0 0 12 0V3"/><path d="M6 8h12M6 13h12"/></svg>`;
+    return `<svg ${s}><path d="M13 6c0 9 14 9 14 18s-14 9-14 10" stroke="${ink}" stroke-width="1.8"/><path d="M27 6c0 9-14 9-14 18s14 9 14 10" stroke="${ink}" stroke-width="1.8"/><path d="M14.5 11h11M16 15.5h8M16 24.5h8M14.5 29h11" stroke="${accent}" stroke-width="1.8"/><circle cx="20" cy="20" r="2.2" fill="${accent}"/></svg>`;
   }
-  if (n.includes("eng") || n.includes("hindi") || n.includes("french") || n.includes("sanskrit")) {
-    return `<svg ${s}><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`;
+  if (n.includes("eng") || n.includes("hindi") || n.includes("french") || n.includes("sanskrit") || n.includes("lit")) {
+    return `<svg ${s}><path d="M20 11c-3.5-2.5-8.5-2.5-12-1v20c3.5-1.5 8.5-1.5 12 1 3.5-2.5 8.5-2.5 12-1V10c-3.5-1.5-8.5-1.5-12 1z" fill="#ffffff" stroke="${ink}" stroke-width="1.8"/><path d="M20 11v20" stroke="${ink}" stroke-width="1.8"/><path d="M11 15h5M11 19.5h5M11 24h4" stroke="${accent}" stroke-width="1.7"/><path d="M24 15h5M24 19.5h5M24 24h4" stroke="${ink}" stroke-width="1.5" stroke-opacity="0.55"/></svg>`;
   }
-  if (n.includes("comp") || n.includes("cod")) {
-    return `<svg ${s}><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>`;
+  if (n.includes("comp") || n.includes("cod") || n.includes("it")) {
+    return `<svg ${s}><rect x="6" y="8" width="28" height="19" rx="3" fill="#ffffff" stroke="${ink}" stroke-width="1.8"/><rect x="9.5" y="11.5" width="21" height="12" rx="1.5" fill="${soft}"/><path d="M15.5 15l-3 2.5 3 2.5M24.5 15l3 2.5-3 2.5M21 14l-2 7" stroke="${accent}" stroke-width="1.8"/><path d="M14 32h12M20 27v5" stroke="${ink}" stroke-width="1.8"/></svg>`;
   }
-  if (n.includes("econ") || n.includes("acc") || n.includes("bus")) {
-    return `<svg ${s}><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>`;
+  if (n.includes("econ") || n.includes("acc") || n.includes("bus") || n.includes("comm")) {
+    return `<svg ${s}><rect x="6" y="7" width="28" height="26" rx="3.5" fill="#ffffff" stroke="${ink}" stroke-width="1.8"/><path d="M11 25l5.5-5.5 4.5 3.5 7.5-8" stroke="${accent}" stroke-width="2.2"/><circle cx="28.5" cy="15" r="2" fill="${accent}"/><path d="M11 28h18" stroke="${ink}" stroke-width="1.5" stroke-opacity="0.45"/></svg>`;
   }
-  return `<svg ${s}><path d="M12 3 2 9l10 6 10-6-10-6z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>`;
+  if (n.includes("hist") || n.includes("geo") || n.includes("pol") || n.includes("soc")) {
+    return `<svg ${s}><circle cx="20" cy="19" r="11" fill="#ffffff" stroke="${ink}" stroke-width="1.8"/><ellipse cx="20" cy="19" rx="5" ry="11" stroke="${accent}" stroke-width="1.6"/><path d="M9.5 19h21M11.5 13.5h17M11.5 24.5h17" stroke="${ink}" stroke-width="1.4" stroke-opacity="0.6"/><path d="M14 33h12M20 30v3" stroke="${ink}" stroke-width="1.8"/></svg>`;
+  }
+  return `<svg ${s}><path d="M20 7L5 15l15 8 15-8-15-8z" fill="${soft}" stroke="${ink}" stroke-width="1.8"/><path d="M11 18.5v7.5c0 2.8 4 5 9 5s9-2.2 9-5v-7.5" stroke="${ink}" stroke-width="1.8"/><path d="M32 16.5v9" stroke="${accent}" stroke-width="2"/><circle cx="32" cy="27" r="1.8" fill="${accent}"/></svg>`;
 }
 
 function getCityGraphicSvg(city: string): string {
@@ -121,7 +128,6 @@ interface FlowStep {
 
 function renderLandingFlowHtml({
   kicker,
-  headline,
   ctaHref,
   ctaLabel,
   steps,
@@ -132,33 +138,130 @@ function renderLandingFlowHtml({
   ctaLabel: string;
   steps: FlowStep[];
 }): string {
+  const isTeach = ctaHref === "/become-a-tutor";
+  const promptText = isTeach
+    ? "How do I start teaching 1-on-1?"
+    : "How does 1-on-1 tutoring work?";
+  const headingText = isTeach
+    ? "Four straightforward steps from your tutor application to weekly payouts."
+    : "Four simple steps from your first search to confident, personalised 1-on-1 mastery.";
+
+  const cardIcons = [
+    `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d9911e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>`,
+    `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+    `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>`,
+    `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d9911e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>`,
+  ];
+  const cardBgTints = ["#fdf1d8", "#ecfdf5", "#eff6ff", "#fdf1d8"];
+
   return `
-    <div style="width:100vw;max-width:1320px;margin-left:50%;transform:translateX(-50%);padding:clamp(48px,7vw,88px) clamp(20px,4.5vw,64px);border-top:1px solid rgba(17,17,17,0.08);border-bottom:1px solid rgba(17,17,17,0.08);box-sizing:border-box;">
-      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:28px;margin-bottom:32px;border-bottom:1px solid rgba(17,17,17,0.08);">
-        <div>
-          <p style="margin:0 0 10px;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#555;">${kicker}</p>
-          <h2 style="margin:0;font-weight:400;font-size:clamp(2rem,3.8vw,3rem);line-height:1.08;letter-spacing:-0.035em;color:#111111;">${headline}</h2>
-        </div>
-        <a href="${ctaHref}" style="display:inline-flex;align-items:center;padding:12px 24px;border-radius:6px;background:#111111;color:#ffffff;font-size:14px;font-weight:500;text-decoration:none;">${ctaLabel}</a>
-      </div>
-      <div class="hg-teach-flow-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:clamp(28px,5vw,64px);align-items:start;">
-        <div style="position:sticky;top:88px;background:#f4f4f3;border:1px solid rgba(17,17,17,0.08);border-radius:4px;padding:clamp(32px,5vw,64px) clamp(20px,3vw,44px);display:flex;align-items:center;justify-content:center;">
-          <div style="width:100%;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#ffffff;border:1px solid rgba(17,17,17,0.09);box-shadow:0 18px 44px rgba(17,17,17,0.07);">
-            <img class="hg-flow-preview-img" src="${steps[0]?.img || "/findtutor.png"}" alt="${headline}" style="width:100%;height:100%;object-fit:cover;display:block;transition:opacity 0.25s ease;" />
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;">
-          ${steps
-            .map(
-              (s, i) => `
-            <div class="hg-teach-step" data-img="${s.img}" style="cursor:pointer;padding:clamp(28px,4vw,48px) 0;${i < steps.length - 1 ? "border-bottom:1px solid rgba(17,17,17,0.08);" : ""}opacity:${i === 0 ? "1" : "0.48"};transition:opacity 0.3s ease;">
-              <p style="margin:0 0 12px;font-family:ui-monospace,monospace;font-size:13px;letter-spacing:0.08em;color:#111111;">[ ${s.n} ]</p>
-              <h3 style="margin:0 0 12px;font-weight:400;font-size:clamp(1.5rem,2.5vw,2.15rem);letter-spacing:-0.03em;line-height:1.12;color:#111111;">${s.title}</h3>
-              <p style="margin:0;font-size:15px;line-height:1.6;color:#6b6b6b;max-width:44ch;">${s.desc}</p>
+    <style>
+      @keyframes hgFlowCardIn {
+        from { opacity: 0; transform: translateY(-12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @media (min-width: 900px) {
+        .hg-flow-scroll-track { min-height: 185vh; position: relative; }
+        .hg-flow-sticky-stage { position: sticky; top: 84px; }
+      }
+    </style>
+    <div style="width:100vw;max-width:1280px;margin-left:50%;transform:translateX(-50%);padding:clamp(48px,6vw,80px) clamp(20px,4.5vw,56px);border-top:1px solid #e4e1dd;border-bottom:1px solid #e4e1dd;box-sizing:border-box;background:#ffffff;">
+      <div class="hg-flow-scroll-track">
+        <div class="hg-flow-sticky-stage">
+          <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:clamp(28px,4vw,44px);">
+            <div>
+              <p style="margin:0 0 12px;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#8c8591;">${kicker}</p>
+              <h2 style="margin:0;font-weight:400;font-size:clamp(1.75rem,3.3vw,2.65rem);line-height:1.12;letter-spacing:-0.03em;color:#231c26;max-width:26ch;">${headingText}</h2>
             </div>
-          `
-            )
-            .join("")}
+            <a href="${ctaHref}" style="display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;background:#231c26;color:#ffffff;font-size:13.5px;font-weight:600;text-decoration:none;">${ctaLabel} →</a>
+          </div>
+
+          <div class="hg-teach-flow-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:clamp(28px,5vw,60px);align-items:start;">
+            <!-- Left: Interactive Accordion Steps -->
+            <div style="display:flex;flex-direction:column;">
+              ${steps
+                .map(
+                  (s, i) => `
+                <div
+                  class="hg-teach-step"
+                  data-step-idx="${i}"
+                  data-img="${s.img}"
+                  style="cursor:pointer;padding:22px 0;border-top:1px solid #e4e1dd;${i === steps.length - 1 ? "border-bottom:1px solid #e4e1dd;" : ""}transition:all 0.25s ease;"
+                >
+                  <div style="display:flex;align-items:baseline;gap:16px;">
+                    <span class="hg-flow-num" style="font-family:ui-monospace,monospace;font-size:13px;font-weight:500;color:${i === 0 ? "#231c26" : "#a1a1aa"};transition:color 0.2s ease;">${s.n}</span>
+                    <h3 class="hg-flow-title" style="margin:0;font-weight:500;font-size:clamp(1.15rem,1.8vw,1.4rem);letter-spacing:-0.02em;line-height:1.25;color:${i === 0 ? "#231c26" : "#a1a1aa"};transition:color 0.2s ease;">${s.title}</h3>
+                  </div>
+                  <div class="hg-flow-body" style="display:${i === 0 ? "flex" : "none"};flex-wrap:wrap;align-items:flex-start;gap:8px 12px;padding:12px 0 4px 34px;">
+                    <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#d9911e;white-space:nowrap;margin-top:2px;">
+                      <span style="width:6px;height:6px;border-radius:999px;background:#d9911e;display:inline-block;"></span>
+                      With HomeGuru
+                    </span>
+                    <p style="margin:0;font-size:14px;line-height:1.6;color:#5d5562;flex:1;min-width:200px;">${s.desc}</p>
+                  </div>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+
+            <!-- Right: Visual Frame with Top-Stacking Cards -->
+            <div style="position:relative;border-radius:10px;overflow:hidden;border:1px solid #e4e1dd;background:#1f1d1b;min-height:390px;padding:clamp(24px,3.5vw,38px) clamp(18px,3vw,30px);display:flex;flex-direction:column;justify-content:center;">
+              <img
+                src="/hero-bg.webp"
+                alt=""
+                aria-hidden="true"
+                style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.42;filter:blur(2px) saturate(0.85);transform:scale(1.05);pointer-events:none;"
+              />
+              <div
+                aria-hidden="true"
+                style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(24,20,26,0.42) 0%, rgba(24,20,26,0.72) 100%);pointer-events:none;"
+              ></div>
+              <span
+                class="hg-flow-badge"
+                style="position:absolute;top:14px;left:14px;z-index:2;font-family:ui-monospace,monospace;font-size:11px;font-weight:600;color:rgba(255,255,255,0.85);background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.16);padding:3px 7px;border-radius:4px;"
+              >
+                ${steps[0]?.n || "01"}
+              </span>
+
+              <div style="position:relative;z-index:2;display:flex;flex-direction:column;gap:16px;width:100%;max-width:440px;margin:0 auto;">
+                <div style="align-self:center;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.96);color:#231c26;padding:8px 16px;border-radius:999px;font-size:12.5px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,0.2);">
+                  <span style="width:8px;height:8px;border-radius:999px;background:#d9911e;display:inline-block;"></span>
+                  ${promptText}
+                </div>
+
+                <!-- column-reverse places newest step card on TOP of previous cards just like the video -->
+                <div class="hg-flow-stack" style="display:flex;flex-direction:column-reverse;gap:10px;">
+                  ${steps
+                    .map(
+                      (s, i) => `
+                    <div
+                      class="hg-flow-stack-card"
+                      data-card-idx="${i}"
+                      style="width:100%;display:${i === 0 ? "flex" : "none"};align-items:center;gap:12px;background:#ffffff;border:1px solid rgba(17,17,17,0.09);border-radius:8px;padding:12px 14px;box-shadow:0 10px 26px rgba(0,0,0,0.18);cursor:pointer;animation:hgFlowCardIn 0.28s ease both;"
+                    >
+                      <div style="width:36px;height:36px;border-radius:8px;background:${cardBgTints[i % cardBgTints.length]};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        ${cardIcons[i % cardIcons.length]}
+                      </div>
+                      <div style="min-width:0;flex:1;">
+                        <div style="font-size:13px;font-weight:600;color:#231c26;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                          ${s.title}
+                        </div>
+                        <div style="font-size:11.5px;color:#8c8591;margin-top:2px;">
+                          Step ${s.n} · Verified 1-on-1 Flow
+                        </div>
+                      </div>
+                      <span style="font-family:ui-monospace,monospace;font-size:11px;font-weight:600;color:#d9911e;flex-shrink:0;">
+                        ${s.n}
+                      </span>
+                    </div>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -168,44 +271,439 @@ function renderLandingFlowHtml({
 function bindLandingFlowInteractions(container: HTMLElement, root: HTMLElement) {
   let anc: HTMLElement | null = container;
   while (anc && anc !== root) {
-    anc.style.overflow = "visible";
+    anc.style.overflowX = "clip";
+    anc.style.overflowY = "visible";
     anc = anc.parentElement;
   }
 
-  const imgEl = container.querySelector<HTMLImageElement>(".hg-flow-preview-img");
+  const trackEl = container.querySelector<HTMLElement>(".hg-flow-scroll-track");
   const stepEls = Array.from(container.querySelectorAll<HTMLElement>(".hg-teach-step"));
-  const activateStep = (targetStep: HTMLElement) => {
-    const src = targetStep.getAttribute("data-img");
-    if (imgEl && src && !imgEl.src.endsWith(src)) {
-      imgEl.src = src;
+  const cardEls = Array.from(container.querySelectorAll<HTMLElement>(".hg-flow-stack-card"));
+  const badgeEl = container.querySelector<HTMLElement>(".hg-flow-badge");
+
+  let currentIdx = 0;
+
+  const activateStep = (activeIdx: number) => {
+    if (activeIdx === currentIdx && stepEls[activeIdx]?.querySelector<HTMLElement>(".hg-flow-body")?.style.display === "flex") {
+      return;
     }
-    stepEls.forEach((el) => (el.style.opacity = el === targetStep ? "1" : "0.48"));
+    currentIdx = activeIdx;
+
+    stepEls.forEach((el, idx) => {
+      const isActive = idx === activeIdx;
+      const numEl = el.querySelector<HTMLElement>(".hg-flow-num");
+      const titleEl = el.querySelector<HTMLElement>(".hg-flow-title");
+      const bodyEl = el.querySelector<HTMLElement>(".hg-flow-body");
+      if (numEl) numEl.style.color = isActive ? "#231c26" : "#a1a1aa";
+      if (titleEl) titleEl.style.color = isActive ? "#231c26" : "#a1a1aa";
+      if (bodyEl) bodyEl.style.display = isActive ? "flex" : "none";
+    });
+
+    cardEls.forEach((card, idx) => {
+      card.style.display = idx <= activeIdx ? "flex" : "none";
+    });
+
+    if (badgeEl && stepEls[activeIdx]) {
+      const num = stepEls[activeIdx].querySelector(".hg-flow-num")?.textContent?.trim();
+      if (num) badgeEl.textContent = num;
+    }
   };
 
-  stepEls.forEach((stepEl) => {
-    stepEl.addEventListener("click", () => activateStep(stepEl));
+  stepEls.forEach((stepEl, idx) => {
+    stepEl.addEventListener("click", () => activateStep(idx));
+  });
+  cardEls.forEach((cardEl, idx) => {
+    cardEl.addEventListener("click", () => activateStep(idx));
   });
 
   let flowRaf = 0;
   const syncFlowOnScroll = () => {
     flowRaf = 0;
-    const centerY = window.innerHeight * 0.44;
-    let closest: HTMLElement | null = null;
-    let minDist = Infinity;
-    stepEls.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      const d = Math.abs(rect.top + rect.height * 0.5 - centerY);
-      if (d < minDist) {
-        minDist = d;
-        closest = el;
-      }
-    });
-    if (closest) activateStep(closest);
+    const target = trackEl || container;
+    const rect = target.getBoundingClientRect();
+    const scrollable = Math.max(1, rect.height - window.innerHeight * 0.65);
+    const scrolled = Math.max(0, 84 - rect.top);
+    if (rect.top > window.innerHeight * 0.6 || rect.bottom < 120) return;
+    const progress = Math.max(0, Math.min(0.999, scrolled / scrollable));
+    const idx = Math.min(stepEls.length - 1, Math.floor(progress * stepEls.length));
+    activateStep(idx);
   };
   const onFlowScroll = () => {
     if (!flowRaf) flowRaf = requestAnimationFrame(syncFlowOnScroll);
   };
   window.addEventListener("scroll", onFlowScroll, { passive: true });
+}
+
+interface DirectoryTutor {
+  name: string;
+  initials: string;
+  avatar: string;
+  basedIn: string;
+  subjects: string[];
+  mode: string;
+  experience: string;
+  rating: string;
+  price: string;
+  bio: string;
+}
+
+const CITY_NEIGHBORHOODS: Record<string, string[]> = {
+  delhi: ["South Delhi (Delhi)", "Rohini (Delhi)", "Dwarka (Delhi)", "Vasant Kunj (Delhi)", "Pitampura (Delhi)", "Lajpat Nagar (Delhi)"],
+  mumbai: ["Bandra (Mumbai)", "Andheri West (Mumbai)", "Powai (Mumbai)", "Dadar (Mumbai)", "Borivali (Mumbai)", "Lower Parel (Mumbai)"],
+  bangalore: ["Indiranagar (Bangalore)", "Koramangala (Bangalore)", "Whitefield (Bangalore)", "Jayanagar (Bangalore)", "HSR Layout (Bangalore)", "Malleshwaram (Bangalore)"],
+  bengaluru: ["Indiranagar (Bengaluru)", "Koramangala (Bengaluru)", "Whitefield (Bengaluru)", "Jayanagar (Bengaluru)", "HSR Layout (Bengaluru)", "Malleshwaram (Bengaluru)"],
+  hyderabad: ["Banjara Hills (Hyderabad)", "Madhapur (Hyderabad)", "Gachibowli (Hyderabad)", "Jubilee Hills (Hyderabad)", "Kondapur (Hyderabad)", "Secunderabad (Hyderabad)"],
+  chennai: ["Adyar (Chennai)", "Anna Nagar (Chennai)", "Velachery (Chennai)", "T. Nagar (Chennai)", "Mylapore (Chennai)", "Besant Nagar (Chennai)"],
+  pune: ["Kothrud (Pune)", "Baner (Pune)", "Viman Nagar (Pune)", "Aundh (Pune)", "Koregaon Park (Pune)", "Wakad (Pune)"],
+  kolkata: ["Salt Lake (Kolkata)", "Ballygunge (Kolkata)", "New Town (Kolkata)", "Park Street (Kolkata)", "Behala (Kolkata)", "Jadavpur (Kolkata)"],
+  ahmedabad: ["Navrangpura (Ahmedabad)", "Satellite (Ahmedabad)", "Bopal (Ahmedabad)", "Prahlad Nagar (Ahmedabad)", "Maninagar (Ahmedabad)", "Vastrapur (Ahmedabad)"],
+  jaipur: ["Malviya Nagar (Jaipur)", "Vaishali Nagar (Jaipur)", "Mansarovar (Jaipur)", "C-Scheme (Jaipur)", "Raja Park (Jaipur)", "Tonk Road (Jaipur)"],
+  uae: ["Dubai Marina (Dubai, UAE)", "Al Barsha (Dubai, UAE)", "Jumeirah (Dubai, UAE)", "Khalidiya (Abu Dhabi, UAE)", "Al Nahda (Sharjah, UAE)", "Bur Dubai (Dubai, UAE)"],
+  uk: ["Camden (London, UK)", "Kensington (London, UK)", "Didsbury (Manchester, UK)", "Edgbaston (Birmingham, UK)", "Headingley (Leeds, UK)", "Clifton (Bristol, UK)"],
+  usa: ["Manhattan (New York, USA)", "Palo Alto (California, USA)", "Austin (Texas, USA)", "Naperville (Illinois, USA)", "Edison (New Jersey, USA)", "Bellevue (Washington, USA)"],
+};
+
+const TUTOR_POOL = [
+  {
+    name: "Kanchan Dorvy",
+    exp: "8 years",
+    mode: "Online 1-on-1",
+    rating: "4.9",
+    price: "₹450/hr",
+    extra: "Physics",
+    avatar: "https://lh3.googleusercontent.com/d/1JOHpFvVbmFSVIPvrprt3LCSe8Anm3kiC=s600",
+  },
+  {
+    name: "Jyothi V Pillai",
+    exp: "12 years",
+    mode: "Online 1-on-1, Home tutor",
+    rating: "4.9",
+    price: "₹850/hr",
+    extra: "Calculus & Olympiad",
+    avatar: "https://lh3.googleusercontent.com/d/1IGbU_K0cSR3W0CzTi0yXcpDrMN8K2K_q=s600",
+  },
+  {
+    name: "Arjun Mehta",
+    exp: "5 years",
+    mode: "Online 1-on-1",
+    rating: "4.8",
+    price: "₹550/hr",
+    extra: "JEE Foundation",
+    avatar: "https://img.freepik.com/free-photo/young-bearded-man-with-striped-shirt_273609-5677.jpg",
+  },
+  {
+    name: "Neha Sharma",
+    exp: "7 years",
+    mode: "Online 1-on-1, Home tutor",
+    rating: "4.9",
+    price: "₹600/hr",
+    extra: "CBSE & ICSE",
+    avatar: "https://img.freepik.com/free-photo/portrait-smiling-young-woman_23-2149155767.jpg",
+  },
+  {
+    name: "Rohan Verma",
+    exp: "9 years",
+    mode: "Online 1-on-1",
+    rating: "4.9",
+    price: "₹700/hr",
+    extra: "Board Exam Prep",
+    avatar: "/tutor.webp",
+  },
+  {
+    name: "Ananya Iyer",
+    exp: "6 years",
+    mode: "Online 1-on-1",
+    rating: "4.8",
+    price: "₹500/hr",
+    extra: "IB & IGCSE",
+    avatar: "https://img.freepik.com/free-photo/portrait-young-indian-girl_23-2150913044.jpg",
+  },
+];
+
+function formatTitleCase(slug: string): string {
+  const upper: Record<string, string> = {
+    cbse: "CBSE", icse: "ICSE", ib: "IB", igcse: "IGCSE",
+    jee: "JEE", neet: "NEET", upsc: "UPSC", clat: "CLAT",
+    cat: "CAT", gate: "GATE", sat: "SAT", ielts: "IELTS",
+    uae: "UAE", uk: "UK", usa: "USA",
+  };
+  return slug
+    .split("-")
+    .filter(Boolean)
+    .map((w) => upper[w.toLowerCase()] || w[0].toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
+function getTutorDirectoryData(pathname: string): {
+  heading: string;
+  subline: string;
+  tutors: DirectoryTutor[];
+} {
+  const slug = pathname.replace(/^\/+|\/+$/g, "");
+  let subject = "Mathematics";
+  let city = "";
+
+  if (pathname.startsWith("/subjects/")) {
+    subject = formatTitleCase(slug.replace("subjects/", ""));
+  } else if (slug.includes("-tutor-in-")) {
+    const [subjPart, cityPart] = slug.split("-tutor-in-");
+    subject = formatTitleCase(subjPart);
+    city = formatTitleCase(cityPart);
+  } else if (pathname.startsWith("/exam/")) {
+    const parts = slug.replace("exam/", "").split("-preparation-");
+    const examName = formatTitleCase(parts[0] || "Exam");
+    subject = parts[1] ? `${examName} ${formatTitleCase(parts[1])}` : examName;
+  } else if (slug.startsWith("online-tuition-")) {
+    subject = formatTitleCase(slug.replace("online-tuition-", ""));
+  } else if (slug.endsWith("-tutor")) {
+    subject = formatTitleCase(slug.replace(/-tutor$/, ""));
+  }
+
+  const cityKey = city.toLowerCase();
+  const defaultCities = ["South Delhi (Delhi)", "Indiranagar (Bangalore)", "Bandra (Mumbai)", "Kothrud (Pune)", "Banjara Hills (Hyderabad)", "Adyar (Chennai)"];
+  const locations = city
+    ? CITY_NEIGHBORHOODS[cityKey] || [
+        `Central ${city}`,
+        `North ${city}`,
+        `South ${city}`,
+        `East ${city}`,
+        `West ${city}`,
+        `${city} Metro`,
+      ]
+    : defaultCities;
+
+  // Deterministic rotation so different subjects/cities feel varied
+  const seed = (subject.length + city.length) % TUTOR_POOL.length;
+  const tutors: DirectoryTutor[] = TUTOR_POOL.map((_, idx) => {
+    const base = TUTOR_POOL[(idx + seed) % TUTOR_POOL.length];
+    const parts = base.name.split(" ");
+    const initials = ((parts[0]?.[0] || "H") + (parts[parts.length - 1]?.[0] || "G")).toUpperCase();
+    return {
+      name: base.name,
+      initials,
+      avatar: base.avatar,
+      basedIn: locations[idx % locations.length],
+      subjects: [subject, base.extra],
+      mode: base.mode,
+      experience: base.exp,
+      rating: base.rating,
+      price: base.price,
+      bio: `Verified ${subject} mentor${city ? ` in ${city}` : ""} offering structured 1-on-1 live sessions, concept clarity, and regular exam practice.`,
+    };
+  });
+
+  const heading = city
+    ? `${subject} Tutors in ${city}`
+    : `${subject} Tutors`;
+  const subline = city
+    ? `${tutors.length} verified ${subject} tutors listed in ${city} · 1-on-1 live & home options`
+    : `${tutors.length} verified ${subject} tutors currently listed · 1-on-1 live sessions`;
+
+  return { heading, subline, tutors };
+}
+
+function buildTutorDirectorySection(pathname: string): HTMLElement {
+  const { heading, subline, tutors } = getTutorDirectoryData(pathname);
+  const wrapper = document.createElement("section");
+  wrapper.className = "hg-tutor-directory";
+  wrapper.dataset.hgTutorDirectory = "1";
+  wrapper.style.cssText = "margin:0 0 36px;";
+
+  wrapper.innerHTML = `
+    <div style="margin-bottom:18px;">
+      <h2 style="margin:0 0 4px;font-size:clamp(1.25rem,2.2vw,1.6rem);font-weight:600;color:#231c26;letter-spacing:-0.025em;">
+        ${heading}
+      </h2>
+      <p style="margin:0;font-size:13.5px;color:#5d5562;">
+        ${subline}
+      </p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;">
+      ${tutors
+        .map((t, idx) => {
+          const slug = slugifyName(t.name);
+          return `
+            <div
+              class="hg-dir-card"
+              data-tutor-idx="${idx}"
+              style="background:#ffffff;border:1px solid #e4e1dd;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;transition:border-color 0.2s ease,box-shadow 0.2s ease;"
+            >
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+                  <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+                    <div style="width:48px;height:48px;border-radius:12px;background:#fdf1d8;border:1px solid rgba(217,145,30,0.25);overflow:hidden;position:relative;flex-shrink:0;">
+                      <img
+                        src="${t.avatar}"
+                        alt="${t.name}"
+                        loading="lazy"
+                        style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;"
+                        onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';"
+                      />
+                      <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;color:#b8740f;font-weight:700;font-size:15px;">
+                        ${t.initials}
+                      </div>
+                    </div>
+                    <div style="min-width:0;">
+                      <div style="font-size:15px;font-weight:700;color:#231c26;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                        ${t.name}
+                      </div>
+                      <div style="font-size:12.5px;color:#8c8591;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                        Based in ${t.basedIn}
+                      </div>
+                    </div>
+                  </div>
+                  <span style="display:inline-flex;align-items:center;gap:3px;padding:4px 8px;border-radius:999px;background:#fdf1d8;border:1px solid rgba(217,145,30,0.25);color:#b8740f;font-size:12px;font-weight:700;flex-shrink:0;">
+                    ★ ${t.rating}
+                  </span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:4px;font-size:13px;color:#5d5562;line-height:1.5;">
+                  <div><strong style="color:#231c26;font-weight:600;">Subjects:</strong> ${t.subjects.join(", ")}</div>
+                  <div><strong style="color:#231c26;font-weight:600;">Teaching modes:</strong> ${t.mode}</div>
+                  <div><strong style="color:#231c26;font-weight:600;">Experience:</strong> ${t.experience}</div>
+                </div>
+              </div>
+              <a
+                href="/teacher/${slug}"
+                class="hg-dir-profile-btn"
+                data-tutor-name="${t.name}"
+                data-tutor-avatar="${t.avatar}"
+                data-tutor-subjects="${t.subjects.join("|")}"
+                data-tutor-exp="${t.experience}"
+                data-tutor-rating="${t.rating}"
+                data-tutor-price="${t.price}"
+                data-tutor-bio="${t.bio}"
+                style="display:flex;align-items:center;justify-content:center;width:100%;padding:10px 14px;border-radius:999px;background:#ffffff;color:#231c26;border:1px solid #e4e1dd;font-size:13px;font-weight:600;text-decoration:none;transition:background 0.2s ease,border-color 0.2s ease;"
+              >
+                View tutor profile
+              </a>
+            </div>
+          `;
+        })
+        .join("")}
+    </div>
+  `;
+
+  wrapper.querySelectorAll<HTMLAnchorElement>(".hg-dir-profile-btn").forEach((btn) => {
+    btn.addEventListener("mouseenter", () => {
+      btn.style.background = "#fdf1d8";
+      btn.style.borderColor = "#d9911e";
+    });
+    btn.addEventListener("mouseleave", () => {
+      btn.style.background = "#ffffff";
+      btn.style.borderColor = "#e4e1dd";
+    });
+    btn.addEventListener("click", () => {
+      const name = btn.dataset.tutorName || "Verified Tutor";
+      const slug = slugifyName(name);
+      const subjects = (btn.dataset.tutorSubjects || "").split("|").filter(Boolean);
+      try {
+        sessionStorage.setItem(
+          "hg_tutor_preview",
+          JSON.stringify({
+            slug,
+            name,
+            img: btn.dataset.tutorAvatar || "",
+            subjects,
+            rating: btn.dataset.tutorRating || "4.9",
+            exp: btn.dataset.tutorExp || "6 years",
+            lang: "English, Hindi",
+            desc: btn.dataset.tutorBio || "",
+            price: btn.dataset.tutorPrice || "₹550/hr",
+          })
+        );
+      } catch {
+        // ignore storage errors
+      }
+    });
+  });
+
+  return wrapper;
+}
+
+function isTutorLandingRoute(pathname: string | null): boolean {
+  if (!pathname) return false;
+  const slug = pathname.replace(/^\/+|\/+$/g, "");
+  if (!slug) return false;
+  if (pathname.startsWith("/subjects/")) return true;
+  if (pathname.startsWith("/exam/")) return true;
+  if (slug === "online-tuitions" || slug.startsWith("online-tuition-")) return true;
+  if (slug === "tutors" || slug === "teach") return true;
+  if (slug.includes("-tutor-in-")) return true;
+  if (slug.endsWith("-tutor")) return true;
+  if (slug.includes("-preparation-")) return true;
+  if (slug.startsWith("teach-") && slug.endsWith("-online")) return true;
+  if (/^(cbse|icse|ib|igcse|class)-/.test(slug)) return true;
+  if (slug.startsWith("homeguru-vs-")) return true;
+  if (slug.endsWith("-teacher-jobs") || slug.includes("-tutor-jobs") || slug.includes("-teaching-jobs")) return true;
+  return false;
+}
+
+function buildUnifiedHeroSection({
+  badgeText,
+  h1Html,
+  subText,
+}: {
+  badgeText: string;
+  h1Html: string;
+  subText: string;
+}): HTMLElement {
+  const section = document.createElement("section");
+  section.className = "hg-unified-tutor-hero";
+  section.dataset.hgHeroUnified = "1";
+  section.style.cssText =
+    "position:relative;overflow:hidden;background:#ffffff;border-bottom:1px solid #e4e1dd;padding:clamp(96px,10vw,132px) 20px clamp(32px,4.5vw,52px);text-align:center;";
+
+  section.innerHTML = `
+    <div
+      aria-hidden="true"
+      style="position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right, rgba(35,28,38,0.045) 1px, transparent 1px),linear-gradient(to bottom, rgba(35,28,38,0.045) 1px, transparent 1px);background-size:40px 40px;"
+    ></div>
+    <div
+      class="hg-hero-grid-glow"
+      aria-hidden="true"
+      style="position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 0.25s ease;background-image:linear-gradient(to right, rgba(217,145,30,0.28) 1px, transparent 1px),linear-gradient(to bottom, rgba(217,145,30,0.28) 1px, transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(240px circle at var(--hg-mx, -999px) var(--hg-my, -999px), #000 0%, transparent 100%);mask-image:radial-gradient(240px circle at var(--hg-mx, -999px) var(--hg-my, -999px), #000 0%, transparent 100%);"
+    ></div>
+    <div style="position:relative;z-index:1;max-width:960px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:18px;">
+      ${
+        badgeText
+          ? `<span class="pl-chip" style="display:inline-flex;align-items:center;gap:8px;border:1px solid #e4e1dd;border-radius:999px;padding:7px 14px;font-size:0.8125rem;color:#5d5562;background:#ffffff;">
+              <span style="width:7px;height:7px;border-radius:999px;background:#d9911e;display:inline-block;"></span>
+              ${badgeText}
+            </span>`
+          : ""
+      }
+      <h1 class="pl-display" style="margin:0;font-size:clamp(2.1rem,4.8vw,3.75rem);line-height:1.06;letter-spacing:-0.035em;font-weight:400;color:#231c26;max-width:22ch;text-align:center;">
+        ${h1Html}
+      </h1>
+      ${
+        subText
+          ? `<p class="pl-body" style="margin:0;max-width:620px;font-size:clamp(0.95rem,1.6vw,1.1rem);line-height:1.65;color:#5d5562;text-align:center;">${subText}</p>`
+          : ""
+      }
+      <div style="margin-top:8px;width:100%;max-width:480px;display:flex;justify-content:center;">
+        <img
+          src="/assets/tutor-hero-trophy.png"
+          alt="Students climbing books to reach a trophy"
+          style="width:100%;max-width:460px;height:auto;display:block;object-fit:contain;"
+        />
+      </div>
+    </div>
+  `;
+
+  const glowLayer = section.querySelector<HTMLElement>(".hg-hero-grid-glow");
+  if (glowLayer) {
+    section.addEventListener("mousemove", (e: MouseEvent) => {
+      const rect = section.getBoundingClientRect();
+      glowLayer.style.setProperty("--hg-mx", `${e.clientX - rect.left}px`);
+      glowLayer.style.setProperty("--hg-my", `${e.clientY - rect.top}px`);
+      glowLayer.style.opacity = "1";
+    });
+    section.addEventListener("mouseleave", () => {
+      glowLayer.style.opacity = "0";
+    });
+  }
+
+  return section;
 }
 
 export default function MirroredPageEnhancer({
@@ -220,6 +718,112 @@ export default function MirroredPageEnhancer({
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
+
+    // 0. Unify hero section on subject, exam, city-tutor, board-tutor, and online-tuition pages
+    if (isTutorLandingRoute(pathname) && !root.querySelector("[data-hg-hero-unified='1']")) {
+      const h1 = root.querySelector<HTMLHeadingElement>("h1");
+      if (h1) {
+        const subjPage = root.querySelector<HTMLElement>(".subj-page");
+        const tpHero = root.querySelector<HTMLElement>(".tp-hero");
+        const heroSection = tpHero || (h1.closest("section") as HTMLElement | null);
+
+        if (subjPage) {
+          const subjSplit = subjPage.querySelector<HTMLElement>(".subj-split");
+          const heroWrap = h1.parentElement as HTMLElement | null;
+          const badgeEl = heroWrap?.querySelector("span:last-child");
+          const pEl = heroWrap?.querySelector("p");
+          const badgeText = badgeEl?.textContent?.trim() || "1-on-1 Live Tutoring";
+          const h1Html = h1.innerHTML;
+          const subText = pEl?.textContent?.trim() || "";
+
+          const unifiedHero = buildUnifiedHeroSection({ badgeText, h1Html, subText });
+          if (subjSplit) {
+            subjPage.style.paddingTop = "0px";
+            subjPage.insertBefore(unifiedHero, subjSplit);
+          }
+          if (heroWrap && heroWrap !== subjPage) {
+            heroWrap.remove();
+          }
+        } else if (heroSection) {
+          const badgeEl =
+            heroSection.querySelector(".tp-badge-text") ||
+            heroSection.querySelector("span[style*='uppercase']");
+          const pEl =
+            heroSection.querySelector<HTMLElement>(".tp-sub") ||
+            heroSection.querySelector<HTMLElement>("p");
+          const badgeText = badgeEl?.textContent?.trim() || "1-on-1 Live Tutoring";
+          const h1Html = h1.innerHTML;
+          const subText = pEl?.textContent?.trim() || "";
+
+          const unifiedHero = buildUnifiedHeroSection({ badgeText, h1Html, subText });
+          // Remove extra tp-padding-top if .tp wrapper exists so hero sits flush under header
+          const tpWrapper = root.querySelector<HTMLElement>(".tp");
+          if (tpWrapper) {
+            tpWrapper.style.setProperty("padding-top", "0px", "important");
+          }
+          heroSection.replaceWith(unifiedHero);
+        }
+      }
+    }
+
+    // 0b. Insert clean tutor directory cards (before "Choose Your City" on /subjects/*, or at top of main content on city/board/exam pages)
+    if (
+      pathname &&
+      isTutorLandingRoute(pathname) &&
+      pathname !== "/tutors" &&
+      pathname !== "/teach" &&
+      !pathname.startsWith("/teach-") &&
+      !pathname.includes("-jobs") &&
+      !pathname.startsWith("/homeguru-vs-") &&
+      !root.querySelector("[data-hg-tutor-directory='1']")
+    ) {
+      const directory = buildTutorDirectorySection(pathname);
+
+      if (pathname.startsWith("/subjects/")) {
+        const subjLeft = root.querySelector<HTMLElement>(".subj-left");
+        const chooseCityLabel = Array.from(root.querySelectorAll<HTMLElement>("p")).find((p) =>
+          p.textContent?.toLowerCase().includes("choose your city")
+        );
+        if (subjLeft && chooseCityLabel) {
+          subjLeft.insertBefore(directory, chooseCityLabel);
+        } else if (subjLeft) {
+          subjLeft.appendChild(directory);
+        }
+      } else {
+        // Find all "Top ... Tutors" sections or legacy tutor grids
+        const legacyTutorSections = new Set<HTMLElement>();
+        root.querySelectorAll<HTMLElement>(".ep-tutor-grid, .tutor-grid, .tc-card").forEach((el) => {
+          const sec = el.closest("section");
+          if (sec) legacyTutorSections.add(sec);
+        });
+        root.querySelectorAll<HTMLElement>("h2, .tp-sec-ttl, .ep-sec-ttl").forEach((ttl) => {
+          const txt = ttl.textContent?.trim() || "";
+          if (/^top\s+.*\btutor/i.test(txt)) {
+            const sec = ttl.closest("section");
+            if (sec) legacyTutorSections.add(sec);
+          }
+        });
+
+        const sectionsArr = Array.from(legacyTutorSections);
+        if (sectionsArr.length > 0) {
+          sectionsArr[0].replaceWith(directory);
+          for (let i = 1; i < sectionsArr.length; i++) {
+            sectionsArr[i].remove();
+          }
+        } else {
+          const mainTarget =
+            root.querySelector<HTMLElement>(".tp-main") ||
+            root.querySelector<HTMLElement>(".ep-main") ||
+            root.querySelector<HTMLElement>(".tutor-main-content") ||
+            (root.querySelector<HTMLElement>(".hg-unified-tutor-hero")?.nextElementSibling
+              ?.firstElementChild as HTMLElement | null);
+
+          if (mainTarget) {
+            mainTarget.prepend(directory);
+          }
+        }
+      }
+    }
 
     // 1. Rewrite any internal homeguruworld.com links to local Next.js paths
     root.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((a) => {
@@ -429,10 +1033,10 @@ export default function MirroredPageEnhancer({
               ctaHref: "/find-tutor",
               ctaLabel: "Find a Tutor",
               steps: [
-                { n: "01", title: "Fill the form", desc: "Tell us your subject, city, and preferred time so we can match your needs.", img: "/findtutor.png" },
-                { n: "02", title: "Get matched", desc: "We match you with the best available verified tutor for your board and goals.", img: "/bookdemo.png" },
-                { n: "03", title: "Attend your demo", desc: "Join the live 1-on-1 video session with shared whiteboard and ask questions freely.", img: "/videocall-new.png" },
-                { n: "04", title: "Decide freely", desc: "Continue only if you are 100% satisfied. Zero obligation and no hidden charges.", img: "/guruaislide.png" },
+                { n: "01", title: "Fill the form", desc: "Tell us your subject, city, and preferred time so we can match your needs.", img: "/findtutor.webp" },
+                { n: "02", title: "Get matched", desc: "We match you with the best available verified tutor for your board and goals.", img: "/bookdemo.webp" },
+                { n: "03", title: "Attend your demo", desc: "Join the live 1-on-1 video session with shared whiteboard and ask questions freely.", img: "/videocall-new.webp" },
+                { n: "04", title: "Decide freely", desc: "Continue only if you are 100% satisfied. Zero obligation and no hidden charges.", img: "/guruaislide.webp" },
               ],
             });
             bindLandingFlowInteractions(sec, root);
@@ -517,10 +1121,10 @@ export default function MirroredPageEnhancer({
               ctaHref: "/find-tutor",
               ctaLabel: "Find Your Tutor — Free Demo",
               steps: [
-                { n: "01", title: "Browse & match with verified tutors", desc: "Search 10,000+ background-verified tutors by subject, board (CBSE, ICSE, IB, IGCSE), city, or competitive exam. Compare ratings, experience, and hourly rates.", img: "/findtutor.png" },
-                { n: "02", title: "Book a free 30–45 min demo", desc: "Pick any tutor and select a convenient time slot for a live 1-on-1 trial session. No credit card required and zero obligation to continue.", img: "/bookdemo.png" },
-                { n: "03", title: "Learn 1-on-1 live with zero distractions", desc: "Attend interactive HD video classes with a shared whiteboard, screen sharing, and personalised attention tailored to your pace and goals.", img: "/videocall-new.png" },
-                { n: "04", title: "Practise, revise and track progress", desc: "Guru AI predicts exam patterns, sets adaptive practice between sessions, and keeps weekly progress reports visible to you and your parents.", img: "/guruaislide.png" },
+                { n: "01", title: "Browse & match with verified tutors", desc: "Search 10,000+ background-verified tutors by subject, board (CBSE, ICSE, IB, IGCSE), city, or competitive exam. Compare ratings, experience, and hourly rates.", img: "/findtutor.webp" },
+                { n: "02", title: "Book a free 30–45 min demo", desc: "Pick any tutor and select a convenient time slot for a live 1-on-1 trial session. No credit card required and zero obligation to continue.", img: "/bookdemo.webp" },
+                { n: "03", title: "Learn 1-on-1 live with zero distractions", desc: "Attend interactive HD video classes with a shared whiteboard, screen sharing, and personalised attention tailored to your pace and goals.", img: "/videocall-new.webp" },
+                { n: "04", title: "Practise, revise and track progress", desc: "Guru AI predicts exam patterns, sets adaptive practice between sessions, and keeps weekly progress reports visible to you and your parents.", img: "/guruaislide.webp" },
               ],
             })}
           `;
@@ -580,16 +1184,16 @@ export default function MirroredPageEnhancer({
         const container = howHeading.parentElement;
         const steps = isTeachPage
           ? [
-              { n: "01", title: "Apply in 5 minutes", desc: "Create your tutor profile, list your subjects and boards, and upload your verification documents.", img: "/findtutor.png" },
-              { n: "02", title: "Quick demo evaluation", desc: "Complete a short teaching demo and subject check so families know you're HomeGuru Verified.", img: "/bookdemo.png" },
-              { n: "03", title: "Teach 1-on-1 live online", desc: "Connect with students directly from home using HD video, shared whiteboard, and screen share.", img: "/videocall-new.png" },
-              { n: "04", title: "Get paid weekly, on time", desc: "Track every completed session and receive reliable weekly payouts directly to your bank account.", img: "/guruaislide.png" },
+              { n: "01", title: "Apply in 5 minutes", desc: "Create your tutor profile, list your subjects and boards, and upload your verification documents.", img: "/findtutor.webp" },
+              { n: "02", title: "Quick demo evaluation", desc: "Complete a short teaching demo and subject check so families know you're HomeGuru Verified.", img: "/bookdemo.webp" },
+              { n: "03", title: "Teach 1-on-1 live online", desc: "Connect with students directly from home using HD video, shared whiteboard, and screen share.", img: "/videocall-new.webp" },
+              { n: "04", title: "Get paid weekly, on time", desc: "Track every completed session and receive reliable weekly payouts directly to your bank account.", img: "/guruaislide.webp" },
             ]
           : [
-              { n: "01", title: "Find your perfect tutor in minutes", desc: "Browse 10,000+ verified tutors by subject, board, budget and city — or let us match one for you.", img: "/findtutor.png" },
-              { n: "02", title: "Schedule a free demo, no commitment", desc: "Meet your tutor before you commit. Your first session is always free, with no credit card required.", img: "/bookdemo.png" },
-              { n: "03", title: "Private live classes, zero distractions", desc: "Every session is just you and your tutor — HD video calls, shared whiteboard, and screen sharing.", img: "/videocall-new.png" },
-              { n: "04", title: "Practise, revise and keep score", desc: "Guru AI predicts exam patterns, sets adaptive practice, and keeps progress visible to you and your parents.", img: "/guruaislide.png" },
+              { n: "01", title: "Find your perfect tutor in minutes", desc: "Browse 10,000+ verified tutors by subject, board, budget and city — or let us match one for you.", img: "/findtutor.webp" },
+              { n: "02", title: "Schedule a free demo, no commitment", desc: "Meet your tutor before you commit. Your first session is always free, with no credit card required.", img: "/bookdemo.webp" },
+              { n: "03", title: "Private live classes, zero distractions", desc: "Every session is just you and your tutor — HD video calls, shared whiteboard, and screen sharing.", img: "/videocall-new.webp" },
+              { n: "04", title: "Practise, revise and keep score", desc: "Guru AI predicts exam patterns, sets adaptive practice, and keeps progress visible to you and your parents.", img: "/guruaislide.webp" },
             ];
         const flowHeadline = isTeachPage ? "From application to first class." : "From first search to first A+.";
         const flowCtaHref = isTeachPage ? "/become-a-tutor" : "/find-tutor";
@@ -613,34 +1217,38 @@ export default function MirroredPageEnhancer({
         whyHeading.dataset.hgUpgraded = "1";
         const container = whyHeading.parentElement;
         const headingTitle = whyHeading.textContent?.trim() || "Why Choose HomeGuru";
-        const rows = isTeachPage
+        const columns = isTeachPage
+          ? ["1-on-1 Focus", "Set Your Rate", "Weekly Payouts", "Zero Lock-in", "AI & Whiteboard"]
+          : ["1-on-1 Live", "Verified Tutors", "Free Demo", "Hourly Plans", "AI & PYQ Prep"];
+
+        const platformRows = isTeachPage
           ? [
-              { feat: "1-on-1 Teaching Focus", hg: "✓", p: "✓", v: "✕", u: "✕", o: "✕" },
-              { feat: "Set Your Own Hourly Rate", hg: "✓", p: "✓", v: "✕", u: "✕", o: "✓" },
-              { feat: "Weekly On-Time Payouts", hg: "✓", p: "Varies", v: "Monthly", u: "Monthly", o: "Manual" },
-              { feat: "Built-in Whiteboard & Guru AI", hg: "✓", p: "Basic", v: "✓", u: "Basic", o: "✕" },
-              { feat: "Zero Batch Noise", hg: "✓", p: "✓", v: "✕", u: "✕", o: "✕" },
-              { feat: "Pan-India & Global Students", hg: "✓", p: "✓", v: "India", u: "India", o: "Local only" },
-              { feat: "Dedicated Tutor Support", hg: "✓", p: "Email", v: "Ticket", u: "Ticket", o: "✕" },
+              { label: "Tutor marketplaces", tags: ["Preply", "UrbanPro"], cells: ["✓", "✓", "–", "✓", "–"], isHg: false },
+              { label: "Batch ed-tech platforms", tags: ["Vedantu", "Byju's"], cells: ["✕", "✕", "–", "✕", "✓"], isHg: false },
+              { label: "Test-prep apps", tags: ["Unacademy"], cells: ["✕", "✕", "–", "✕", "–"], isHg: false },
+              { label: "Offline coaching", tags: ["Local centres"], cells: ["✕", "✓", "✕", "–", "✕"], isHg: false },
+              { label: "HomeGuru", tags: ["One platform"], cells: ["✓", "✓", "✓", "✓", "✓"], isHg: true },
             ]
           : [
-              { feat: "1-on-1 Personalised Attention", hg: "✓", p: "✓", v: "Batch", u: "Batch", o: "Batch" },
-              { feat: "Verified & Background-Checked Tutors", hg: "✓", p: "Self-listed", v: "✓", u: "✓", o: "Varies" },
-              { feat: "Free 30–45 Min Demo Class", hg: "✓", p: "Paid trial", v: "Limited", u: "✕", o: "✕" },
-              { feat: "Built-in Whiteboard & Guru AI", hg: "✓", p: "Basic", v: "✓", u: "Basic", o: "✕" },
-              { feat: "Flexible Scheduling & Rescheduling", hg: "✓", p: "✓", v: "Fixed batch", u: "Fixed batch", o: "Fixed" },
-              { feat: "Weekly Parent Progress Updates", hg: "✓", p: "✕", v: "Basic", u: "✕", o: "✕" },
-              { feat: "Affordable Hourly Plans (₹150+)", hg: "✓", p: "₹800+", v: "Annual pack", u: "Annual pack", o: "Monthly" },
+              { label: "Tutor marketplaces", tags: ["Preply", "UrbanPro"], cells: ["✓", "–", "✕", "–", "✕"], isHg: false },
+              { label: "Batch live classes", tags: ["Vedantu", "PW"], cells: ["✕", "✓", "–", "✕", "✓"], isHg: false },
+              { label: "Subscription apps", tags: ["Unacademy", "Byju's"], cells: ["✕", "✓", "✕", "✕", "–"], isHg: false },
+              { label: "Offline coaching", tags: ["Local centres"], cells: ["✕", "–", "✕", "✕", "✕"], isHg: false },
+              { label: "All of the above combined", tags: ["Multiple apps, high cost"], cells: ["✓", "✓", "–", "✕", "✓"], isHg: false, isCombined: true },
+              { label: "HomeGuru", tags: ["One platform"], cells: ["✓", "✓", "✓", "✓", "✓"], isHg: true },
             ];
 
-        const cellBadge = (val: string, isHg = false) => {
+        const statusSquare = (val: string, isHg: boolean) => {
+          if (isHg) {
+            return `<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:5px;background:#d9911e;color:#ffffff;font-size:12px;font-weight:700;">✓</span>`;
+          }
           if (val === "✓") {
-            return `<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:${isHg ? "#16a34a" : "#e5e7eb"};color:${isHg ? "#ffffff" : "#111111"};font-size:12px;font-weight:700;">✓</span>`;
+            return `<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:5px;background:#e7e5df;color:#231c26;font-size:12px;font-weight:700;">✓</span>`;
           }
-          if (val === "✕") {
-            return `<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:#f4f4f5;color:#9ca3af;font-size:11px;font-weight:700;">✕</span>`;
+          if (val === "–") {
+            return `<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:5px;border:1px dashed #c8c3ba;color:#78716c;font-size:12px;font-weight:600;">–</span>`;
           }
-          return `<span style="font-size:12.5px;color:#52525b;font-weight:500;">${val}</span>`;
+          return `<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:5px;border:1px solid #e4e1dd;background:#ffffff;color:#d97757;font-size:11px;font-weight:700;">✕</span>`;
         };
 
         const preComparisonLead = isTeachPage
@@ -650,86 +1258,152 @@ export default function MirroredPageEnhancer({
         const preComparisonCards = isTeachPage
           ? [
               {
-                num: "01",
+                num: "STEP 01",
                 title: "Set your rate & schedule",
                 desc: "Choose your own hourly fee and teach at hours that fit your routine, with zero commute.",
               },
               {
-                num: "02",
+                num: "STEP 02",
                 title: "Weekly on-time payouts",
                 desc: "Track every completed session transparently and receive reliable weekly bank payouts.",
               },
               {
-                num: "03",
+                num: "STEP 03",
                 title: "All-in-one classroom",
                 desc: "Teach with HD video, shared whiteboard, Guru AI, and dedicated tutor support built in.",
+              },
+              {
+                num: "STEP 04",
+                title: "Direct student matching",
+                desc: "Connect with motivated learners looking for 1-on-1 guidance in your exact subjects.",
+              },
+              {
+                num: "STEP 05",
+                title: "Zero marketing hassle",
+                desc: "Focus purely on teaching while HomeGuru handles bookings, reminders, and parent updates.",
               },
             ]
           : [
               {
-                num: "01",
+                num: "STEP 01",
                 title: "1-on-1, never a batch",
                 desc: "Every class is tailored to one student's pace — doubts are cleared immediately without peer pressure.",
               },
               {
-                num: "02",
+                num: "STEP 02",
                 title: "Free demo, zero lock-in",
                 desc: "Take a free 30–45 minute trial class first, and pay hourly from ₹150+ without forced annual packs.",
               },
               {
-                num: "03",
+                num: "STEP 03",
                 title: "Verified mentors & parent clarity",
                 desc: "Background-checked tutors, weekly progress updates, and counselor support whenever you need a change.",
               },
+              {
+                num: "STEP 04",
+                title: "Flexible schedule, any board",
+                desc: "Pick morning, evening, or weekend slots across CBSE, ICSE, IB, IGCSE, and competitive exams.",
+              },
+              {
+                num: "STEP 05",
+                title: "Built-in practice & AI notes",
+                desc: "Review sessions with shared whiteboards, Guru AI doubt support, PYQs, and revision flashcards.",
+              },
             ];
 
+        const ctaCardTitle = "Ready to get started?";
+        const ctaCardDesc = isTeachPage
+          ? "Create your tutor profile in 5 minutes and start teaching 1-on-1."
+          : "Book a free 1-on-1 demo and meet your matched tutor.";
+        const ctaCardHref = isTeachPage ? "/become-a-tutor" : "/free-demo";
+        const ctaCardLink = isTeachPage ? "Apply as a tutor" : "Book a free demo";
+
         container.innerHTML = `
-          <div style="width:100vw;max-width:1320px;margin-left:50%;transform:translateX(-50%);padding:clamp(48px,7vw,88px) clamp(20px,4.5vw,64px);box-sizing:border-box;">
-            <p style="margin:0 0 10px;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#555;">Side-by-Side Comparison</p>
-            <h2 style="margin:0 0 14px;font-weight:400;font-size:clamp(1.85rem,3.6vw,2.75rem);line-height:1.08;letter-spacing:-0.035em;color:#111111;">${headingTitle}</h2>
-            <p style="margin:0 0 28px;max-width:720px;font-size:15.5px;line-height:1.68;color:#52525b;">${preComparisonLead}</p>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:32px;">
-              ${preComparisonCards
-                .map(
-                  (c) => `
-                <div style="background:#f7f6f4;border:1px solid #e4e1dd;border-radius:14px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px;">
-                  <span style="font-size:11px;font-weight:600;letter-spacing:0.12em;color:#d9911e;">${c.num}</span>
-                  <h3 style="margin:0;font-size:16px;font-weight:600;color:#111111;line-height:1.3;">${c.title}</h3>
-                  <p style="margin:0;font-size:13.5px;line-height:1.6;color:#52525b;">${c.desc}</p>
-                </div>
-              `
-                )
-                .join("")}
-            </div>
-            <div style="border:1px solid rgba(17,17,17,0.1);border-radius:14px;overflow-x:auto;background:#ffffff;box-shadow:0 12px 36px rgba(17,17,17,0.05);">
-              <table class="hg-comparison-table" style="width:100%;display:table;border-collapse:collapse;min-width:760px;text-align:center;">
-                <thead>
-                  <tr style="background:#111111;color:#ffffff;font-size:14.5px;font-weight:600;">
-                    <th style="text-align:left;padding:22px 24px;width:28%;">Platform Feature</th>
-                    <th style="padding:22px 20px;background:#d9911e;color:#ffffff;width:14.4%;">HomeGuru</th>
-                    <th style="padding:22px 18px;width:14.4%;">Preply</th>
-                    <th style="padding:22px 18px;width:14.4%;">Vedantu</th>
-                    <th style="padding:22px 18px;width:14.4%;">Unacademy</th>
-                    <th style="padding:22px 18px;width:14.4%;">Offline Coaching</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${rows
-                    .map(
-                      (r, idx) => `
-                    <tr style="border-top:1px solid rgba(17,17,17,0.07);background:${idx % 2 === 1 ? "#fafaf9" : "#ffffff"};">
-                      <td style="text-align:left;padding:20px 24px;font-size:15px;font-weight:500;color:#111111;">${r.feat}</td>
-                      <td style="padding:20px;background:rgba(217,145,30,0.09);">${cellBadge(r.hg, true)}</td>
-                      <td style="padding:20px 18px;">${cellBadge(r.p)}</td>
-                      <td style="padding:20px 18px;">${cellBadge(r.v)}</td>
-                      <td style="padding:20px 18px;">${cellBadge(r.u)}</td>
-                      <td style="padding:20px 18px;">${cellBadge(r.o)}</td>
+          <div style="width:100vw;background:#f7f6f3;border-top:1px solid #e4e1dd;border-bottom:1px solid #e4e1dd;margin-left:50%;transform:translateX(-50%);padding:clamp(48px,7vw,84px) clamp(20px,4.5vw,64px);box-sizing:border-box;">
+            <div style="max-width:1240px;margin:0 auto;">
+              <p style="margin:0 0 10px;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#8c8591;">Side-by-Side Comparison</p>
+              <h2 style="margin:0 0 14px;font-weight:400;font-size:clamp(1.85rem,3.6vw,2.75rem);line-height:1.08;letter-spacing:-0.035em;color:#231c26;">${headingTitle}</h2>
+              <p style="margin:0 0 32px;max-width:720px;font-size:15.5px;line-height:1.68;color:#5d5562;">${preComparisonLead}</p>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-bottom:36px;">
+                ${preComparisonCards
+                  .map(
+                    (c) => `
+                  <div style="background:#ffffff;border:1px solid #e4e1dd;border-radius:10px;padding:26px 24px;display:flex;flex-direction:column;gap:10px;min-height:164px;">
+                    <span style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#8c8591;">${c.num}</span>
+                    <h3 style="margin:0;font-size:16.5px;font-weight:600;color:#231c26;line-height:1.3;">${c.title}</h3>
+                    <p style="margin:0;font-size:13.5px;line-height:1.6;color:#5d5562;">${c.desc}</p>
+                  </div>
+                `
+                  )
+                  .join("")}
+                <a href="${ctaCardHref}" style="background:#eceae2;border:1px solid #e4e1dd;border-radius:10px;padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:164px;text-decoration:none;transition:border-color 0.2s ease,background 0.2s ease;">
+                  <div>
+                    <h3 style="margin:0 0 8px;font-size:clamp(1.35rem,2vw,1.65rem);font-weight:400;letter-spacing:-0.025em;color:#231c26;line-height:1.15;">${ctaCardTitle}</h3>
+                    <p style="margin:0;font-size:13.5px;line-height:1.6;color:#5d5562;">${ctaCardDesc}</p>
+                  </div>
+                  <span style="display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:#231c26;">
+                    ${ctaCardLink} <span aria-hidden="true">›</span>
+                  </span>
+                </a>
+              </div>
+              <div style="overflow-x:auto;">
+                <table class="hg-comparison-table" style="width:100%;display:table;border-collapse:collapse;min-width:780px;text-align:center;">
+                  <thead>
+                    <tr>
+                      <th style="width:34%;padding:14px 18px;background:transparent;"></th>
+                      ${columns
+                        .map(
+                          (col) => `
+                        <th style="padding:16px 14px;background:#ffffff;border:1px solid #e4e1dd;font-size:13px;font-weight:600;color:#231c26;width:13.2%;">
+                          ${col}
+                        </th>
+                      `
+                        )
+                        .join("")}
                     </tr>
-                  `
-                    )
-                    .join("")}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    ${platformRows
+                      .map((row) => {
+                        const rowBg = row.isHg
+                          ? "#fdf1d8"
+                          : (row as { isCombined?: boolean }).isCombined
+                          ? "#eceae2"
+                          : "#ffffff";
+                        return `
+                      <tr style="background:${rowBg};">
+                        <td style="text-align:left;padding:15px 18px;border:1px solid #e4e1dd;">
+                          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                            <span style="font-size:13.5px;font-weight:${row.isHg ? "700" : "500"};color:#231c26;">
+                              ${row.label}
+                            </span>
+                            ${row.tags
+                              .map(
+                                (tag) => `
+                              <span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;border:1px solid ${row.isHg ? "rgba(217,145,30,0.35)" : "#e4e1dd"};background:${row.isHg ? "rgba(255,255,255,0.65)" : "#ffffff"};font-size:11px;font-weight:500;color:#5d5562;">
+                                ${tag}
+                              </span>
+                            `
+                              )
+                              .join("")}
+                          </div>
+                        </td>
+                        ${row.cells
+                          .map(
+                            (cell) => `
+                          <td style="padding:15px 14px;border:1px solid #e4e1dd;">
+                            ${statusSquare(cell, row.isHg)}
+                          </td>
+                        `
+                          )
+                          .join("")}
+                      </tr>
+                    `;
+                      })
+                      .join("")}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         `;
@@ -920,7 +1594,7 @@ export default function MirroredPageEnhancer({
               <div style="background:#ffffff;border:1px solid rgba(17,17,17,0.08);border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
                 <div>
                   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-                    <span style="color:#231c26;font-size:12px;letter-spacing:1px;">★★★★★</span>
+                    <span style="color:#f59e0b;font-size:13px;letter-spacing:1px;">★★★★★</span>
                     <span style="font-size:11px;color:#9ca3af;">${r.time}</span>
                   </div>
                   <p style="margin:0;font-size:13.5px;line-height:1.6;color:#3f3f46;">&ldquo;${r.quote}&rdquo;</p>

@@ -163,8 +163,8 @@ export default function BlogsClient({ posts = BLOG_POSTS }: { posts?: BlogPost[]
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/blogs-manifesto.png"
+          <img loading="lazy" decoding="async"
+            src="/blogs-manifesto.webp"
             alt="Student and AI mentor handshake illustration"
             style={{
               width: "100%",

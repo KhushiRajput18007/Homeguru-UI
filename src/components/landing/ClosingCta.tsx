@@ -66,8 +66,8 @@ export default function ClosingCta() {
               className="pl-body"
               style={{ margin: 0, maxWidth: 500, fontSize: "clamp(1rem, 1.8vw, 1.125rem)" }}
             >
-              Join 30,000+ students learning 1-on-1 with verified tutors across
-              every subject.
+              Your first class is free and you can switch tutors anytime. Pick
+              a subject or skill — we&apos;ll find the right tutor for you.
             </p>
 
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center" }}>
@@ -77,8 +77,8 @@ export default function ClosingCta() {
                   <path d="M2.5 8H13.5M13.5 8L8 2.5M13.5 8L8 13.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </Link>
-              <Link href="/become-a-tutor" className="pl-btn pl-btn-ghost">
-                Become a tutor
+              <Link href="/free-demo" className="pl-btn pl-btn-ghost">
+                Book a free demo
               </Link>
             </div>
           </div>

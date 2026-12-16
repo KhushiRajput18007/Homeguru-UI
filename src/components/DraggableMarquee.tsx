@@ -301,7 +301,7 @@ export default function DraggableMarquee<T extends MarqueeItem>({
             {renderItem ? (
               renderItem(item, idx % items.length)
             ) : (
-              <img
+              <img loading="lazy" decoding="async"
                 src={item.src}
                 alt={item.alt ?? "marquee-item"}
                 width={item.width ?? 400}

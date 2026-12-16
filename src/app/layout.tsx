@@ -94,8 +94,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <link rel="preload" href="/desktop.png" as="image" fetchPriority="high" />
-        <link rel="preload" href="/phone.png" as="image" fetchPriority="high" />
+
         <link rel="stylesheet" href="/lp.css" />
       </head>
       <body className={`${siteSans.className} flex flex-col min-h-screen`} suppressHydrationWarning>
