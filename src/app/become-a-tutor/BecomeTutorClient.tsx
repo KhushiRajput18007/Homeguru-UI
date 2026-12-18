@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { Award, Calendar, CheckCircle2, FileText, Globe, IndianRupee } from "lucide-react";
 
 const inputStyle: React.CSSProperties = {
   padding: "11px 14px",
@@ -17,22 +18,29 @@ const inputStyle: React.CSSProperties = {
 };
 
 const JOURNEY_STEPS = [
-  { n: "01", label: "Register & verify your email" },
-  { n: "02", label: "Pay Rs.599 (incl. GST) listing fee" },
-  { n: "03", label: "Upload ID verification" },
-  { n: "04", label: "Create your tutor profile" },
-  { n: "05", label: "Share your teaching journey" },
-  { n: "06", label: "Add subjects and skills" },
-  { n: "07", label: "Complete qualification test" },
-  { n: "08", label: "Add bank details & go live" },
+  "Register & verify your email",
+  "Pay Rs.599 (incl. GST) listing fee",
+  "Upload ID verification",
+  "Create your tutor profile",
+  "Share your teaching journey",
+  "Add subjects and skills",
+  "Complete qualification test",
+  "Add bank details & go live",
+];
+
+const FEATURE_FOLDERS = [
+  "Smart VC App",
+  "AI Powered Insights",
+  "Advanced LLM for Test",
+  "+ More",
 ];
 
 const ACTIVITY_ITEMS = [
-  { icon: "👤", label: "New Student" },
-  { icon: "✓", label: "Session Completed" },
-  { icon: "🎥", label: "Online Demo" },
-  { icon: "₹", label: "Payment Received" },
-  { icon: "★", label: "5-Star Review" },
+  { name: "New Student Request", Icon: FileText },
+  { name: "Session Scheduled", Icon: Calendar },
+  { name: "Demo Completed", Icon: Globe },
+  { name: "Payment Received", Icon: IndianRupee },
+  { name: "5-Star Review", Icon: Award },
 ];
 
 export default function BecomeTutorClient() {
@@ -45,23 +53,27 @@ export default function BecomeTutorClient() {
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  // Looping 0..8 checked step counter matching reference video
-  const [checkedCount, setCheckedCount] = useState(0);
+  // Active step index (0..JOURNEY_STEPS.length) for spinner -> checkmark -> reveal animation
+  const [activeStep, setActiveStep] = useState(0);
 
   useEffect(() => {
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {
-      setCheckedCount(JOURNEY_STEPS.length);
+      setActiveStep(JOURNEY_STEPS.length);
       return;
     }
 
     const timer = setInterval(() => {
-      setCheckedCount((prev) => (prev >= JOURNEY_STEPS.length + 2 ? 0 : prev + 1));
-    }, 900);
+      setActiveStep((prev) => (prev >= JOURNEY_STEPS.length + 1 ? 0 : prev + 1));
+    }, 850);
     return () => clearInterval(timer);
   }, []);
+
+  const replayJourney = () => {
+    setActiveStep(0);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -91,12 +103,109 @@ export default function BecomeTutorClient() {
       style={{
         minHeight: "100vh",
         display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))",
+        gridTemplateColumns: "repeat(auto-fit, minmax(min(360px, 100%), 1fr))",
         fontFamily:
           'var(--font-site-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif',
         background: "var(--pl-paper)",
       }}
     >
+      <style>{`
+        @keyframes gridReveal {
+          0% { clip-path: circle(0% at 50% 50%); }
+          100% { clip-path: circle(150% at 50% 50%); }
+        }
+        @keyframes panelSlideUp {
+          0% { opacity: 0; transform: translateY(30px); }
+          100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes journeyTextReveal {
+          0% { opacity: 0; transform: translateX(-8px); }
+          100% { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes journeySpinner {
+          to { transform: rotate(360deg); }
+        }
+        @keyframes journeyNumPop {
+          0% { transform: scale(0.7); opacity: 0; }
+          60% { transform: scale(1.15); }
+          100% { transform: scale(1); opacity: 1; }
+        }
+        .journey-spinner {
+          width: 26px;
+          height: 26px;
+          border-radius: 50%;
+          border: 2.5px solid #fde6c4;
+          border-top-color: #d9911e;
+          animation: journeySpinner 0.7s linear infinite;
+          flex-shrink: 0;
+        }
+        .journey-text-reveal {
+          animation: journeyTextReveal 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1) both;
+        }
+        .journey-num-pop {
+          animation: journeyNumPop 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1) both;
+        }
+        .grid-bg-animated {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(to right, rgba(217, 145, 30, 0.14) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(217, 145, 30, 0.14) 1px, transparent 1px);
+          background-size: 48px 48px;
+          background-position: 24px 24px;
+          animation: gridReveal 2500ms cubic-bezier(0.22, 1, 0.36, 1) 0s 1 normal forwards;
+          pointer-events: none;
+          z-index: 0;
+        }
+        .card-hover {
+          transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease, opacity 0.25s ease;
+        }
+        .cards-group:hover .card-hover {
+          filter: blur(2px);
+          opacity: 0.5;
+          transform: scale(0.98);
+        }
+        .cards-group:hover .card-hover:hover {
+          filter: blur(0px);
+          opacity: 1;
+          transform: translateY(-6px) scale(1.02);
+          box-shadow: 0 28px 56px rgba(0, 0, 0, 0.16) !important;
+          z-index: 10 !important;
+        }
+        .folder-item {
+          transition: all 0.2s ease;
+        }
+        .folder-item:hover {
+          background: #f5f5f5;
+          transform: scale(0.98);
+        }
+        .context-item {
+          transition: all 0.2s ease;
+          cursor: pointer;
+        }
+        .context-item:hover {
+          background: #fdf1d8;
+        }
+        .progress-check-item {
+          display: flex;
+          align-items: center;
+        }
+        @media (max-width: 960px) {
+          .cards-group {
+            flex-direction: column !important;
+            align-items: center !important;
+            gap: 16px !important;
+          }
+          .tutor-card-left,
+          .tutor-card-center,
+          .tutor-card-right {
+            margin-top: 0 !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+          }
+        }
+      `}</style>
+
       {/* ── Left: Tutor Signup Form ── */}
       <div
         style={{
@@ -163,9 +272,12 @@ export default function BecomeTutorClient() {
 
           {submitted ? (
             <div style={{ background: "var(--pl-honey-soft)", border: "1px solid var(--pl-line)", borderRadius: 16, padding: "24px 20px" }}>
-              <p style={{ fontSize: "1.0625rem", fontWeight: 600, color: "#111111", margin: "0 0 8px" }}>
-                Welcome to HomeGuru, {firstName}!
-              </p>
+              <div className="flex items-center gap-2 mb-2">
+                <CheckCircle2 size={20} style={{ color: "#d9911e" }} />
+                <p style={{ fontSize: "1.0625rem", fontWeight: 600, color: "#111111", margin: 0 }}>
+                  Welcome to HomeGuru, {firstName}!
+                </p>
+              </div>
               <p style={{ fontSize: "0.875rem", color: "var(--pl-ink-soft)", margin: "0 0 16px", lineHeight: 1.6 }}>
                 Your tutor account request has been received. Our verification team will reach out on{" "}
                 <strong>{phone}</strong> to complete your onboarding.
@@ -288,7 +400,7 @@ export default function BecomeTutorClient() {
         </p>
       </div>
 
-      {/* ── Right: Animated Tutor Onboarding Panel matching reference video ── */}
+      {/* ── Right: Animated Tutor Onboarding Panel (exact HTML animations) ── */}
       <div
         style={{
           padding: "clamp(14px, 2vw, 24px)",
@@ -299,6 +411,7 @@ export default function BecomeTutorClient() {
         <div
           style={{
             flex: 1,
+            position: "relative",
             borderRadius: 24,
             background: "linear-gradient(160deg, #fdf7eb 0%, #faf1df 100%)",
             border: "1px solid rgba(217, 145, 30, 0.16)",
@@ -310,8 +423,11 @@ export default function BecomeTutorClient() {
             overflow: "hidden",
           }}
         >
+          {/* Animated circular grid reveal */}
+          <div className="grid-bg-animated" aria-hidden="true" />
+
           {/* Top Heading */}
-          <div style={{ textAlign: "center", maxWidth: 460, margin: "0 auto" }}>
+          <div style={{ position: "relative", zIndex: 2, textAlign: "center", maxWidth: 460, margin: "0 auto" }}>
             <span
               style={{
                 display: "inline-flex",
@@ -335,194 +451,352 @@ export default function BecomeTutorClient() {
             <h2
               style={{
                 margin: "0 0 8px",
-                fontWeight: 500,
-                fontSize: "clamp(1.65rem, 2.8vw, 2.25rem)",
-                lineHeight: 1.12,
-                letterSpacing: "-0.03em",
-                color: "#111111",
+                fontWeight: 400,
+                fontSize: "clamp(1.65rem, 2.8vw, 2.35rem)",
+                lineHeight: 1.15,
+                letterSpacing: "-0.025em",
+                color: "#1f1f1f",
               }}
             >
               Become a Tutor
               <br />
-              on <span style={{ color: "var(--pl-honey-deep)" }}>HomeGuru</span>
+              on <span style={{ color: "#0A2156", fontWeight: 500 }}>Home</span>
+              <span style={{ color: "#d9911e", fontWeight: 500 }}>Guru</span>
             </h2>
-            <p style={{ margin: 0, fontSize: "0.875rem", color: "#52525b" }}>
+            <p style={{ margin: 0, fontSize: "0.875rem", color: "#5d5562", lineHeight: 1.6 }}>
               Join 10,000+ verified tutors teaching 1-on-1 across India.
             </p>
           </div>
 
-          {/* 3-Card Bento Grid matching reference video */}
+          {/* 3 Staggered Floating Cards with Blur-Focus Hover & Slide-Up Entrance */}
           <div
+            className="cards-group"
             style={{
-              display: "grid",
-              gridTemplateColumns: "minmax(0, 0.85fr) minmax(0, 1.35fr) minmax(0, 0.75fr)",
-              gap: 12,
-              alignItems: "center",
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "flex-start",
+              justifyContent: "center",
+              gap: 10,
+              width: "100%",
+              maxWidth: 820,
+              margin: "0 auto",
+              position: "relative",
+              zIndex: 5,
+              overflow: "visible",
             }}
-            className="tutor-bento-grid"
           >
-            {/* Left Mini Card: Features */}
+            {/* Left Card: Features Folder Grid */}
             <div
-              className="hidden sm:flex"
+              className="card-hover tutor-card-left"
               style={{
-                background: "#ffffff",
-                border: "1px solid rgba(17,17,17,0.08)",
-                borderRadius: 16,
-                padding: 14,
-                flexDirection: "column",
-                gap: 12,
-                boxShadow: "0 8px 24px rgba(17,17,17,0.05)",
+                flex: "0 0 auto",
+                marginTop: 0,
+                marginLeft: "-39px",
+                animation: "panelSlideUp 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1) 0.3s both",
+                position: "relative",
+                zIndex: 1,
               }}
             >
               <div
                 style={{
-                  padding: "6px 10px",
-                  borderRadius: 8,
-                  border: "1px solid rgba(17,17,17,0.08)",
-                  fontSize: "0.72rem",
-                  color: "#6b6b6b",
+                  background: "#ffffff",
+                  borderRadius: 16,
+                  border: "1px solid #EBEBEB",
+                  boxShadow: "0 17px 35px rgba(0, 0, 0, 0.1)",
+                  overflow: "hidden",
+                  width: 245,
                 }}
               >
-                ✦ Features...
-              </div>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-                {["Smart AI App", "AI Insights", "Lesson Hub", "Live Share"].map((feat) => (
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 8,
+                    padding: "10px 12px",
+                    borderBottom: "1px solid #F0F0F0",
+                  }}
+                >
                   <div
-                    key={feat}
                     style={{
-                      padding: "10px 6px",
-                      borderRadius: 8,
-                      background: "#fafaf9",
-                      border: "1px solid rgba(17,17,17,0.06)",
-                      fontSize: "0.68rem",
-                      fontWeight: 500,
-                      color: "#111111",
-                      textAlign: "center",
+                      width: 20,
+                      height: 20,
+                      borderRadius: 4,
+                      background: "#d9911e",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
                     }}
                   >
-                    {feat}
+                    <svg width="12" height="12" viewBox="0 0 20 20" fill="#ffffff" aria-hidden="true">
+                      <path d="M16.5 3A1.5 1.5 0 0 1 18 4.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 2 15.5v-9A1.5 1.5 0 0 1 3.5 5h7.293l1.56-1.56.11-.1a1.5 1.5 0 0 1 .951-.34z" />
+                    </svg>
                   </div>
-                ))}
-              </div>
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.68rem", color: "#8c8591", paddingTop: 4 }}>
-                <span>Help</span>
-                <span style={{ color: "var(--pl-honey-deep)", fontWeight: 600 }}>Add</span>
+                  <div
+                    style={{
+                      flex: 1,
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 6,
+                      background: "#f8f8f8",
+                      borderRadius: 6,
+                      padding: "4px 8px",
+                    }}
+                  >
+                    <svg width="12" height="12" viewBox="0 0 20 20" fill="#bbbbbb" aria-hidden="true">
+                      <path d="M8.5 2a6.5 6.5 0 0 1 4.935 10.728l4.419 4.419.064.078a.5.5 0 0 1-.693.693l-.079-.064-4.419-4.42A6.5 6.5 0 1 1 8.5 2m0 1a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11" />
+                    </svg>
+                    <span style={{ fontSize: 11, color: "#999999" }}>Features...</span>
+                  </div>
+                </div>
+
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, padding: 14 }}>
+                  {FEATURE_FOLDERS.map((feat) => (
+                    <div
+                      key={feat}
+                      className="folder-item"
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                        gap: 6,
+                        padding: "10px 6px",
+                        borderRadius: 10,
+                        cursor: "pointer",
+                      }}
+                    >
+                      <div
+                        style={{
+                          width: 48,
+                          height: 48,
+                          borderRadius: 10,
+                          background: "#ffffff",
+                          border: "1px solid #ede8e3",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <svg width="28" height="28" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                          <path
+                            d="M7.03516 6.5H16.4238C17.0868 6.5 17.7226 6.76367 18.1914 7.23242L18.9346 7.97461C19.5909 8.63094 20.481 8.99994 21.4092 9H33C34.3807 9 35.5 10.1193 35.5 11.5V14.5C35.5 15.8807 34.3807 17 33 17H7.09961C5.73032 17 4.61565 15.8985 4.59961 14.5293L4.53516 9.0293C4.51894 7.63729 5.64306 6.5 7.03516 6.5Z"
+                            fill="#fdf1d8"
+                          />
+                          <rect x="4" y="13" width="32" height="20" rx="4" fill="#ffc565" stroke="#d9911e" strokeWidth="1.5" />
+                        </svg>
+                      </div>
+                      <span style={{ fontSize: 10.5, fontWeight: 500, color: "#3f3f46", textAlign: "center", lineHeight: 1.25 }}>
+                        {feat}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    padding: "10px 14px",
+                    borderTop: "1px solid #F0F0F0",
+                    fontSize: 11.5,
+                    color: "#8c8591",
+                  }}
+                >
+                  <span>Help</span>
+                  <span style={{ color: "#d9911e", fontWeight: 600 }}>Add</span>
+                </div>
               </div>
             </div>
 
-            {/* Center Card: Animated "Your Journey" 8-Step Checklist */}
+            {/* Center Card: Animated "Your Journey" 8-Step Spinner -> Checkmark -> Reveal */}
             <div
+              className="card-hover tutor-card-center"
+              onMouseEnter={replayJourney}
               style={{
-                background: "#ffffff",
-                border: "1px solid rgba(17,17,17,0.09)",
-                borderRadius: 18,
-                padding: "18px 16px",
-                boxShadow: "0 16px 38px rgba(17,17,17,0.08)",
+                flex: "0 0 auto",
+                marginTop: 90,
+                animation: "panelSlideUp 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1) 0.5s both",
+                position: "relative",
+                zIndex: 2,
               }}
             >
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
-                <strong style={{ fontSize: "0.875rem", color: "#111111" }}>Your Journey</strong>
-                <span style={{ fontSize: "0.72rem", color: "var(--pl-honey-deep)", fontWeight: 600 }}>
-                  {Math.min(checkedCount, JOURNEY_STEPS.length)}/{JOURNEY_STEPS.length}
-                </span>
-              </div>
+              <div
+                style={{
+                  background: "#ffffff",
+                  borderRadius: 16,
+                  border: "1px solid #EBEBEB",
+                  boxShadow: "0 17px 35px rgba(0, 0, 0, 0.1)",
+                  overflow: "hidden",
+                  width: 300,
+                }}
+              >
+                <div
+                  style={{
+                    padding: "16px 18px 10px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                  }}
+                >
+                  <span style={{ fontSize: 15, fontWeight: 500, color: "#1f1f1f" }}>Your Journey</span>
+                  <div style={{ width: 22, height: 22, display: "flex", alignItems: "center", justifyContent: "center", color: "#bbbbbb" }}>
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path d="M14.128 7.165a.502.502 0 0 1 .744.67l-4.5 5-.078.07a.5.5 0 0 1-.666-.07l-4.5-5-.06-.082a.501.501 0 0 1 .729-.656l.075.068L10 11.752z" />
+                    </svg>
+                  </div>
+                </div>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                {JOURNEY_STEPS.map((step, idx) => {
-                  const isDone = idx < checkedCount;
-                  return (
+                <div style={{ padding: "8px 18px 22px" }}>
+                  {JOURNEY_STEPS.map((label, l) => {
+                    const isSpinning = activeStep === l;
+                    const isDone = activeStep > l;
+                    return (
+                      <div
+                        key={label}
+                        className="progress-check-item"
+                        style={{
+                          gap: 14,
+                          marginBottom: l === JOURNEY_STEPS.length - 1 ? 0 : 14,
+                        }}
+                      >
+                        {isSpinning ? (
+                          <div className="journey-spinner" />
+                        ) : isDone ? (
+                          <div
+                            className="journey-num-pop"
+                            style={{
+                              width: 26,
+                              height: 26,
+                              borderRadius: "50%",
+                              background: "#fdf1d8",
+                              border: "1.5px solid #ede8e3",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              flexShrink: 0,
+                            }}
+                          >
+                            <svg width="13" height="13" viewBox="0 0 20 20" aria-hidden="true">
+                              <path
+                                fill="#b8740f"
+                                d="M15.188 5.11a.5.5 0 0 1 .752.626l-.056.084-7.5 9a.5.5 0 0 1-.738.033l-3.5-3.5-.064-.078a.501.501 0 0 1 .693-.693l.078.064 3.113 3.113 7.15-8.58z"
+                              />
+                            </svg>
+                          </div>
+                        ) : (
+                          <div
+                            style={{
+                              width: 26,
+                              height: 26,
+                              borderRadius: "50%",
+                              background: "#f0f0f0",
+                              border: "1.5px solid #e0e0e0",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              flexShrink: 0,
+                            }}
+                          >
+                            <span style={{ fontFamily: "ui-monospace, monospace", fontSize: 10, fontWeight: 600, color: "#bbbbbb" }}>
+                              0{l + 1}
+                            </span>
+                          </div>
+                        )}
+
+                        {isDone ? (
+                          <span
+                            key={`revealed-${l}`}
+                            className="journey-text-reveal"
+                            style={{ fontSize: 13.5, color: "#333333", fontWeight: 400 }}
+                          >
+                            {label}
+                          </span>
+                        ) : (
+                          <span style={{ fontSize: 13.5, color: isSpinning ? "#cccccc" : "#dddddd" }}>
+                            {isSpinning ? label : "•••"}
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Right Card: Activity Feed */}
+            <div
+              className="card-hover tutor-card-right"
+              style={{
+                flex: "0 0 auto",
+                marginTop: 46,
+                marginRight: "-53px",
+                animation: "panelSlideUp 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1) 0.7s both",
+                position: "relative",
+                zIndex: 1,
+              }}
+            >
+              <div
+                style={{
+                  background: "#ffffff",
+                  borderRadius: 16,
+                  border: "1px solid #EBEBEB",
+                  boxShadow: "0 17px 35px rgba(0, 0, 0, 0.12)",
+                  overflow: "hidden",
+                  width: 210,
+                }}
+              >
+                <div
+                  style={{
+                    padding: "14px 16px 8px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                  }}
+                >
+                  <span style={{ fontSize: 14, fontWeight: 500, color: "#1f1f1f" }}>Activity</span>
+                  <div style={{ width: 22, height: 22, display: "flex", alignItems: "center", justifyContent: "center", color: "#bbbbbb" }}>
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path d="M14.128 7.165a.502.502 0 0 1 .744.67l-4.5 5-.078.07a.5.5 0 0 1-.666-.07l-4.5-5-.06-.082a.501.501 0 0 1 .729-.656l.075.068L10 11.752z" />
+                    </svg>
+                  </div>
+                </div>
+
+                <div style={{ padding: "8px 12px 16px" }}>
+                  {ACTIVITY_ITEMS.map(({ name, Icon }) => (
                     <div
-                      key={step.n}
+                      key={name}
+                      className="context-item"
                       style={{
                         display: "flex",
                         alignItems: "center",
-                        gap: 10,
-                        padding: "5px 6px",
+                        gap: 12,
+                        padding: "8px 8px",
                         borderRadius: 8,
-                        background: isDone ? "rgba(22, 163, 74, 0.05)" : "transparent",
-                        transition: "background 0.3s ease",
+                        marginBottom: 2,
                       }}
                     >
-                      <span
+                      <div
                         style={{
-                          width: 22,
-                          height: 22,
-                          borderRadius: "50%",
-                          background: isDone ? "#16a34a" : "#f4f4f3",
-                          color: isDone ? "#ffffff" : "#6b6b6b",
-                          fontSize: "0.65rem",
-                          fontWeight: 700,
-                          display: "grid",
-                          placeItems: "center",
+                          width: 28,
+                          height: 28,
+                          borderRadius: 8,
+                          background: "#fdf1d8",
+                          border: "1px solid #ede8e3",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
                           flexShrink: 0,
-                          transition: "all 0.3s ease",
                         }}
                       >
-                        {isDone ? "✓" : step.n}
-                      </span>
-                      <span
-                        style={{
-                          fontSize: "0.76rem",
-                          fontWeight: isDone ? 500 : 400,
-                          color: isDone ? "#111111" : "#6b6b6b",
-                          transition: "color 0.3s ease",
-                        }}
-                      >
-                        {step.label}
-                      </span>
+                        <Icon size={14} color="#d9911e" />
+                      </div>
+                      <span style={{ fontSize: 12.5, color: "#555555", flex: 1 }}>{name}</span>
                     </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Right Mini Card: Activity */}
-            <div
-              className="hidden sm:flex"
-              style={{
-                background: "#ffffff",
-                border: "1px solid rgba(17,17,17,0.08)",
-                borderRadius: 16,
-                padding: 14,
-                flexDirection: "column",
-                gap: 10,
-                boxShadow: "0 8px 24px rgba(17,17,17,0.05)",
-              }}
-            >
-              <strong style={{ fontSize: "0.8rem", color: "#111111" }}>Activity</strong>
-              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                {ACTIVITY_ITEMS.map((act) => (
-                  <div key={act.label} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.72rem", color: "#3f3f46" }}>
-                    <span
-                      style={{
-                        width: 22,
-                        height: 22,
-                        borderRadius: 6,
-                        background: "var(--pl-honey-soft)",
-                        color: "var(--pl-honey-deep)",
-                        display: "grid",
-                        placeItems: "center",
-                        fontSize: "0.68rem",
-                        fontWeight: 700,
-                        flexShrink: 0,
-                      }}
-                    >
-                      {act.icon}
-                    </span>
-                    <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{act.label}</span>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
           </div>
-
-          <style>{`
-            @media (max-width: 639px) {
-              .tutor-bento-grid {
-                grid-template-columns: 1fr !important;
-              }
-            }
-          `}</style>
         </div>
       </div>
     </div>

@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import TestimonialSection from "@/components/TestimonialSection";
-import { Star, ShieldCheck, Users, MessageSquareHeart, TrendingUp, CheckCircle2, Sparkles } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { Star, MessageSquareHeart, CheckCircle2, Check } from "lucide-react";
 
 type ReviewerRole = "Student" | "Parent" | "Tutor";
 
@@ -141,31 +140,15 @@ const INITIAL_REVIEWS: CommunityReview[] = [
   },
 ];
 
-const WHY_REVIEW_PILLARS = [
-  {
-    n: "01",
-    icon: Users,
-    title: "Guides Parents & Students",
-    body: "Choosing a 1-on-1 tutor is a personal decision. Your review shares real outcomes—like board exam readiness, concept clarity, and patience—so families can book a demo with confidence.",
-  },
-  {
-    n: "02",
-    icon: Sparkles,
-    title: "Recognizes Great Tutors",
-    body: "Dedicated teachers put immense effort into every lesson. Positive, specific feedback celebrates their work and helps standout educators reach more eager learners.",
-  },
-  {
-    n: "03",
-    icon: TrendingUp,
-    title: "Sharpens Counselor Matching",
-    body: "Our academic counselors read feedback closely to refine how we pair students with tutors—and to step in fast with a replacement whenever a match isn't clicking.",
-  },
-  {
-    n: "04",
-    icon: ShieldCheck,
-    title: "Builds Honest Transparency",
-    body: "Unfiltered stories from verified students, parents, and tutors keep both teaching quality and platform support accountable, creating a community built on trust.",
-  },
+const WHY_REVIEW_ITEMS = [
+  "Guides parents & students toward the right 1-on-1 tutor",
+  "Shares real outcomes like board exam readiness and concept clarity",
+  "Helps families book a free demo with confidence",
+  "Recognizes dedicated teachers for every lesson they deliver",
+  "Helps standout educators reach more eager learners",
+  "Sharpens counselor matching based on honest student feedback",
+  "Enables fast tutor replacements whenever a match isn't clicking",
+  "Builds community transparency with verified student, parent & tutor stories",
 ];
 
 const HELPFUL_PROMPTS = [
@@ -184,13 +167,6 @@ const HELPFUL_PROMPTS = [
     title: "Confidence & Results",
     desc: "Tell others what changed after joining—better grades, stronger fundamentals, or more confidence in class.",
   },
-];
-
-const TRUST_STATS = [
-  { value: "4.6 / 5", label: "Google Rating" },
-  { value: "1-on-1", label: "Live Personalized Classes" },
-  { value: "100+", label: "Subjects & Skills" },
-  { value: "Verified", label: "Students, Parents & Tutors" },
 ];
 
 function GoogleBadgeIcon() {
@@ -244,6 +220,44 @@ export default function ReviewsClient() {
   const [stars, setStars] = useState(5);
   const [quote, setQuote] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const tipsSectionRef = useRef<HTMLDivElement>(null);
+  const [tipsProgress, setTipsProgress] = useState(0);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setTipsProgress(1);
+      return;
+    }
+
+    let raf = 0;
+    const updateProgress = () => {
+      raf = 0;
+      const el = tipsSectionRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // Starts staggered when entering bottom (vh * 0.95) and aligns cleanly by vh * 0.35
+      const raw = (vh * 0.95 - rect.top) / (vh * 0.6);
+      const clamped = Math.max(0, Math.min(1, raw));
+      setTipsProgress(clamped);
+    };
+
+    updateProgress();
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(updateProgress);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   const filteredReviews =
     roleFilter === "All" ? reviews : reviews.filter((r) => r.role === roleFilter);
@@ -347,159 +361,178 @@ export default function ReviewsClient() {
             Review us on Google →
           </a>
         </div>
-
-        {/* Stats Bar */}
-        <div
-          className="w-full grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-2 sm:mt-4 p-4 sm:p-6 md:p-7"
-          style={{
-            background: "var(--pl-mist)",
-            borderRadius: "20px",
-            border: "1px solid var(--pl-line)",
-          }}
-        >
-          {TRUST_STATS.map((stat) => (
-            <div key={stat.label} className="flex flex-col items-center gap-1 text-center">
-              <span
-                className="font-season-mix"
-                style={{ fontSize: "clamp(20px, 2.6vw, 30px)", color: "var(--pl-ink)" }}
-              >
-                {stat.value}
-              </span>
-              <span
-                className="font-matter text-[11px] sm:text-xs uppercase tracking-wider leading-snug"
-                style={{ color: "var(--pl-ink-faint)" }}
-              >
-                {stat.label}
-              </span>
-            </div>
-          ))}
-        </div>
       </section>
 
-      {/* 2. Why Leave a Review? */}
-      <section className="flex flex-col gap-6 sm:gap-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
-          <div className="flex flex-col gap-2 max-w-2xl">
-            <span
-              className="font-matter text-xs font-semibold uppercase tracking-[0.18em]"
-              style={{ color: "var(--pl-honey-deep)" }}
-            >
-              Why Your Voice Counts
-            </span>
-            <h2
-              className="font-season-mix tracking-tight"
-              style={{ fontSize: "clamp(24px, 3.6vw, 42px)", color: "var(--pl-ink)", lineHeight: 1.12 }}
-            >
-              Why review on HomeGuru?
-            </h2>
-          </div>
-          <p
-            className="font-matter text-sm md:text-base max-w-md"
-            style={{ color: "var(--pl-ink-soft)" }}
-          >
-            Just like trusted review platforms, every rating and story creates an accountability
-            loop that makes 1-on-1 learning better for everyone.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-          {WHY_REVIEW_PILLARS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.n}
-                className="flex flex-col gap-4 p-5 sm:p-6 md:p-8"
-                style={{
-                  background: "#ffffff",
-                  border: "1px solid var(--pl-line)",
-                  borderRadius: "20px",
-                }}
-              >
-                <div className="flex items-center justify-between">
-                  <div
-                    className="w-10 h-10 rounded-full flex items-center justify-center"
-                    style={{
-                      background: "var(--pl-honey-soft)",
-                      color: "var(--pl-honey-deep)",
-                    }}
-                  >
-                    <Icon size={18} />
-                  </div>
-                  <span
-                    className="font-matter text-xs font-semibold tracking-widest"
-                    style={{ color: "var(--pl-ink-faint)" }}
-                  >
-                    {item.n}
-                  </span>
-                </div>
-                <div className="flex flex-col gap-2">
-                  <h3
-                    className="font-season-mix text-xl md:text-2xl"
-                    style={{ color: "var(--pl-ink)" }}
-                  >
-                    {item.title}
-                  </h3>
-                  <p
-                    className="font-matter text-sm md:text-base leading-relaxed"
-                    style={{ color: "var(--pl-ink-soft)" }}
-                  >
-                    {item.body}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* 3. What Makes a Helpful Review? */}
+      {/* 2. Why Leave a Review? — matching reference screenshot */}
+      <section className="flex flex-col gap-10 sm:gap-14">
         <div
-          className="p-5 sm:p-6 md:p-8 flex flex-col gap-5 sm:gap-6"
+          className="w-full rounded-[20px] px-5 sm:px-8 md:px-12 py-10 sm:py-14 md:py-16"
           style={{
-            background: "var(--pl-mist)",
-            border: "1px solid var(--pl-line)",
-            borderRadius: "20px",
+            background: "#f3f3f2",
+            boxSizing: "border-box",
           }}
         >
-          <div className="flex flex-col gap-1">
-            <h3 className="font-season-mix text-lg sm:text-xl md:text-2xl" style={{ color: "var(--pl-ink)" }}>
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] items-center gap-6 lg:gap-0">
+            {/* Left Heading + Horizontal Connector Line & Dot */}
+            <div className="flex items-end gap-4 min-w-0">
+              <h2
+                className="font-season-mix"
+                style={{
+                  margin: 0,
+                  fontSize: "clamp(2rem, 3.6vw, 3rem)",
+                  lineHeight: 1.06,
+                  letterSpacing: "-0.03em",
+                  color: "#1c1917",
+                  fontWeight: 400,
+                }}
+              >
+                Why review
+                <br />
+                on HomeGuru?
+              </h2>
+              <div
+                aria-hidden="true"
+                className="hidden lg:flex items-center flex-1 mb-2.5 min-w-[32px]"
+              >
+                <div style={{ flex: 1, height: "1px", background: "#1c1917" }} />
+                <div
+                  style={{
+                    width: "8px",
+                    height: "8px",
+                    borderRadius: "999px",
+                    background: "#1c1917",
+                    marginRight: "-4px",
+                    position: "relative",
+                    zIndex: 2,
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Right White Checklist Card */}
+            <div
+              className="min-w-0 w-full"
+              style={{
+                background: "#ffffff",
+                borderRadius: "10px",
+                padding: "clamp(14px, 2.5vw, 24px) clamp(18px, 3vw, 30px)",
+                boxShadow: "0 2px 16px rgba(17, 17, 17, 0.03)",
+              }}
+            >
+              <ul className="m-0 p-0 list-none flex flex-col">
+                {WHY_REVIEW_ITEMS.map((item, idx) => (
+                  <li
+                    key={item}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "14px",
+                      padding: "13px 2px",
+                      borderBottom:
+                        idx === WHY_REVIEW_ITEMS.length - 1
+                          ? "none"
+                          : "1px solid #d4d4d2",
+                    }}
+                  >
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        width: "22px",
+                        height: "22px",
+                        borderRadius: "999px",
+                        border: "1.25px solid #3f3f46",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        flexShrink: 0,
+                        color: "#1c1917",
+                      }}
+                    >
+                      <Check size={12} strokeWidth={2} />
+                    </span>
+                    <span
+                      className="font-matter"
+                      style={{
+                        fontSize: "0.9375rem",
+                        color: "#27272a",
+                        lineHeight: 1.45,
+                      }}
+                    >
+                      {item}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* 3. What Makes a Helpful Review? — staggered up/down boxes that align on scroll */}
+        <div ref={tipsSectionRef} className="pt-4 sm:pt-6 pb-8 sm:pb-12 flex flex-col gap-8 sm:gap-10">
+          <div className="flex flex-col gap-2">
+            <h3
+              className="font-season-mix tracking-tight"
+              style={{
+                fontSize: "clamp(26px, 3.6vw, 42px)",
+                color: "var(--pl-ink)",
+                lineHeight: 1.12,
+                margin: 0,
+              }}
+            >
               What makes a review genuinely helpful?
             </h3>
-            <p className="font-matter text-xs sm:text-sm" style={{ color: "var(--pl-ink-soft)" }}>
+            <p className="font-matter text-sm sm:text-base m-0" style={{ color: "var(--pl-ink-soft)" }}>
               Instead of a one-line comment, a few specific details help future families the most:
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {HELPFUL_PROMPTS.map((p) => (
-              <div
-                key={p.step}
-                className="p-4 sm:p-5 flex flex-col gap-2"
-                style={{
-                  background: "#ffffff",
-                  borderRadius: "16px",
-                  border: "1px solid var(--pl-line)",
-                }}
-              >
-                <span
-                  className="font-matter text-xs font-bold uppercase tracking-wider"
-                  style={{ color: "var(--pl-honey-deep)" }}
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+            {HELPFUL_PROMPTS.map((p, idx) => {
+              // Alternate up/down offsets (-34px, +48px, -34px) that converge to 0px as you scroll down
+              const initialOffset = idx % 2 === 0 ? -34 : 48;
+              const yOffset = initialOffset * (1 - tipsProgress);
+              return (
+                <div
+                  key={p.step}
+                  className="group p-6 sm:p-7 flex flex-col gap-5"
+                  style={{
+                    background: "#f3f3f2",
+                    borderRadius: "8px",
+                    minHeight: "230px",
+                    transform: `translate3d(0, ${yOffset.toFixed(1)}px, 0)`,
+                    transition: "transform 0.08s linear, background-color 0.25s ease",
+                    willChange: "transform",
+                  }}
                 >
-                  Tip 0{p.step}
-                </span>
-                <h4 className="font-season-mix text-lg" style={{ color: "var(--pl-ink)" }}>
-                  {p.title}
-                </h4>
-                <p className="font-matter text-sm leading-relaxed" style={{ color: "var(--pl-ink-soft)" }}>
-                  {p.desc}
-                </p>
-              </div>
-            ))}
+                  <div
+                    className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105"
+                    style={{
+                      background: "#1c1917",
+                      color: "#ffffff",
+                    }}
+                  >
+                    <Check size={16} strokeWidth={2.5} />
+                  </div>
+
+                  <div className="flex flex-col gap-2.5">
+                    <h4
+                      className="font-season-mix text-xl sm:text-[22px] leading-snug m-0"
+                      style={{ color: "#1c1917", fontWeight: 400 }}
+                    >
+                      {p.title}
+                    </h4>
+                    <p
+                      className="font-matter text-sm leading-relaxed m-0"
+                      style={{ color: "#52525b" }}
+                    >
+                      {p.desc}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
-      </section>
-
-      {/* 4. Featured Reviews Carousel */}
-      <section className="flex flex-col gap-2">
-        <TestimonialSection />
       </section>
 
       {/* 5. Filterable All-Reviews Grid */}

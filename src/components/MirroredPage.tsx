@@ -59,6 +59,10 @@ const UNIFIED_THEME_OVERRIDE = `
     color: #111111 !important;
   }
 
+  .hg-mirrored-root .pl-display {
+    font-family: "Season Mix", Georgia, serif !important;
+  }
+
   .hg-mirrored-root p,
   .hg-mirrored-root li,
   .hg-mirrored-root label,

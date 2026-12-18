@@ -19,17 +19,23 @@ function decodeHtmlEntities(str: string): string {
 }
 
 function rewriteMissingLocalAssets(html: string): string {
-  return html.replace(
-    /(src|poster|href)=["'](\/[^"']+\.(?:png|jpe?g|webp|svg|gif|mp4|webm|avif)(?:\?[^"']*)?)["']/gi,
-    (full, attr: string, assetPath: string) => {
-      const cleanPath = assetPath.split("?")[0];
-      const localFile = path.join(process.cwd(), "public", cleanPath.slice(1));
-      if (fs.existsSync(localFile)) {
-        return full;
+  return html
+    .replace(
+      /(src|poster|href)=["'](\/api\/tutor-image\?[^"']+)["']/gi,
+      (_full, attr: string, apiPath: string) =>
+        `${attr}="https://www.homeguruworld.com${apiPath}"`
+    )
+    .replace(
+      /(src|poster|href)=["'](\/[^"']+\.(?:png|jpe?g|webp|svg|gif|mp4|webm|avif)(?:\?[^"']*)?)["']/gi,
+      (full, attr: string, assetPath: string) => {
+        const cleanPath = assetPath.split("?")[0];
+        const localFile = path.join(process.cwd(), "public", cleanPath.slice(1));
+        if (fs.existsSync(localFile)) {
+          return full;
+        }
+        return `${attr}="https://www.homeguruworld.com${assetPath}"`;
       }
-      return `${attr}="https://www.homeguruworld.com${assetPath}"`;
-    }
-  );
+    );
 }
 
 /**

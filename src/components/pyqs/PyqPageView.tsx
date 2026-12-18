@@ -1,17 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  BookOpen,
-  Calendar,
-  CheckCircle2,
+  Check,
+  ChevronDown,
   ChevronRight,
-  FileText,
-  GraduationCap,
-  Layers,
-  Sparkles,
+  Home,
+  Link2,
+  Share2,
   ThumbsDown,
   ThumbsUp,
 } from "lucide-react";
@@ -25,64 +23,83 @@ interface PyqPageViewProps {
   profile: ExamPyqProfile;
 }
 
-const QUICK_JUMP_LINKS = [
-  { label: "Exam Info", href: "#exam-highlights" },
-  { label: "10-Year Papers", href: "#solved-papers" },
-  { label: "Benefits", href: "#benefits" },
-  { label: "Syllabus & Weightage", href: "#syllabus-weightage" },
-  { label: "Practice", href: "/practice" },
-  { label: "Flashcards", href: "/flashcards" },
-];
-
-const RELATED_RESOURCES = [
-  {
-    title: "1-on-1 Coaching",
-    subtitle: "Live PYQ doubt solving",
-    href: "/free-demo",
-    icon: GraduationCap,
-  },
-  {
-    title: "Practice Path",
-    subtitle: "Adaptive topic drills",
-    href: "/practice",
-    icon: Sparkles,
-  },
-  {
-    title: "Flashcards",
-    subtitle: "Spaced repetition",
-    href: "/flashcards",
-    icon: Layers,
-  },
-  {
-    title: "Quiz Arena",
-    subtitle: "Timed MCQ practice",
-    href: "/quiz",
-    icon: BookOpen,
-  },
-  {
-    title: "All Exams",
-    subtitle: "80+ exam guides",
-    href: "/exams",
-    icon: FileText,
-  },
+const TOC_ITEMS = [
+  { id: "exam-highlights", label: "Exam Overview & Highlights" },
+  { id: "latest-updates", label: "Latest Updates & Notification" },
+  { id: "solved-papers", label: "Last 10 Years Question Papers" },
+  { id: "benefits", label: "Benefits of Solving PYQs" },
+  { id: "syllabus-weightage", label: "Syllabus & Chapter-wise Weightage" },
+  { id: "faqs", label: "Frequently Asked Questions" },
+  { id: "conclusion", label: "Conclusion" },
 ];
 
 export default function PyqPageView({ profile }: PyqPageViewProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>(profile.category);
   const [activeSubjectIdx, setActiveSubjectIdx] = useState<number>(0);
   const [helpfulVote, setHelpfulVote] = useState<"yes" | "no" | null>(null);
+  const [tocOpen, setTocOpen] = useState<boolean>(true);
+  const [activeTocId, setActiveTocId] = useState<string>("exam-highlights");
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [examBrowserOpen, setExamBrowserOpen] = useState<boolean>(false);
 
   const categoryNames = Object.keys(PYQ_CATEGORIES);
   const examsInSelectedCategory = PYQ_CATEGORIES[selectedCategory] || [];
   const siblingExams = PYQ_CATEGORIES[profile.category] || [];
   const activeWeightage = profile.weightage[activeSubjectIdx] || profile.weightage[0];
 
+  useEffect(() => {
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const maxScroll = doc.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+      setScrollProgress(pct);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const ids = TOC_ITEMS.map((item) => item.id);
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (elements.length === 0 || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((e) => e.isIntersecting);
+        if (visible?.target?.id) {
+          setActiveTocId(visible.target.id);
+        }
+      },
+      { rootMargin: "-110px 0px -60% 0px", threshold: 0.05 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [profile.slug]);
+
+  const handleCopyAnchor = (id?: string) => {
+    if (typeof window === "undefined") return;
+    const url = id
+      ? `${window.location.origin}${window.location.pathname}#${id}`
+      : window.location.href;
+    navigator.clipboard?.writeText(url).catch(() => {});
+    const key = id || "share";
+    setCopiedKey(key);
+    window.setTimeout(() => setCopiedKey(null), 1800);
+  };
+
   const highlightRows: [string, string][] = [
     ["Name of the Examination", profile.name],
     ["Full Form", profile.fullForm],
     ["Conducting Body", profile.conductingBody],
-    ["Mode", profile.mode],
-    ["Subjects", profile.subjects],
+    ["Mode of Exam", profile.mode],
+    ["Subjects Covered", profile.subjects],
     ["Time Limit", profile.timeLimit],
     ["Total Questions", profile.totalQuestions],
     ["Question Pattern", profile.questionPattern],
@@ -92,124 +109,225 @@ export default function PyqPageView({ profile }: PyqPageViewProps) {
     ["Courses / Purpose", profile.coursesOffered],
   ];
 
+  const faqs = [
+    {
+      q: `Where can I practice ${profile.name} last 10 years question papers with solutions?`,
+      a: `You can explore year-wise ${profile.name} previous year question papers directly in the table above on HomeGuru. Each year entry links to interactive practice sets and 1-on-1 tutor walkthroughs.`,
+    },
+    {
+      q: `How many years of ${profile.name} PYQs should I solve before the exam?`,
+      a: `Solving at least the last 8 to 10 years of ${profile.name} papers gives you complete familiarity with recurring question patterns, difficulty trends, and time management under real exam conditions.`,
+    },
+    {
+      q: `Are ${profile.name} chapter-wise weightage trends reliable for preparation?`,
+      a: `Yes. Reviewing chapter-wise weightage helps you prioritize high-yield topics first while ensuring complete coverage of the ${profile.subjects} syllabus.`,
+    },
+    {
+      q: `Can I get a 1-on-1 tutor to review my ${profile.name} mock and PYQ mistakes?`,
+      a: `Yes! You can book a free 1-on-1 demo session on HomeGuru where a verified subject specialist reviews your solved papers, identifies conceptual gaps, and builds a personalized score-improvement plan.`,
+    },
+    {
+      q: `What is the marking scheme for ${profile.name}?`,
+      a: `${profile.name} carries ${profile.totalMarks} total marks (${profile.marksPerQuestion}) with ${profile.negativeMarking}.`,
+    },
+  ];
+
+  const activeTocIndex = Math.max(
+    0,
+    TOC_ITEMS.findIndex((item) => item.id === activeTocId)
+  );
+
+  const featuredPaper = profile.papers[0];
+
   return (
     <main
       className="pl flex-1"
       style={{
-        background: "var(--pl-paper)",
+        background: "var(--pl-paper, #ffffff)",
+        color: "var(--pl-ink, #231c26)",
         minHeight: "100vh",
       }}
     >
-      {/* Top Breadcrumb + Header */}
-      <section
+      {/* Reading Progress Bar */}
+      <div
+        role="progressbar"
+        aria-label="Reading progress"
+        aria-valuenow={Math.round(scrollProgress)}
+        aria-valuemin={0}
+        aria-valuemax={100}
         style={{
-          paddingTop: "clamp(92px, 10vw, 124px)",
-          paddingBottom: "clamp(24px, 3vw, 36px)",
-          borderBottom: "1px solid var(--pl-line)",
-          background: "var(--pl-paper)",
+          position: "fixed",
+          top: "61px",
+          left: 0,
+          right: 0,
+          height: "3px",
+          background: "rgba(217, 145, 30, 0.14)",
+          zIndex: 9999,
+          pointerEvents: "none",
         }}
       >
-        <div className="pl-container flex flex-col gap-5">
-          {/* Breadcrumb */}
+        <div
+          style={{
+            height: "100%",
+            width: `${scrollProgress}%`,
+            background: "var(--pl-honey-deep, #d9911e)",
+            transition: "width 0.1s linear",
+          }}
+        />
+      </div>
+
+      {/* Hero / Header Banner */}
+      <section
+        style={{
+          paddingTop: "clamp(88px, 9vw, 114px)",
+          paddingBottom: "clamp(24px, 3.5vw, 36px)",
+          background:
+            "linear-gradient(135deg, #fdf1d8 0%, #f4f3f1 55%, #ffffff 100%)",
+          borderBottom: "1px solid var(--pl-line, #e4e1dd)",
+        }}
+      >
+        <div className="max-w-[1140px] mx-auto px-4 sm:px-6 flex flex-col gap-4">
+          {/* Breadcrumbs */}
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-1.5 text-xs"
-            style={{ color: "var(--pl-ink-faint)" }}
+            className="flex flex-wrap items-center gap-1.5 text-xs font-medium"
+            style={{ color: "var(--pl-ink-soft, #5d5562)" }}
           >
-            <Link href="/" style={{ color: "var(--pl-ink-faint)", textDecoration: "none" }}>
-              Home
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1 transition-colors"
+              style={{ color: "var(--pl-ink-soft, #5d5562)", textDecoration: "none" }}
+            >
+              <Home size={13} aria-hidden="true" />
+              <span>Home</span>
             </Link>
-            <ChevronRight size={12} aria-hidden="true" />
-            <Link href="/pyqs" style={{ color: "var(--pl-ink-faint)", textDecoration: "none" }}>
-              Previous Year Question Paper
+            <ChevronRight size={13} aria-hidden="true" />
+            <Link
+              href="/pyqs"
+              className="transition-colors"
+              style={{ color: "var(--pl-ink-soft, #5d5562)", textDecoration: "none" }}
+            >
+              PYQs
             </Link>
-            <ChevronRight size={12} aria-hidden="true" />
-            <span style={{ color: "var(--pl-ink)", fontWeight: 500 }}>
-              {profile.name} Last 10 Years Question Papers
+            <ChevronRight size={13} aria-hidden="true" />
+            <span className="uppercase tracking-wide text-[11px]">{profile.category}</span>
+            <ChevronRight size={13} aria-hidden="true" />
+            <span style={{ color: "var(--pl-ink, #231c26)", fontWeight: 600 }}>
+              {profile.name} Previous Year Question Papers PDF With Solutions
             </span>
           </nav>
 
-          {/* Category & Title */}
-          <div className="flex flex-col gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="pl-chip">
-                <span
-                  aria-hidden="true"
-                  style={{
-                    width: 7,
-                    height: 7,
-                    borderRadius: "999px",
-                    background: "var(--pl-honey-deep)",
-                    display: "inline-block",
-                  }}
-                />
-                {profile.category} · PYQ Archive
-              </span>
-            </div>
-
+          {/* Bold H1 & 1-line Summary */}
+          <div className="flex flex-col gap-2.5 max-w-4xl">
             <h1
-              className="pl-display"
+              className="pl-display m-0 font-normal tracking-tight"
               style={{
-                margin: 0,
-                fontSize: "clamp(1.85rem, 4vw, 3.1rem)",
-                lineHeight: 1.08,
+                color: "var(--pl-ink, #231c26)",
+                fontSize: "clamp(1.75rem, 3.4vw, 2.65rem)",
+                lineHeight: 1.15,
               }}
             >
-              {profile.name} Last 10 Years Question Papers
+              {profile.name} Previous Year Question Papers PDF with Solutions (Last 10 Years)
             </h1>
-          </div>
-
-          {/* Quick Jump Sub-Navigation Strip (matches video sub-nav) */}
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            <Link
-              href="/free-demo"
-              className="pl-btn pl-btn-honey"
-              style={{ padding: "8px 16px", fontSize: "0.8125rem" }}
+            <p
+              className="m-0 text-sm sm:text-[15px] leading-relaxed"
+              style={{ color: "var(--pl-ink-soft, #5d5562)" }}
             >
-              Book Online Demo
-            </Link>
-            {QUICK_JUMP_LINKS.map((item) =>
-              item.href.startsWith("#") ? (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="pl-btn pl-btn-ghost"
-                  style={{ padding: "8px 14px", fontSize: "0.8125rem" }}
-                >
-                  {item.label}
-                </a>
-              ) : (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="pl-btn pl-btn-ghost"
-                  style={{ padding: "8px 14px", fontSize: "0.8125rem" }}
-                >
-                  {item.label}
-                </Link>
-              )
-            )}
+              {profile.introLead}
+            </p>
           </div>
 
-          {/* All Exams Switcher Bar */}
-          <div
-            className="p-4 rounded-2xl"
-            style={{
-              background: "var(--pl-mist)",
-              border: "1px solid var(--pl-line)",
-            }}
-          >
-            <div className="flex flex-col gap-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="pl-kicker" style={{ fontSize: "0.6875rem" }}>
-                  Browse PYQs by Exam Category
-                </span>
-                <span className="text-xs" style={{ color: "var(--pl-ink-soft)" }}>
-                  Select any exam to view its 10-year papers &amp; chapter weightage
+          {/* Author & Action Row */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-2.5">
+                <div
+                  aria-hidden="true"
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold"
+                  style={{
+                    background: "var(--pl-ink, #231c26)",
+                    color: "var(--pl-paper, #ffffff)",
+                  }}
+                >
+                  HG
+                </div>
+                <span
+                  className="text-xs sm:text-sm font-medium"
+                  style={{ color: "var(--pl-ink-soft, #5d5562)" }}
+                >
+                  HomeGuru Academic Team{" "}
+                  <span style={{ color: "var(--pl-ink-faint, #8c8591)" }} className="mx-1">
+                    |
+                  </span>{" "}
+                  Verified {profile.category} Archive
                 </span>
               </div>
 
-              {/* Category Pills */}
+              <Link
+                href="/free-demo"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-colors"
+                style={{
+                  textDecoration: "none",
+                  background: "var(--pl-paper, #ffffff)",
+                  border: "1px solid var(--pl-line, #e4e1dd)",
+                  color: "var(--pl-ink, #231c26)",
+                }}
+              >
+                <span
+                  aria-hidden="true"
+                  className="w-2 h-2 rounded-full inline-block"
+                  style={{ background: "var(--pl-honey-deep, #d9911e)" }}
+                />
+                1-on-1 PYQ Doubt Solving
+              </Link>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setExamBrowserOpen((v) => !v)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer transition-colors"
+                style={{
+                  background: "var(--pl-paper, #ffffff)",
+                  border: "1px solid var(--pl-line, #e4e1dd)",
+                  color: "var(--pl-ink, #231c26)",
+                }}
+              >
+                <span>Switch Exam ({profile.name})</span>
+                <ChevronDown
+                  size={14}
+                  style={{
+                    transform: examBrowserOpen ? "rotate(180deg)" : "rotate(0deg)",
+                    transition: "transform 0.2s ease",
+                  }}
+                />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleCopyAnchor()}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer transition-colors"
+                style={{
+                  background: "var(--pl-paper, #ffffff)",
+                  border: "1px solid var(--pl-line, #e4e1dd)",
+                  color: "var(--pl-ink, #231c26)",
+                }}
+              >
+                {copiedKey === "share" ? <Check size={13} /> : <Share2 size={13} />}
+                <span>{copiedKey === "share" ? "Copied" : "Share"}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Collapsible Exam Switcher Drawer */}
+          {examBrowserOpen && (
+            <div
+              className="mt-2 p-4 rounded-xl shadow-sm flex flex-col gap-3"
+              style={{
+                background: "var(--pl-paper, #ffffff)",
+                border: "1px solid var(--pl-line, #e4e1dd)",
+              }}
+            >
               <div className="flex flex-wrap gap-1.5">
                 {categoryNames.map((cat) => {
                   const active = cat === selectedCategory;
@@ -218,18 +336,17 @@ export default function PyqPageView({ profile }: PyqPageViewProps) {
                       key={cat}
                       type="button"
                       onClick={() => setSelectedCategory(cat)}
+                      className="px-3 py-1 rounded-full text-xs font-semibold cursor-pointer transition-colors"
                       style={{
-                        padding: "6px 12px",
-                        borderRadius: 999,
-                        fontSize: "0.78rem",
-                        fontWeight: active ? 600 : 500,
-                        cursor: "pointer",
+                        background: active
+                          ? "var(--pl-ink, #231c26)"
+                          : "var(--pl-mist, #f4f3f1)",
+                        color: active
+                          ? "var(--pl-paper, #ffffff)"
+                          : "var(--pl-ink-soft, #5d5562)",
                         border: active
-                          ? "1px solid var(--pl-ink)"
-                          : "1px solid var(--pl-line)",
-                        background: active ? "var(--pl-ink)" : "var(--pl-paper)",
-                        color: active ? "var(--pl-paper)" : "var(--pl-ink-soft)",
-                        transition: "all 0.15s ease",
+                          ? "1px solid var(--pl-ink, #231c26)"
+                          : "1px solid var(--pl-line, #e4e1dd)",
                       }}
                     >
                       {cat}
@@ -237,28 +354,24 @@ export default function PyqPageView({ profile }: PyqPageViewProps) {
                   );
                 })}
               </div>
-
-              {/* Exam Links inside Selected Category */}
-              <div className="flex flex-wrap gap-1.5 pt-1">
+              <div className="flex flex-wrap gap-1.5">
                 {examsInSelectedCategory.map((exam) => {
                   const isCurrent = exam === profile.name;
                   return (
                     <Link
                       key={exam}
                       href={`/pyqs/${slugifyExam(exam)}`}
+                      className="px-2.5 py-1 rounded-md text-xs font-medium"
                       style={{
-                        padding: "5px 11px",
-                        borderRadius: 8,
-                        fontSize: "0.78rem",
-                        fontWeight: isCurrent ? 600 : 500,
                         textDecoration: "none",
-                        border: isCurrent
-                          ? "1px solid var(--pl-honey-deep)"
-                          : "1px solid var(--pl-line)",
                         background: isCurrent
-                          ? "var(--pl-honey-soft)"
-                          : "var(--pl-paper)",
-                        color: "var(--pl-ink)",
+                          ? "var(--pl-honey-soft, #fdf1d8)"
+                          : "var(--pl-paper, #ffffff)",
+                        color: "var(--pl-ink, #231c26)",
+                        border: isCurrent
+                          ? "1px solid var(--pl-honey-deep, #d9911e)"
+                          : "1px solid var(--pl-line, #e4e1dd)",
+                        fontWeight: isCurrent ? 700 : 500,
                       }}
                     >
                       {exam}
@@ -267,244 +380,177 @@ export default function PyqPageView({ profile }: PyqPageViewProps) {
                 })}
               </div>
             </div>
-          </div>
+          )}
         </div>
       </section>
 
-      {/* Main 2-Column Content */}
-      <section className="pl-container" style={{ paddingBlock: "clamp(28px, 4vw, 48px)" }}>
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_310px] gap-8 items-start">
-          {/* LEFT MAIN COLUMN */}
-          <div className="flex flex-col gap-8 min-w-0">
-            {/* 1. Hero Promo Banner */}
+      {/* Main Two-Column Content */}
+      <section className="max-w-[1140px] mx-auto px-4 sm:px-6 py-8">
+        <div className="flex flex-col lg:flex-row gap-6 lg:gap-7 items-start">
+          {/* LEFT MAIN ARTICLE COLUMN */}
+          <div className="flex-1 min-w-0 flex flex-col gap-8">
+            {/* 1. Featured 16:9 Thumbnail Banner */}
             <div
-              className="rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5"
+              className="rounded-xl overflow-hidden p-6 sm:p-8 flex flex-col justify-between gap-5"
               style={{
-                background: "var(--pl-ink)",
-                color: "var(--pl-paper)",
-                border: "1px solid var(--pl-ink)",
+                background:
+                  "linear-gradient(135deg, #fdf1d8 0%, #f4f3f1 60%, #ffffff 100%)",
+                color: "var(--pl-ink, #231c26)",
+                border: "1px solid var(--pl-line, #e4e1dd)",
               }}
             >
-              <div className="flex flex-col gap-2 max-w-xl">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span
-                  className="pl-kicker"
-                  style={{ color: "var(--pl-honey)", fontSize: "0.7rem" }}
-                >
-                  HomeGuru 1-on-1 Exam Mastery
-                </span>
-                <h2
-                  className="pl-display"
+                  className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold"
                   style={{
-                    margin: 0,
-                    color: "var(--pl-paper)",
-                    fontSize: "clamp(1.35rem, 2.5vw, 1.85rem)",
+                    background: "var(--pl-paper, #ffffff)",
+                    color: "var(--pl-honey-deep, #d9911e)",
+                    border: "1px solid var(--pl-line, #e4e1dd)",
                   }}
                 >
-                  {profile.name} PYQ Mastery &amp; Guided Test Series
+                  {profile.category} · Solved PYQ Archive
+                </span>
+                <span
+                  className="text-xs font-medium"
+                  style={{ color: "var(--pl-ink-soft, #5d5562)" }}
+                >
+                  {profile.conductingBody}
+                </span>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <h2
+                  className="pl-display m-0 font-normal tracking-tight"
+                  style={{
+                    color: "var(--pl-ink, #231c26)",
+                    fontSize: "clamp(1.4rem, 2.7vw, 2.1rem)",
+                    lineHeight: 1.18,
+                  }}
+                >
+                  {profile.name} Previous Year Question Papers{" "}
+                  <span style={{ color: "var(--pl-honey-deep, #d9911e)" }}>With Solutions</span>
                 </h2>
                 <p
-                  className="m-0 text-sm"
-                  style={{ color: "rgba(255,255,255,0.78)", lineHeight: 1.6 }}
+                  className="m-0 text-xs sm:text-sm max-w-2xl"
+                  style={{ color: "var(--pl-ink-soft, #5d5562)" }}
                 >
-                  Solve the last 10 years of {profile.name} papers with a dedicated 1-on-1 mentor
-                  who reviews every mistake and builds your speed.
+                  {profile.totalQuestions} · {profile.totalMarks} · {profile.timeLimit} ·{" "}
+                  {profile.mode}
                 </p>
               </div>
-              <Link
-                href="/free-demo"
-                className="pl-btn pl-btn-honey shrink-0"
-                style={{ justifyContent: "center" }}
-              >
-                Book Free Demo
-                <ArrowRight size={15} />
-              </Link>
-            </div>
 
-            {/* 2. Latest Updates Card */}
-            <div
-              className="pl-card p-5 sm:p-6 flex flex-col gap-3"
-              style={{ background: "var(--pl-mist)" }}
-            >
-              <div className="flex items-center gap-2">
-                <Calendar size={16} style={{ color: "var(--pl-honey-deep)" }} />
-                <h3
-                  className="m-0 text-base font-semibold"
-                  style={{ color: "var(--pl-ink)" }}
-                >
-                  Latest Updates
-                </h3>
-              </div>
-              <ul className="m-0 p-0 list-none flex flex-col gap-2.5">
-                {profile.latestUpdates.map((item) => (
-                  <li key={item.label} className="text-sm leading-relaxed">
-                    <Link
-                      href={item.href}
-                      style={{
-                        color: "var(--pl-ink)",
-                        fontWeight: 600,
-                        textDecoration: "underline",
-                        textDecorationColor: "var(--pl-honey-deep)",
-                        textUnderlineOffset: "3px",
-                      }}
-                    >
-                      {item.label}:
-                    </Link>{" "}
-                    <span style={{ color: "var(--pl-ink-soft)" }}>{item.detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* 3. Main Intro Section */}
-            <article className="flex flex-col gap-4">
-              <h2
-                className="pl-display"
-                style={{
-                  margin: 0,
-                  fontSize: "clamp(1.45rem, 2.6vw, 2rem)",
-                }}
-              >
-                {profile.name} Last 10 Years Question Papers With Solutions PDF Download
-              </h2>
-              <p className="pl-body m-0 text-[0.975rem]">{profile.introLead}</p>
-              <p className="pl-body m-0 text-[0.975rem]">{profile.introDetail}</p>
-
-              {/* Callout Strip */}
-              <div
-                className="rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                style={{
-                  background: "var(--pl-honey-soft)",
-                  border: "1px solid rgba(217, 145, 30, 0.35)",
-                }}
-              >
-                <p className="m-0 text-sm font-medium" style={{ color: "var(--pl-ink)" }}>
-                  <span style={{ color: "var(--pl-honey-deep)", fontWeight: 700 }}>
-                    Don&apos;t Miss Out:
-                  </span>{" "}
-                  {profile.calloutText}
-                </p>
+              <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/free-demo"
-                  className="pl-btn-link shrink-0"
-                  style={{ fontSize: "0.85rem" }}
+                  className="pl-btn pl-btn-honey"
+                  style={{ textDecoration: "none" }}
                 >
-                  Get Free Plan →
+                  <span>Book Free 1-on-1 PYQ Demo</span>
+                  <ArrowRight size={15} />
                 </Link>
-              </div>
-            </article>
-
-            {/* 4. Related Courses & Study Tools */}
-            <div className="flex flex-col gap-3">
-              <h3
-                className="m-0 text-base font-semibold"
-                style={{ color: "var(--pl-ink)" }}
-              >
-                Related Courses &amp; Practice Tools
-              </h3>
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-                {RELATED_RESOURCES.map((res) => {
-                  const Icon = res.icon;
-                  return (
-                    <Link
-                      key={res.title}
-                      href={res.href}
-                      className="pl-card p-3.5 flex flex-col items-start gap-2 text-left"
-                      style={{ textDecoration: "none" }}
-                    >
-                      <div
-                        className="w-9 h-9 rounded-lg flex items-center justify-center"
-                        style={{
-                          background: "var(--pl-honey-soft)",
-                          color: "var(--pl-honey-deep)",
-                        }}
-                      >
-                        <Icon size={18} />
-                      </div>
-                      <div>
-                        <div
-                          className="text-sm font-semibold"
-                          style={{ color: "var(--pl-ink)" }}
-                        >
-                          {res.title}
-                        </div>
-                        <div
-                          className="text-xs"
-                          style={{ color: "var(--pl-ink-faint)" }}
-                        >
-                          {res.subtitle}
-                        </div>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* 5. Book Your Free Demo Session Banner */}
-            <div
-              className="pl-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-              style={{ background: "var(--pl-mist)" }}
-            >
-              <div className="flex flex-col gap-1">
-                <span className="pl-kicker" style={{ fontSize: "0.68rem" }}>
-                  1-on-1 Live Guidance
-                </span>
-                <h3
-                  className="m-0 text-lg font-semibold"
-                  style={{ color: "var(--pl-ink)" }}
+                <a
+                  href="#solved-papers"
+                  className="pl-btn pl-btn-ghost"
+                  style={{ textDecoration: "none" }}
                 >
-                  Book Your Free {profile.name} Demo Session
-                </h3>
-                <p className="m-0 text-sm" style={{ color: "var(--pl-ink-soft)" }}>
-                  Get a personalized PYQ error analysis and score-improvement plan from an
-                  expert tutor.
-                </p>
+                  View 10-Year Papers
+                </a>
               </div>
-              <Link href="/free-demo" className="pl-btn shrink-0">
-                Book free session
-                <ArrowRight size={15} />
-              </Link>
             </div>
 
-            {/* 6. Key Highlights Table */}
-            <section id="exam-highlights" className="flex flex-col gap-4 scroll-mt-24">
-              <h2
-                className="pl-display"
-                style={{ margin: 0, fontSize: "clamp(1.4rem, 2.5vw, 1.9rem)" }}
+            {/* 2. Exam Overview Table (#exam-highlights) */}
+            <section id="exam-highlights" className="scroll-mt-24 flex flex-col gap-3">
+              <div className="flex items-center gap-2 group">
+                <h2
+                  className="pl-display m-0 text-xl sm:text-2xl font-normal"
+                  style={{ color: "var(--pl-ink, #231c26)" }}
+                >
+                  {profile.name} Previous Year Question Papers Overview
+                </h2>
+                <button
+                  type="button"
+                  aria-label="Copy link to this section"
+                  onClick={() => handleCopyAnchor("exam-highlights")}
+                  className="p-1 rounded cursor-pointer transition-colors"
+                  style={{ color: "var(--pl-ink-faint, #8c8591)" }}
+                >
+                  {copiedKey === "exam-highlights" ? <Check size={15} /> : <Link2 size={15} />}
+                </button>
+              </div>
+              <p
+                className="m-0 text-sm sm:text-[15px] leading-relaxed"
+                style={{ color: "var(--pl-ink-soft, #5d5562)" }}
               >
-                Key Highlights of {profile.name} Exam Paper
-              </h2>
+                {profile.introDetail}
+              </p>
+
               <div
-                className="rounded-2xl overflow-hidden"
-                style={{ border: "1px solid var(--pl-line)" }}
+                className="overflow-x-auto rounded-xl"
+                style={{ border: "1px solid var(--pl-ink, #231c26)" }}
               >
                 <table className="w-full border-collapse text-sm">
+                  <thead>
+                    <tr style={{ background: "var(--pl-honey-soft, #fdf1d8)" }}>
+                      <th
+                        colSpan={2}
+                        className="px-4 py-3 text-center font-bold"
+                        style={{
+                          color: "var(--pl-ink, #231c26)",
+                          borderBottom: "1px solid var(--pl-line, #e4e1dd)",
+                        }}
+                      >
+                        {profile.name} Previous Year Question Papers Overview
+                      </th>
+                    </tr>
+                    <tr style={{ background: "var(--pl-mist, #f4f3f1)" }}>
+                      <th
+                        className="px-4 py-2.5 text-center font-bold w-[40%]"
+                        style={{
+                          color: "var(--pl-ink, #231c26)",
+                          borderBottom: "1px solid var(--pl-line, #e4e1dd)",
+                          borderRight: "1px solid var(--pl-line, #e4e1dd)",
+                        }}
+                      >
+                        Detail
+                      </th>
+                      <th
+                        className="px-4 py-2.5 text-center font-bold"
+                        style={{
+                          color: "var(--pl-ink, #231c26)",
+                          borderBottom: "1px solid var(--pl-line, #e4e1dd)",
+                        }}
+                      >
+                        Information
+                      </th>
+                    </tr>
+                  </thead>
                   <tbody>
                     {highlightRows.map(([label, value], idx) => (
                       <tr
                         key={label}
                         style={{
                           background:
-                            idx % 2 === 0 ? "var(--pl-paper)" : "var(--pl-mist)",
-                          borderBottom:
-                            idx === highlightRows.length - 1
-                              ? "none"
-                              : "1px solid var(--pl-line)",
+                            idx % 2 === 0
+                              ? "var(--pl-paper, #ffffff)"
+                              : "var(--pl-mist, #f4f3f1)",
                         }}
                       >
-                        <th
-                          scope="row"
-                          className="text-left font-semibold px-4 py-3 w-[38%] sm:w-[34%] align-top"
+                        <td
+                          className="px-4 py-2.5 text-center font-semibold"
                           style={{
-                            color: "var(--pl-ink)",
-                            borderRight: "1px solid var(--pl-line)",
+                            color: "var(--pl-ink, #231c26)",
+                            borderTop: "1px solid var(--pl-line, #e4e1dd)",
+                            borderRight: "1px solid var(--pl-line, #e4e1dd)",
                           }}
                         >
                           {label}
-                        </th>
+                        </td>
                         <td
-                          className="px-4 py-3 align-top"
-                          style={{ color: "var(--pl-ink-soft)" }}
+                          className="px-4 py-2.5 text-center"
+                          style={{
+                            color: "var(--pl-ink-soft, #5d5562)",
+                            borderTop: "1px solid var(--pl-line, #e4e1dd)",
+                          }}
                         >
                           {value}
                         </td>
@@ -513,131 +559,320 @@ export default function PyqPageView({ profile }: PyqPageViewProps) {
                   </tbody>
                 </table>
               </div>
+
+              <div className="flex justify-center pt-2">
+                <Link
+                  href="/practice"
+                  className="pl-btn"
+                  style={{ textDecoration: "none" }}
+                >
+                  Explore {profile.name} Interactive Practice
+                </Link>
+              </div>
             </section>
 
-            {/* 7. Last 10 Years Solved Papers List */}
-            <section id="solved-papers" className="flex flex-col gap-4 scroll-mt-24">
-              <div className="flex flex-col gap-1">
+            {/* 3. Latest Updates & Callout (#latest-updates) */}
+            <section id="latest-updates" className="scroll-mt-24 flex flex-col gap-3">
+              <div className="flex items-center gap-2">
                 <h2
-                  className="pl-display"
-                  style={{ margin: 0, fontSize: "clamp(1.4rem, 2.5vw, 1.9rem)" }}
+                  className="pl-display m-0 text-xl sm:text-2xl font-normal"
+                  style={{ color: "var(--pl-ink, #231c26)" }}
                 >
-                  {profile.name} Last 10 Years Solved Papers
+                  {profile.name} Latest Updates &amp; Exam Alerts
                 </h2>
-                <p className="pl-body m-0 text-sm">
-                  Explore year-wise {profile.name} question papers with solutions, or book a
-                  1-on-1 walkthrough for any paper.
-                </p>
+                <button
+                  type="button"
+                  aria-label="Copy link to this section"
+                  onClick={() => handleCopyAnchor("latest-updates")}
+                  className="p-1 rounded cursor-pointer transition-colors"
+                  style={{ color: "var(--pl-ink-faint, #8c8591)" }}
+                >
+                  {copiedKey === "latest-updates" ? <Check size={15} /> : <Link2 size={15} />}
+                </button>
               </div>
 
-              <div
-                className="rounded-2xl overflow-hidden"
-                style={{ border: "1px solid var(--pl-line)" }}
+              <ul
+                className="m-0 pl-5 flex flex-col gap-2 text-sm sm:text-[15px]"
+                style={{ color: "var(--pl-ink-soft, #5d5562)" }}
               >
-                {profile.papers.map((paper, idx) => (
-                  <div
-                    key={paper.year}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-3.5"
-                    style={{
-                      background:
-                        idx % 2 === 0 ? "var(--pl-paper)" : "var(--pl-mist)",
-                      borderBottom:
-                        idx === profile.papers.length - 1
-                          ? "none"
-                          : "1px solid var(--pl-line)",
-                    }}
+                {profile.latestUpdates.map((item) => (
+                  <li key={item.label} className="leading-relaxed">
+                    <span
+                      className="font-semibold"
+                      style={{ color: "var(--pl-ink, #231c26)" }}
+                    >
+                      Access Here:{" "}
+                    </span>
+                    <Link
+                      href={item.href}
+                      className="font-semibold hover:underline"
+                      style={{ color: "var(--pl-honey-deep, #d9911e)" }}
+                    >
+                      {item.label}
+                    </Link>{" "}
+                    — {item.detail}
+                  </li>
+                ))}
+              </ul>
+
+              <p className="m-0 text-sm" style={{ color: "var(--pl-ink-soft, #5d5562)" }}>
+                <span className="font-bold" style={{ color: "var(--pl-ink, #231c26)" }}>
+                  Also Read:{" "}
+                </span>
+                <Link
+                  href="/free-demo"
+                  className="font-semibold hover:underline"
+                  style={{ color: "var(--pl-honey-deep, #d9911e)" }}
+                >
+                  {profile.calloutText}
+                </Link>
+              </p>
+            </section>
+
+            {/* 4. Featured Paper Card + 10-Year Solved Papers Table (#solved-papers) */}
+            <section id="solved-papers" className="scroll-mt-24 flex flex-col gap-4">
+              <div className="flex items-center gap-2">
+                <h2
+                  className="pl-display m-0 text-xl sm:text-2xl font-normal"
+                  style={{ color: "var(--pl-ink, #231c26)" }}
+                >
+                  {profile.name} Last 10 Years Question Papers With Solutions
+                </h2>
+                <button
+                  type="button"
+                  aria-label="Copy link to this section"
+                  onClick={() => handleCopyAnchor("solved-papers")}
+                  className="p-1 rounded cursor-pointer transition-colors"
+                  style={{ color: "var(--pl-ink-faint, #8c8591)" }}
+                >
+                  {copiedKey === "solved-papers" ? <Check size={15} /> : <Link2 size={15} />}
+                </button>
+              </div>
+
+              {/* Featured Practice Banner Card */}
+              {featuredPaper && (
+                <div
+                  className="rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  style={{
+                    background:
+                      "radial-gradient(circle at 88% 50%, rgba(217, 145, 30, 0.16) 0%, transparent 45%), linear-gradient(120deg, #fdf1d8 0%, #f4f3f1 65%, #ffffff 100%)",
+                    border: "1px solid var(--pl-line, #e4e1dd)",
+                  }}
+                >
+                  <div className="flex flex-col gap-1">
+                    <h4
+                      className="m-0 text-base sm:text-lg font-bold"
+                      style={{ color: "var(--pl-ink, #231c26)" }}
+                    >
+                      {featuredPaper.title}
+                    </h4>
+                    <p
+                      className="m-0 text-xs sm:text-sm"
+                      style={{ color: "var(--pl-ink-soft, #5d5562)" }}
+                    >
+                      {featuredPaper.sessions} · Detailed Step-by-Step Solutions
+                    </p>
+                  </div>
+                  <Link
+                    href="/practice"
+                    className="pl-btn pl-btn-honey shrink-0"
+                    style={{ textDecoration: "none" }}
                   >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <span
-                        className="px-2.5 py-1 rounded-md text-xs font-semibold shrink-0"
+                    Practice Now
+                  </Link>
+                </div>
+              )}
+
+              {/* Year-wise Question Papers Table */}
+              <div
+                className="overflow-x-auto rounded-xl"
+                style={{ border: "1px solid var(--pl-ink, #231c26)" }}
+              >
+                <table className="w-full border-collapse text-sm">
+                  <thead>
+                    <tr style={{ background: "var(--pl-honey-soft, #fdf1d8)" }}>
+                      <th
+                        colSpan={3}
+                        className="px-4 py-3 text-center font-bold"
                         style={{
-                          background: "var(--pl-honey-soft)",
-                          color: "var(--pl-ink)",
-                          border: "1px solid rgba(217, 145, 30, 0.3)",
+                          color: "var(--pl-ink, #231c26)",
+                          borderBottom: "1px solid var(--pl-line, #e4e1dd)",
                         }}
                       >
-                        {paper.year}
-                      </span>
-                      <div className="min-w-0">
-                        <div
-                          className="text-sm font-medium truncate"
-                          style={{ color: "var(--pl-ink)" }}
+                        {profile.name} Last 10 Years Question Papers &amp; Solutions
+                      </th>
+                    </tr>
+                    <tr style={{ background: "var(--pl-mist, #f4f3f1)" }}>
+                      <th
+                        className="px-4 py-2.5 text-center font-bold w-[20%]"
+                        style={{
+                          color: "var(--pl-ink, #231c26)",
+                          borderBottom: "1px solid var(--pl-line, #e4e1dd)",
+                          borderRight: "1px solid var(--pl-line, #e4e1dd)",
+                        }}
+                      >
+                        Year
+                      </th>
+                      <th
+                        className="px-4 py-2.5 text-center font-bold"
+                        style={{
+                          color: "var(--pl-ink, #231c26)",
+                          borderBottom: "1px solid var(--pl-line, #e4e1dd)",
+                          borderRight: "1px solid var(--pl-line, #e4e1dd)",
+                        }}
+                      >
+                        Question Paper &amp; Sessions
+                      </th>
+                      <th
+                        className="px-4 py-2.5 text-center font-bold w-[28%]"
+                        style={{
+                          color: "var(--pl-ink, #231c26)",
+                          borderBottom: "1px solid var(--pl-line, #e4e1dd)",
+                        }}
+                      >
+                        Practice / Review
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {profile.papers.map((paper, idx) => (
+                      <tr
+                        key={paper.year}
+                        style={{
+                          background:
+                            idx % 2 === 0
+                              ? "var(--pl-paper, #ffffff)"
+                              : "var(--pl-mist, #f4f3f1)",
+                        }}
+                      >
+                        <td
+                          className="px-4 py-2.5 text-center font-bold"
+                          style={{
+                            color: "var(--pl-ink, #231c26)",
+                            borderTop: "1px solid var(--pl-line, #e4e1dd)",
+                            borderRight: "1px solid var(--pl-line, #e4e1dd)",
+                          }}
                         >
-                          {paper.title}
-                        </div>
-                        <div
-                          className="text-xs"
-                          style={{ color: "var(--pl-ink-faint)" }}
+                          {paper.year}
+                        </td>
+                        <td
+                          className="px-4 py-2.5 text-center"
+                          style={{
+                            color: "var(--pl-ink, #231c26)",
+                            borderTop: "1px solid var(--pl-line, #e4e1dd)",
+                            borderRight: "1px solid var(--pl-line, #e4e1dd)",
+                          }}
                         >
-                          {paper.sessions}
-                        </div>
-                      </div>
-                    </div>
+                          <div className="font-medium">{paper.title}</div>
+                          <div
+                            className="text-xs"
+                            style={{ color: "var(--pl-ink-faint, #8c8591)" }}
+                          >
+                            {paper.sessions}
+                          </div>
+                        </td>
+                        <td
+                          className="px-4 py-2.5 text-center"
+                          style={{ borderTop: "1px solid var(--pl-line, #e4e1dd)" }}
+                        >
+                          <div className="inline-flex flex-wrap items-center justify-center gap-3">
+                            <Link
+                              href="/practice"
+                              className="font-semibold hover:underline"
+                              style={{ color: "var(--pl-honey-deep, #d9911e)" }}
+                            >
+                              Practice
+                            </Link>
+                            <span style={{ color: "var(--pl-line, #e4e1dd)" }}>|</span>
+                            <Link
+                              href="/free-demo"
+                              className="font-semibold hover:underline"
+                              style={{ color: "var(--pl-ink, #231c26)" }}
+                            >
+                              1-on-1 Review
+                            </Link>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
 
-                    <div className="flex items-center gap-3 shrink-0">
-                      <Link
-                        href="/practice"
-                        className="pl-btn-link"
-                        style={{ fontSize: "0.8rem" }}
-                      >
-                        Practice
-                      </Link>
-                      <Link
-                        href="/free-demo"
-                        className="pl-btn pl-btn-ghost"
-                        style={{ padding: "6px 12px", fontSize: "0.78rem" }}
-                      >
-                        1-on-1 Review
-                      </Link>
-                    </div>
-                  </div>
-                ))}
+              <div className="flex justify-center pt-2">
+                <Link
+                  href="/free-demo"
+                  className="pl-btn"
+                  style={{ textDecoration: "none" }}
+                >
+                  Book Free {profile.name} 1-on-1 Doubt Session
+                </Link>
               </div>
             </section>
 
-            {/* 8. Benefits of Solving Last 10 Years Question Papers */}
-            <section id="benefits" className="flex flex-col gap-3 scroll-mt-24">
-              <h2
-                className="pl-display"
-                style={{ margin: 0, fontSize: "clamp(1.4rem, 2.5vw, 1.9rem)" }}
+            {/* 5. Benefits of Solving PYQs (#benefits) */}
+            <section id="benefits" className="scroll-mt-24 flex flex-col gap-3">
+              <div className="flex items-center gap-2">
+                <h2
+                  className="pl-display m-0 text-xl sm:text-2xl font-normal"
+                  style={{ color: "var(--pl-ink, #231c26)" }}
+                >
+                  Benefits of Solving Last 10 Years {profile.name} Question Papers
+                </h2>
+                <button
+                  type="button"
+                  aria-label="Copy link to this section"
+                  onClick={() => handleCopyAnchor("benefits")}
+                  className="p-1 rounded cursor-pointer transition-colors"
+                  style={{ color: "var(--pl-ink-faint, #8c8591)" }}
+                >
+                  {copiedKey === "benefits" ? <Check size={15} /> : <Link2 size={15} />}
+                </button>
+              </div>
+              <p
+                className="m-0 text-sm sm:text-[15px]"
+                style={{ color: "var(--pl-ink-soft, #5d5562)" }}
               >
-                Benefits of Solving Last 10 Years {profile.name} Question Papers
-              </h2>
-              <p className="pl-body m-0 text-sm">
-                Following are some of the key benefits you get from solving the last 10 years{" "}
-                {profile.name} question papers:
+                Practising {profile.name} previous year papers helps aspirants build accuracy,
+                speed, and exam-day confidence:
               </p>
-              <ul className="m-0 p-0 list-none flex flex-col gap-2.5 pt-1">
+              <ul
+                className="m-0 pl-5 flex flex-col gap-2 text-sm sm:text-[15px]"
+                style={{ color: "var(--pl-ink-soft, #5d5562)" }}
+              >
                 {profile.benefits.map((benefit) => (
-                  <li key={benefit} className="flex items-start gap-2.5 text-sm">
-                    <CheckCircle2
-                      size={17}
-                      className="shrink-0 mt-0.5"
-                      style={{ color: "var(--pl-honey-deep)" }}
-                    />
-                    <span className="pl-body">{benefit}</span>
+                  <li key={benefit} className="leading-relaxed">
+                    {benefit}
                   </li>
                 ))}
               </ul>
             </section>
 
-            {/* 9. Syllabus with Chapter-wise Weightage */}
+            {/* 6. Syllabus & Chapter-wise Weightage (#syllabus-weightage) */}
             {profile.weightage.length > 0 && (
-              <section id="syllabus-weightage" className="flex flex-col gap-4 scroll-mt-24">
-                <div className="flex flex-col gap-1">
+              <section id="syllabus-weightage" className="scroll-mt-24 flex flex-col gap-4">
+                <div className="flex items-center gap-2">
                   <h2
-                    className="pl-display"
-                    style={{ margin: 0, fontSize: "clamp(1.4rem, 2.5vw, 1.9rem)" }}
+                    className="pl-display m-0 text-xl sm:text-2xl font-normal"
+                    style={{ color: "var(--pl-ink, #231c26)" }}
                   >
                     {profile.name} Syllabus with Chapter-wise Weightage
                   </h2>
-                  <p className="pl-body m-0 text-sm">
-                    The tables below show the {profile.name} chapter-wise and section-wise
-                    weightage based on recent paper trends.
-                  </p>
+                  <button
+                    type="button"
+                    aria-label="Copy link to this section"
+                    onClick={() => handleCopyAnchor("syllabus-weightage")}
+                    className="p-1 rounded cursor-pointer transition-colors"
+                    style={{ color: "var(--pl-ink-faint, #8c8591)" }}
+                  >
+                    {copiedKey === "syllabus-weightage" ? (
+                      <Check size={15} />
+                    ) : (
+                      <Link2 size={15} />
+                    )}
+                  </button>
                 </div>
 
-                {/* Subject Tabs if multiple subjects */}
                 {profile.weightage.length > 1 && (
                   <div className="flex flex-wrap gap-2">
                     {profile.weightage.map((subj, idx) => {
@@ -647,8 +882,18 @@ export default function PyqPageView({ profile }: PyqPageViewProps) {
                           key={subj.subject}
                           type="button"
                           onClick={() => setActiveSubjectIdx(idx)}
-                          className={active ? "pl-btn" : "pl-btn pl-btn-ghost"}
-                          style={{ padding: "8px 16px", fontSize: "0.82rem" }}
+                          className="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer transition-colors"
+                          style={{
+                            background: active
+                              ? "var(--pl-ink, #231c26)"
+                              : "var(--pl-mist, #f4f3f1)",
+                            color: active
+                              ? "var(--pl-paper, #ffffff)"
+                              : "var(--pl-ink, #231c26)",
+                            border: active
+                              ? "1px solid var(--pl-ink, #231c26)"
+                              : "1px solid var(--pl-line, #e4e1dd)",
+                          }}
                         >
                           {subj.subject}
                         </button>
@@ -658,120 +903,275 @@ export default function PyqPageView({ profile }: PyqPageViewProps) {
                 )}
 
                 {activeWeightage && (
-                  <div className="flex flex-col gap-2">
-                    <h3
-                      className="m-0 text-base font-semibold"
-                      style={{ color: "var(--pl-ink)" }}
-                    >
-                      {activeWeightage.subject} Chapter-wise Weightage for {profile.name}
-                    </h3>
-                    <div
-                      className="rounded-2xl overflow-hidden"
-                      style={{ border: "1px solid var(--pl-line)" }}
-                    >
-                      <table className="w-full border-collapse text-sm">
-                        <thead>
-                          <tr
+                  <div
+                    className="overflow-x-auto rounded-xl"
+                    style={{ border: "1px solid var(--pl-ink, #231c26)" }}
+                  >
+                    <table className="w-full border-collapse text-sm">
+                      <thead>
+                        <tr style={{ background: "var(--pl-honey-soft, #fdf1d8)" }}>
+                          <th
+                            colSpan={3}
+                            className="px-4 py-3 text-center font-bold"
                             style={{
-                              background: "var(--pl-mist)",
-                              borderBottom: "1px solid var(--pl-line)",
+                              color: "var(--pl-ink, #231c26)",
+                              borderBottom: "1px solid var(--pl-line, #e4e1dd)",
                             }}
                           >
-                            <th
-                              scope="col"
-                              className="text-left font-semibold px-4 py-3"
-                              style={{ color: "var(--pl-ink)" }}
-                            >
-                              Topic / Chapter
-                            </th>
-                            <th
-                              scope="col"
-                              className="text-center font-semibold px-4 py-3 w-32"
-                              style={{ color: "var(--pl-ink)" }}
-                            >
-                              Number of Questions
-                            </th>
-                            <th
-                              scope="col"
-                              className="text-center font-semibold px-4 py-3 w-28"
-                              style={{ color: "var(--pl-ink)" }}
-                            >
-                              Marks Allotted
-                            </th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {activeWeightage.chapters.map((row, idx) => (
-                            <tr
-                              key={row.topic}
+                            {activeWeightage.subject} Chapter-wise Weightage ({profile.name})
+                          </th>
+                        </tr>
+                        <tr style={{ background: "var(--pl-mist, #f4f3f1)" }}>
+                          <th
+                            className="px-4 py-2.5 text-center font-bold"
+                            style={{
+                              color: "var(--pl-ink, #231c26)",
+                              borderBottom: "1px solid var(--pl-line, #e4e1dd)",
+                              borderRight: "1px solid var(--pl-line, #e4e1dd)",
+                            }}
+                          >
+                            Topic / Chapter
+                          </th>
+                          <th
+                            className="px-4 py-2.5 text-center font-bold w-36"
+                            style={{
+                              color: "var(--pl-ink, #231c26)",
+                              borderBottom: "1px solid var(--pl-line, #e4e1dd)",
+                              borderRight: "1px solid var(--pl-line, #e4e1dd)",
+                            }}
+                          >
+                            Questions
+                          </th>
+                          <th
+                            className="px-4 py-2.5 text-center font-bold w-32"
+                            style={{
+                              color: "var(--pl-ink, #231c26)",
+                              borderBottom: "1px solid var(--pl-line, #e4e1dd)",
+                            }}
+                          >
+                            Marks Allotted
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {activeWeightage.chapters.map((row, idx) => (
+                          <tr
+                            key={row.topic}
+                            style={{
+                              background:
+                                idx % 2 === 0
+                                  ? "var(--pl-paper, #ffffff)"
+                                  : "var(--pl-mist, #f4f3f1)",
+                            }}
+                          >
+                            <td
+                              className="px-4 py-2.5 text-center font-medium"
                               style={{
-                                background:
-                                  idx % 2 === 0 ? "var(--pl-paper)" : "var(--pl-mist)",
-                                borderBottom:
-                                  idx === activeWeightage.chapters.length - 1
-                                    ? "none"
-                                    : "1px solid var(--pl-line)",
+                                color: "var(--pl-ink, #231c26)",
+                                borderTop: "1px solid var(--pl-line, #e4e1dd)",
+                                borderRight: "1px solid var(--pl-line, #e4e1dd)",
                               }}
                             >
-                              <td
-                                className="px-4 py-2.5 font-medium"
-                                style={{ color: "var(--pl-ink)" }}
-                              >
-                                {row.topic}
-                              </td>
-                              <td
-                                className="px-4 py-2.5 text-center"
-                                style={{ color: "var(--pl-ink-soft)" }}
-                              >
-                                {row.questions}
-                              </td>
-                              <td
-                                className="px-4 py-2.5 text-center font-medium"
-                                style={{ color: "var(--pl-ink)" }}
-                              >
-                                {row.marks}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
+                              {row.topic}
+                            </td>
+                            <td
+                              className="px-4 py-2.5 text-center"
+                              style={{
+                                color: "var(--pl-ink-soft, #5d5562)",
+                                borderTop: "1px solid var(--pl-line, #e4e1dd)",
+                                borderRight: "1px solid var(--pl-line, #e4e1dd)",
+                              }}
+                            >
+                              {row.questions}
+                            </td>
+                            <td
+                              className="px-4 py-2.5 text-center font-semibold"
+                              style={{
+                                color: "var(--pl-ink, #231c26)",
+                                borderTop: "1px solid var(--pl-line, #e4e1dd)",
+                              }}
+                            >
+                              {row.marks}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
                   </div>
                 )}
               </section>
             )}
 
-            {/* 10. Conclusion + Helpful Feedback */}
+            {/* 7. FAQ Accordion (#faqs) */}
+            <section id="faqs" className="scroll-mt-24 flex flex-col gap-4">
+              <h2
+                className="pl-display m-0 text-center text-xl sm:text-2xl font-normal"
+                style={{ color: "var(--pl-ink, #231c26)" }}
+              >
+                {profile.name} Previous Year Question Papers FAQs
+              </h2>
+
+              <div className="flex flex-col gap-2.5">
+                {faqs.map((faq, idx) => {
+                  const isOpen = openFaqIdx === idx;
+                  return (
+                    <div key={faq.q} className="w-full">
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                        aria-expanded={isOpen}
+                        className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left cursor-pointer transition-colors"
+                        style={{
+                          background: isOpen
+                            ? "var(--pl-honey-soft, #fdf1d8)"
+                            : "var(--pl-mist, #f4f3f1)",
+                          borderRadius: isOpen ? "0.65rem 0.65rem 0 0" : "0.65rem",
+                          border: "1px solid var(--pl-line, #e4e1dd)",
+                        }}
+                      >
+                        <h3
+                          className="m-0 text-sm sm:text-[15px] font-semibold"
+                          style={{ color: "var(--pl-ink, #231c26)" }}
+                        >
+                          {faq.q}
+                        </h3>
+                        <ChevronDown
+                          size={18}
+                          className="shrink-0"
+                          style={{
+                            color: "var(--pl-ink, #231c26)",
+                            transform: isOpen ? "rotate(-180deg)" : "rotate(0deg)",
+                            transition: "transform 0.2s ease",
+                          }}
+                        />
+                      </button>
+                      {isOpen && (
+                        <div
+                          className="px-4 py-3.5 text-sm leading-relaxed"
+                          style={{
+                            background: "var(--pl-paper, #ffffff)",
+                            color: "var(--pl-ink-soft, #5d5562)",
+                            border: "1px solid var(--pl-line, #e4e1dd)",
+                            borderTop: "none",
+                            borderRadius: "0 0 0.65rem 0.65rem",
+                          }}
+                        >
+                          {faq.a}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+
+            {/* 8. 1-on-1 Promo Card */}
+            <div
+              className="rounded-xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6"
+              style={{
+                background:
+                  "linear-gradient(135deg, #fdf1d8 0%, #f4f3f1 55%, #ffffff 100%)",
+                border: "1px solid var(--pl-line, #e4e1dd)",
+              }}
+            >
+              <div className="flex flex-col gap-3 max-w-lg">
+                <h3
+                  className="pl-display m-0 text-xl sm:text-2xl font-normal"
+                  style={{ color: "var(--pl-ink, #231c26)" }}
+                >
+                  Master {profile.name} PYQs with 1-on-1 Live Guidance!
+                </h3>
+                <ul
+                  className="m-0 p-0 list-none flex flex-col gap-2 text-sm"
+                  style={{ color: "var(--pl-ink-soft, #5d5562)" }}
+                >
+                  {[
+                    "Live 1-on-1 paper discussion with verified subject experts",
+                    "Adaptive chapter-wise practice & Guru AI error analysis",
+                    "Flexible hourly scheduling starting at ₹199/hr",
+                  ].map((point) => (
+                    <li key={point} className="flex items-center gap-2">
+                      <span
+                        className="w-5 h-5 rounded-full inline-flex items-center justify-center shrink-0"
+                        style={{
+                          background: "var(--pl-honey-deep, #d9911e)",
+                          color: "var(--pl-paper, #ffffff)",
+                        }}
+                      >
+                        <Check size={12} />
+                      </span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="pt-1 flex flex-wrap gap-3">
+                  <Link
+                    href="/free-demo"
+                    className="pl-btn pl-btn-honey"
+                    style={{ textDecoration: "none" }}
+                  >
+                    Book Free Demo
+                    <ArrowRight size={15} />
+                  </Link>
+                  <Link
+                    href="/flashcards"
+                    className="pl-btn pl-btn-ghost"
+                    style={{ textDecoration: "none" }}
+                  >
+                    Try Flashcards
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* 9. Conclusion + Helpful Feedback (#conclusion) */}
             <section
-              className="pl-card p-6 flex flex-col gap-4"
-              style={{ background: "var(--pl-mist)" }}
+              id="conclusion"
+              className="scroll-mt-24 rounded-xl p-5 sm:p-6 flex flex-col gap-4"
+              style={{
+                border: "1px solid var(--pl-line, #e4e1dd)",
+                background: "var(--pl-mist, #f4f3f1)",
+              }}
             >
               <div className="flex flex-col gap-2">
                 <h2
-                  className="pl-display"
-                  style={{ margin: 0, fontSize: "clamp(1.3rem, 2.2vw, 1.65rem)" }}
+                  className="pl-display m-0 text-lg sm:text-xl font-normal"
+                  style={{ color: "var(--pl-ink, #231c26)" }}
                 >
                   Conclusion
                 </h2>
-                <p className="pl-body m-0 text-sm">{profile.conclusion}</p>
+                <p
+                  className="m-0 text-sm leading-relaxed"
+                  style={{ color: "var(--pl-ink-soft, #5d5562)" }}
+                >
+                  {profile.conclusion}
+                </p>
               </div>
 
               <div
                 className="flex flex-wrap items-center justify-between gap-4 pt-3"
-                style={{ borderTop: "1px solid var(--pl-line)" }}
+                style={{ borderTop: "1px solid var(--pl-line, #e4e1dd)" }}
               >
-                <div className="flex items-center gap-2 text-xs" style={{ color: "var(--pl-ink-soft)" }}>
+                <div
+                  className="flex items-center gap-2 text-xs"
+                  style={{ color: "var(--pl-ink-soft, #5d5562)" }}
+                >
                   <span>Is this page helpful?</span>
                   <button
                     type="button"
                     aria-label="Yes, helpful"
                     onClick={() => setHelpfulVote("yes")}
-                    className="p-1.5 rounded-lg cursor-pointer"
+                    className="p-1.5 rounded-md cursor-pointer"
                     style={{
-                      border: "1px solid var(--pl-line)",
+                      border:
+                        helpfulVote === "yes"
+                          ? "1px solid var(--pl-honey-deep, #d9911e)"
+                          : "1px solid var(--pl-line, #e4e1dd)",
                       background:
-                        helpfulVote === "yes" ? "var(--pl-honey-soft)" : "var(--pl-paper)",
-                      color: "var(--pl-ink)",
+                        helpfulVote === "yes"
+                          ? "var(--pl-honey-soft, #fdf1d8)"
+                          : "var(--pl-paper, #ffffff)",
+                      color: "var(--pl-ink, #231c26)",
                     }}
                   >
                     <ThumbsUp size={14} />
@@ -780,137 +1180,188 @@ export default function PyqPageView({ profile }: PyqPageViewProps) {
                     type="button"
                     aria-label="No, not helpful"
                     onClick={() => setHelpfulVote("no")}
-                    className="p-1.5 rounded-lg cursor-pointer"
+                    className="p-1.5 rounded-md cursor-pointer"
                     style={{
-                      border: "1px solid var(--pl-line)",
+                      border:
+                        helpfulVote === "no"
+                          ? "1px solid var(--pl-honey-deep, #d9911e)"
+                          : "1px solid var(--pl-line, #e4e1dd)",
                       background:
-                        helpfulVote === "no" ? "var(--pl-honey-soft)" : "var(--pl-paper)",
-                      color: "var(--pl-ink)",
+                        helpfulVote === "no"
+                          ? "var(--pl-honey-soft, #fdf1d8)"
+                          : "var(--pl-paper, #ffffff)",
+                      color: "var(--pl-ink, #231c26)",
                     }}
                   >
                     <ThumbsDown size={14} />
                   </button>
                   {helpfulVote && (
-                    <span className="font-medium" style={{ color: "var(--pl-honey-deep)" }}>
+                    <span
+                      className="font-semibold"
+                      style={{ color: "var(--pl-honey-deep, #d9911e)" }}
+                    >
                       Thanks for your feedback!
                     </span>
                   )}
                 </div>
 
                 <Link
-                  href="/free-demo"
+                  href="/find-tutor"
                   className="pl-btn"
-                  style={{ padding: "9px 18px", fontSize: "0.82rem" }}
+                  style={{ padding: "9px 18px", fontSize: "0.82rem", textDecoration: "none" }}
                 >
-                  Book 1-on-1 Tutor
-                  <ArrowRight size={14} />
+                  <span>Find a {profile.name} Tutor</span>
+                  <ArrowRight size={13} />
                 </Link>
               </div>
             </section>
           </div>
 
-          {/* RIGHT STICKY SIDEBAR */}
-          <aside className="flex flex-col gap-5 lg:sticky lg:top-24">
-            {/* Sidebar Promo Card */}
+          {/* RIGHT STICKY SIDEBAR (360px) */}
+          <aside className="w-full lg:w-[360px] shrink-0 flex flex-col gap-5 lg:sticky lg:top-24">
+            {/* Table of Content Card (Timeline Stepper) */}
             <div
-              className="rounded-2xl p-5 flex flex-col gap-3"
+              className="rounded-xl overflow-hidden"
               style={{
-                background: "var(--pl-ink)",
-                color: "var(--pl-paper)",
+                border: "1px solid var(--pl-line, #e4e1dd)",
+                background: "var(--pl-paper, #ffffff)",
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => setTocOpen((v) => !v)}
+                aria-expanded={tocOpen}
+                className="w-full px-4 py-3 flex items-center justify-between text-left cursor-pointer"
+                style={{
+                  background: "var(--pl-honey-soft, #fdf1d8)",
+                  borderBottom: tocOpen ? "1px solid var(--pl-line, #e4e1dd)" : "none",
+                }}
+              >
+                <span
+                  className="text-sm font-bold"
+                  style={{ color: "var(--pl-ink, #231c26)" }}
+                >
+                  Table of Content
+                </span>
+                <ChevronDown
+                  size={16}
+                  style={{
+                    color: "var(--pl-ink, #231c26)",
+                    transform: tocOpen ? "rotate(180deg)" : "rotate(0deg)",
+                    transition: "transform 0.2s ease",
+                  }}
+                />
+              </button>
+
+              {tocOpen && (
+                <div
+                  id="side-toc-list"
+                  className="p-4 overflow-y-auto"
+                  style={{ maxHeight: "400px" }}
+                >
+                  <ul className="m-0 p-0 list-none flex flex-col">
+                    {TOC_ITEMS.map((item, idx) => {
+                      const isActive = item.id === activeTocId;
+                      const isPassed = idx <= activeTocIndex;
+                      const isLast = idx === TOC_ITEMS.length - 1;
+                      return (
+                        <li
+                          key={item.id}
+                          className="relative pl-5 pb-3.5 last:pb-0"
+                          style={{
+                            borderLeft: isLast
+                              ? "2px solid transparent"
+                              : isPassed
+                              ? "2px solid var(--pl-honey-deep, #d9911e)"
+                              : "2px dotted var(--pl-line, #e4e1dd)",
+                          }}
+                        >
+                          <span
+                            aria-hidden="true"
+                            style={{
+                              position: "absolute",
+                              left: "-5px",
+                              top: "5px",
+                              width: "8px",
+                              height: "8px",
+                              borderRadius: "999px",
+                              background: isActive
+                                ? "var(--pl-honey-deep, #d9911e)"
+                                : isPassed
+                                ? "var(--pl-ink, #231c26)"
+                                : "var(--pl-line, #e4e1dd)",
+                            }}
+                          />
+                          <a
+                            href={`#${item.id}`}
+                            onClick={() => setActiveTocId(item.id)}
+                            className="text-[13px] leading-snug block transition-colors"
+                            style={{
+                              textDecoration: isActive ? "underline" : "none",
+                              textDecorationColor: "var(--pl-honey-deep, #d9911e)",
+                              color: isActive
+                                ? "var(--pl-ink, #231c26)"
+                                : "var(--pl-ink-soft, #5d5562)",
+                              fontWeight: isActive ? 700 : 500,
+                            }}
+                          >
+                            {item.label}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
+            </div>
+
+            {/* Sidebar 1-on-1 Prep Card */}
+            <div
+              className="rounded-xl p-5 flex flex-col gap-3"
+              style={{
+                background: "var(--pl-ink, #231c26)",
+                color: "var(--pl-paper, #ffffff)",
               }}
             >
               <span
-                className="pl-kicker"
-                style={{ color: "var(--pl-honey)", fontSize: "0.65rem" }}
+                className="text-[11px] font-semibold uppercase tracking-wider"
+                style={{ color: "var(--pl-honey, #ffc565)" }}
               >
-                Personalized Prep
+                1-on-1 Exam Prep
               </span>
-              <h3
-                className="pl-display m-0"
-                style={{ color: "var(--pl-paper)", fontSize: "1.3rem", lineHeight: 1.15 }}
-              >
-                Master {profile.name} PYQs 1-on-1
+              <h3 className="pl-display m-0 text-lg font-normal text-white">
+                Master {profile.name} PYQs Live
               </h3>
-              <p
-                className="m-0 text-xs leading-relaxed"
-                style={{ color: "rgba(255,255,255,0.78)" }}
-              >
-                Stuck on past paper questions? Get a verified HomeGuru tutor to solve papers
-                with you live. Classes start at ₹199/hr.
+              <p className="m-0 text-xs text-white/80 leading-relaxed">
+                Get a verified HomeGuru tutor to solve past papers with you live and fix
+                weak chapters fast.
               </p>
               <Link
                 href="/free-demo"
                 className="pl-btn pl-btn-honey w-full"
-                style={{ justifyContent: "center", padding: "10px 16px", fontSize: "0.84rem" }}
+                style={{
+                  justifyContent: "center",
+                  padding: "10px 16px",
+                  fontSize: "0.84rem",
+                  textDecoration: "none",
+                }}
               >
-                Book Free Demo
+                <span>Book Free Demo</span>
                 <ArrowRight size={14} />
               </Link>
             </div>
 
-            {/* "[Exam] students also check" Card */}
+            {/* More Category Exams */}
             <div
-              className="pl-card p-5 flex flex-col gap-3"
-              style={{ background: "var(--pl-paper)" }}
+              className="rounded-xl p-4 flex flex-col gap-3"
+              style={{
+                border: "1px solid var(--pl-line, #e4e1dd)",
+                background: "var(--pl-mist, #f4f3f1)",
+              }}
             >
               <h3
-                className="m-0 text-sm font-semibold"
-                style={{ color: "var(--pl-ink)" }}
-              >
-                {profile.name} students also check
-              </h3>
-              <ul className="m-0 p-0 list-none flex flex-col gap-1.5">
-                {[
-                  { label: `${profile.name} Overview & Highlights`, href: "#exam-highlights" },
-                  { label: `${profile.name} 10-Year Question Papers`, href: "#solved-papers" },
-                  { label: `${profile.name} Syllabus & Weightage`, href: "#syllabus-weightage" },
-                  { label: `${profile.name} Preparation Benefits`, href: "#benefits" },
-                  { label: "Interactive Practice Path", href: "/practice" },
-                  { label: "Spaced-Repetition Flashcards", href: "/flashcards" },
-                  { label: "Study Timetable Builder", href: "/study-timetable" },
-                  { label: "All Competitive Exams", href: "/exams" },
-                ].map((link) => (
-                  <li key={link.label}>
-                    {link.href.startsWith("#") ? (
-                      <a
-                        href={link.href}
-                        className="flex items-center justify-between py-1.5 text-xs font-medium transition-colors"
-                        style={{
-                          color: "var(--pl-ink-soft)",
-                          textDecoration: "none",
-                          borderBottom: "1px solid var(--pl-line)",
-                        }}
-                      >
-                        <span>{link.label}</span>
-                        <ChevronRight size={12} style={{ color: "var(--pl-ink-faint)" }} />
-                      </a>
-                    ) : (
-                      <Link
-                        href={link.href}
-                        className="flex items-center justify-between py-1.5 text-xs font-medium transition-colors"
-                        style={{
-                          color: "var(--pl-ink-soft)",
-                          textDecoration: "none",
-                          borderBottom: "1px solid var(--pl-line)",
-                        }}
-                      >
-                        <span>{link.label}</span>
-                        <ChevronRight size={12} style={{ color: "var(--pl-ink-faint)" }} />
-                      </Link>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Sibling Exams in Category */}
-            <div
-              className="pl-card p-5 flex flex-col gap-3"
-              style={{ background: "var(--pl-mist)" }}
-            >
-              <h3
-                className="m-0 text-sm font-semibold"
-                style={{ color: "var(--pl-ink)" }}
+                className="m-0 text-sm font-bold"
+                style={{ color: "var(--pl-ink, #231c26)" }}
               >
                 More {profile.category} PYQs
               </h3>
@@ -921,17 +1372,17 @@ export default function PyqPageView({ profile }: PyqPageViewProps) {
                     <Link
                       key={exam}
                       href={`/pyqs/${slugifyExam(exam)}`}
+                      className="px-2.5 py-1 rounded text-xs font-medium"
                       style={{
-                        padding: "5px 10px",
-                        borderRadius: 8,
-                        fontSize: "0.75rem",
-                        fontWeight: active ? 600 : 500,
                         textDecoration: "none",
-                        background: active ? "var(--pl-honey-soft)" : "var(--pl-paper)",
+                        background: active
+                          ? "var(--pl-honey-soft, #fdf1d8)"
+                          : "var(--pl-paper, #ffffff)",
                         border: active
-                          ? "1px solid var(--pl-honey-deep)"
-                          : "1px solid var(--pl-line)",
-                        color: "var(--pl-ink)",
+                          ? "1px solid var(--pl-honey-deep, #d9911e)"
+                          : "1px solid var(--pl-line, #e4e1dd)",
+                        color: "var(--pl-ink, #231c26)",
+                        fontWeight: active ? 700 : 500,
                       }}
                     >
                       {exam}

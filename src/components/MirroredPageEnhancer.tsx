@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import Link from "next/link";
+import { CheckCircle2, Eye, EyeOff, X } from "lucide-react";
 
 function slugifyName(name: string): string {
   return name
@@ -334,7 +336,8 @@ function bindLandingFlowInteractions(container: HTMLElement, root: HTMLElement) 
   window.addEventListener("scroll", onFlowScroll, { passive: true });
 }
 
-interface DirectoryTutor {
+interface RealHtmlTutor {
+  slug: string;
   name: string;
   initials: string;
   avatar: string;
@@ -344,166 +347,137 @@ interface DirectoryTutor {
   experience: string;
   rating: string;
   price: string;
+  lang: string;
   bio: string;
 }
 
-const CITY_NEIGHBORHOODS: Record<string, string[]> = {
-  delhi: ["South Delhi (Delhi)", "Rohini (Delhi)", "Dwarka (Delhi)", "Vasant Kunj (Delhi)", "Pitampura (Delhi)", "Lajpat Nagar (Delhi)"],
-  mumbai: ["Bandra (Mumbai)", "Andheri West (Mumbai)", "Powai (Mumbai)", "Dadar (Mumbai)", "Borivali (Mumbai)", "Lower Parel (Mumbai)"],
-  bangalore: ["Indiranagar (Bangalore)", "Koramangala (Bangalore)", "Whitefield (Bangalore)", "Jayanagar (Bangalore)", "HSR Layout (Bangalore)", "Malleshwaram (Bangalore)"],
-  bengaluru: ["Indiranagar (Bengaluru)", "Koramangala (Bengaluru)", "Whitefield (Bengaluru)", "Jayanagar (Bengaluru)", "HSR Layout (Bengaluru)", "Malleshwaram (Bengaluru)"],
-  hyderabad: ["Banjara Hills (Hyderabad)", "Madhapur (Hyderabad)", "Gachibowli (Hyderabad)", "Jubilee Hills (Hyderabad)", "Kondapur (Hyderabad)", "Secunderabad (Hyderabad)"],
-  chennai: ["Adyar (Chennai)", "Anna Nagar (Chennai)", "Velachery (Chennai)", "T. Nagar (Chennai)", "Mylapore (Chennai)", "Besant Nagar (Chennai)"],
-  pune: ["Kothrud (Pune)", "Baner (Pune)", "Viman Nagar (Pune)", "Aundh (Pune)", "Koregaon Park (Pune)", "Wakad (Pune)"],
-  kolkata: ["Salt Lake (Kolkata)", "Ballygunge (Kolkata)", "New Town (Kolkata)", "Park Street (Kolkata)", "Behala (Kolkata)", "Jadavpur (Kolkata)"],
-  ahmedabad: ["Navrangpura (Ahmedabad)", "Satellite (Ahmedabad)", "Bopal (Ahmedabad)", "Prahlad Nagar (Ahmedabad)", "Maninagar (Ahmedabad)", "Vastrapur (Ahmedabad)"],
-  jaipur: ["Malviya Nagar (Jaipur)", "Vaishali Nagar (Jaipur)", "Mansarovar (Jaipur)", "C-Scheme (Jaipur)", "Raja Park (Jaipur)", "Tonk Road (Jaipur)"],
-  uae: ["Dubai Marina (Dubai, UAE)", "Al Barsha (Dubai, UAE)", "Jumeirah (Dubai, UAE)", "Khalidiya (Abu Dhabi, UAE)", "Al Nahda (Sharjah, UAE)", "Bur Dubai (Dubai, UAE)"],
-  uk: ["Camden (London, UK)", "Kensington (London, UK)", "Didsbury (Manchester, UK)", "Edgbaston (Birmingham, UK)", "Headingley (Leeds, UK)", "Clifton (Bristol, UK)"],
-  usa: ["Manhattan (New York, USA)", "Palo Alto (California, USA)", "Austin (Texas, USA)", "Naperville (Illinois, USA)", "Edison (New Jersey, USA)", "Bellevue (Washington, USA)"],
-};
-
-const TUTOR_POOL = [
-  {
-    name: "Kanchan Dorvy",
-    exp: "8 years",
-    mode: "Online 1-on-1",
-    rating: "4.9",
-    price: "₹450/hr",
-    extra: "Physics",
-    avatar: "https://lh3.googleusercontent.com/d/1JOHpFvVbmFSVIPvrprt3LCSe8Anm3kiC=s600",
-  },
-  {
-    name: "Jyothi V Pillai",
-    exp: "12 years",
-    mode: "Online 1-on-1, Home tutor",
-    rating: "4.9",
-    price: "₹850/hr",
-    extra: "Calculus & Olympiad",
-    avatar: "https://lh3.googleusercontent.com/d/1IGbU_K0cSR3W0CzTi0yXcpDrMN8K2K_q=s600",
-  },
-  {
-    name: "Arjun Mehta",
-    exp: "5 years",
-    mode: "Online 1-on-1",
-    rating: "4.8",
-    price: "₹550/hr",
-    extra: "JEE Foundation",
-    avatar: "https://img.freepik.com/free-photo/young-bearded-man-with-striped-shirt_273609-5677.jpg",
-  },
-  {
-    name: "Neha Sharma",
-    exp: "7 years",
-    mode: "Online 1-on-1, Home tutor",
-    rating: "4.9",
-    price: "₹600/hr",
-    extra: "CBSE & ICSE",
-    avatar: "https://img.freepik.com/free-photo/portrait-smiling-young-woman_23-2149155767.jpg",
-  },
-  {
-    name: "Rohan Verma",
-    exp: "9 years",
-    mode: "Online 1-on-1",
-    rating: "4.9",
-    price: "₹700/hr",
-    extra: "Board Exam Prep",
-    avatar: "/tutor.webp",
-  },
-  {
-    name: "Ananya Iyer",
-    exp: "6 years",
-    mode: "Online 1-on-1",
-    rating: "4.8",
-    price: "₹500/hr",
-    extra: "IB & IGCSE",
-    avatar: "https://img.freepik.com/free-photo/portrait-young-indian-girl_23-2150913044.jpg",
-  },
-];
-
-function formatTitleCase(slug: string): string {
-  const upper: Record<string, string> = {
-    cbse: "CBSE", icse: "ICSE", ib: "IB", igcse: "IGCSE",
-    jee: "JEE", neet: "NEET", upsc: "UPSC", clat: "CLAT",
-    cat: "CAT", gate: "GATE", sat: "SAT", ielts: "IELTS",
-    uae: "UAE", uk: "UK", usa: "USA",
-  };
-  return slug
-    .split("-")
-    .filter(Boolean)
-    .map((w) => upper[w.toLowerCase()] || w[0].toUpperCase() + w.slice(1))
-    .join(" ");
-}
-
-function getTutorDirectoryData(pathname: string): {
+function extractRealTutorsFromDom(root: HTMLElement): {
+  section: HTMLElement | null;
   heading: string;
-  subline: string;
-  tutors: DirectoryTutor[];
+  tutors: RealHtmlTutor[];
 } {
-  const slug = pathname.replace(/^\/+|\/+$/g, "");
-  let subject = "Mathematics";
-  let city = "";
-
-  if (pathname.startsWith("/subjects/")) {
-    subject = formatTitleCase(slug.replace("subjects/", ""));
-  } else if (slug.includes("-tutor-in-")) {
-    const [subjPart, cityPart] = slug.split("-tutor-in-");
-    subject = formatTitleCase(subjPart);
-    city = formatTitleCase(cityPart);
-  } else if (pathname.startsWith("/exam/")) {
-    const parts = slug.replace("exam/", "").split("-preparation-");
-    const examName = formatTitleCase(parts[0] || "Exam");
-    subject = parts[1] ? `${examName} ${formatTitleCase(parts[1])}` : examName;
-  } else if (slug.startsWith("online-tuition-")) {
-    subject = formatTitleCase(slug.replace("online-tuition-", ""));
-  } else if (slug.endsWith("-tutor")) {
-    subject = formatTitleCase(slug.replace(/-tutor$/, ""));
+  const cards = Array.from(root.querySelectorAll<HTMLElement>(".tc-card"));
+  if (cards.length === 0) {
+    return { section: null, heading: "", tutors: [] };
   }
 
-  const cityKey = city.toLowerCase();
-  const defaultCities = ["South Delhi (Delhi)", "Indiranagar (Bangalore)", "Bandra (Mumbai)", "Kothrud (Pune)", "Banjara Hills (Hyderabad)", "Adyar (Chennai)"];
-  const locations = city
-    ? CITY_NEIGHBORHOODS[cityKey] || [
-        `Central ${city}`,
-        `North ${city}`,
-        `South ${city}`,
-        `East ${city}`,
-        `West ${city}`,
-        `${city} Metro`,
-      ]
-    : defaultCities;
+  const firstSection = cards[0].closest("section") as HTMLElement | null;
+  const headingEl = firstSection?.querySelector<HTMLElement>("h2, .tp-sec-ttl, .ep-sec-ttl");
+  const heading = headingEl?.textContent?.trim() || "Verified Tutors";
 
-  // Deterministic rotation so different subjects/cities feel varied
-  const seed = (subject.length + city.length) % TUTOR_POOL.length;
-  const tutors: DirectoryTutor[] = TUTOR_POOL.map((_, idx) => {
-    const base = TUTOR_POOL[(idx + seed) % TUTOR_POOL.length];
-    const parts = base.name.split(" ");
-    const initials = ((parts[0]?.[0] || "H") + (parts[parts.length - 1]?.[0] || "G")).toUpperCase();
-    return {
-      name: base.name,
+  const seen = new Set<string>();
+  const tutors: RealHtmlTutor[] = [];
+
+  for (const card of cards) {
+    let parsed: Record<string, unknown> | null = null;
+    const island = card.closest("astro-island");
+    const rawProps = island?.getAttribute("props");
+    if (rawProps) {
+      try {
+        const json = JSON.parse(rawProps);
+        const tutorTuple = json?.tutor;
+        if (Array.isArray(tutorTuple) && tutorTuple[1] && typeof tutorTuple[1] === "object") {
+          const obj = tutorTuple[1] as Record<string, unknown>;
+          const unwrap = (v: unknown): unknown => {
+            if (Array.isArray(v) && v.length === 2 && (v[0] === 0 || v[0] === 1)) {
+              if (v[0] === 1 && Array.isArray(v[1])) {
+                return (v[1] as unknown[]).map(unwrap);
+              }
+              return unwrap(v[1]);
+            }
+            if (v && typeof v === "object" && !Array.isArray(v)) {
+              const out: Record<string, unknown> = {};
+              for (const [k, val] of Object.entries(v)) out[k] = unwrap(val);
+              return out;
+            }
+            return v;
+          };
+          parsed = unwrap(obj) as Record<string, unknown>;
+        }
+      } catch {
+        parsed = null;
+      }
+    }
+
+    const name =
+      (typeof parsed?.name === "string" && parsed.name.trim()) ||
+      card.querySelector(".tc-name")?.textContent?.trim() ||
+      "";
+    if (!name || seen.has(name.toLowerCase())) continue;
+    seen.add(name.toLowerCase());
+
+    const slug =
+      (typeof parsed?.slug === "string" && parsed.slug.trim()) || slugifyName(name);
+    const avatar =
+      (typeof parsed?.profileImage === "string" && parsed.profileImage.trim()) ||
+      card.querySelector<HTMLImageElement>(".tc-avatar-img")?.getAttribute("src") ||
+      "";
+
+    const rawCity = typeof parsed?.city === "string" ? parsed.city.trim() : "";
+    const basedIn = rawCity && rawCity.toLowerCase() !== "india" ? rawCity : "Online (India)";
+
+    const skillsArr = Array.isArray(parsed?.skills)
+      ? (parsed.skills as unknown[]).filter((s): s is string => typeof s === "string" && Boolean(s.trim()))
+      : [];
+    const domPills = Array.from(card.querySelectorAll(".tc-pill"))
+      .map((el) => el.textContent?.trim() || "")
+      .filter(Boolean);
+    const subjects = Array.from(new Set(skillsArr.length > 0 ? skillsArr : domPills));
+
+    const mode =
+      (typeof parsed?.sessionMode === "string" && parsed.sessionMode.trim()) ||
+      "Online 1-on-1";
+
+    const rawExp =
+      parsed?.experience !== undefined && parsed?.experience !== null
+        ? String(parsed.experience).trim()
+        : card.querySelector(".tc-exp")?.textContent?.replace(/yrs?/i, "").trim() || "";
+    const experience = rawExp ? `${rawExp} yrs` : "Verified";
+
+    const rawRating =
+      parsed?.rating !== undefined && parsed?.rating !== null
+        ? String(parsed.rating).trim()
+        : card.querySelector(".tc-rating")?.textContent?.replace(/[^\d.]/g, "").trim() || "4.9";
+
+    const charges = parsed?.charges as { min?: number; max?: number } | undefined;
+    const price =
+      charges && typeof charges.min === "number" && charges.min > 0
+        ? `₹${charges.min}/hr`
+        : card.querySelector(".tc-price-val")?.textContent?.trim() || "Free Demo";
+
+    const lang =
+      (typeof parsed?.languages === "string" && parsed.languages.trim()) ||
+      card.querySelector(".tc-lang")?.textContent?.replace(/[^\w,\s]/g, "").trim() ||
+      "English, Hindi";
+
+    const bio =
+      (typeof parsed?.description === "string" && parsed.description.trim()) ||
+      card.querySelector(".tc-desc")?.textContent?.trim() ||
+      "";
+
+    const nameParts = name.split(/\s+/);
+    const initials = ((nameParts[0]?.[0] || "H") + (nameParts[nameParts.length - 1]?.[0] || "G")).toUpperCase();
+
+    tutors.push({
+      slug,
+      name,
       initials,
-      avatar: base.avatar,
-      basedIn: locations[idx % locations.length],
-      subjects: [subject, base.extra],
-      mode: base.mode,
-      experience: base.exp,
-      rating: base.rating,
-      price: base.price,
-      bio: `Verified ${subject} mentor${city ? ` in ${city}` : ""} offering structured 1-on-1 live sessions, concept clarity, and regular exam practice.`,
-    };
-  });
+      avatar,
+      basedIn,
+      subjects: subjects.length > 0 ? subjects : ["1-on-1 Tutoring"],
+      mode,
+      experience,
+      rating: rawRating,
+      price,
+      lang,
+      bio,
+    });
+  }
 
-  const heading = city
-    ? `${subject} Tutors in ${city}`
-    : `${subject} Tutors`;
-  const subline = city
-    ? `${tutors.length} verified ${subject} tutors listed in ${city} · 1-on-1 live & home options`
-    : `${tutors.length} verified ${subject} tutors currently listed · 1-on-1 live sessions`;
-
-  return { heading, subline, tutors };
+  return { section: firstSection, heading, tutors };
 }
 
-function buildTutorDirectorySection(pathname: string): HTMLElement {
-  const { heading, subline, tutors } = getTutorDirectoryData(pathname);
+function buildRealTutorDirectorySection(heading: string, tutors: RealHtmlTutor[]): HTMLElement {
   const wrapper = document.createElement("section");
   wrapper.className = "hg-tutor-directory";
   wrapper.dataset.hgTutorDirectory = "1";
@@ -515,14 +489,13 @@ function buildTutorDirectorySection(pathname: string): HTMLElement {
         ${heading}
       </h2>
       <p style="margin:0;font-size:13.5px;color:#5d5562;">
-        ${subline}
+        ${tutors.length} verified tutors available · 1-on-1 live sessions
       </p>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;">
       ${tutors
-        .map((t, idx) => {
-          const slug = slugifyName(t.name);
-          return `
+        .map(
+          (t, idx) => `
             <div
               class="hg-dir-card"
               data-tutor-idx="${idx}"
@@ -532,14 +505,19 @@ function buildTutorDirectorySection(pathname: string): HTMLElement {
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
                   <div style="display:flex;align-items:center;gap:12px;min-width:0;">
                     <div style="width:48px;height:48px;border-radius:12px;background:#fdf1d8;border:1px solid rgba(217,145,30,0.25);overflow:hidden;position:relative;flex-shrink:0;">
-                      <img
-                        src="${t.avatar}"
-                        alt="${t.name}"
-                        loading="lazy"
-                        style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;"
-                        onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';"
-                      />
-                      <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;color:#b8740f;font-weight:700;font-size:15px;">
+                      ${
+                        t.avatar
+                          ? `<img
+                              src="${t.avatar}"
+                              alt="${t.name}"
+                              loading="lazy"
+                              referrerpolicy="no-referrer"
+                              style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;"
+                              onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';"
+                            />`
+                          : ""
+                      }
+                      <div style="display:${t.avatar ? "none" : "flex"};width:100%;height:100%;align-items:center;justify-content:center;color:#b8740f;font-weight:700;font-size:15px;">
                         ${t.initials}
                       </div>
                     </div>
@@ -560,25 +538,28 @@ function buildTutorDirectorySection(pathname: string): HTMLElement {
                   <div><strong style="color:#231c26;font-weight:600;">Subjects:</strong> ${t.subjects.join(", ")}</div>
                   <div><strong style="color:#231c26;font-weight:600;">Teaching modes:</strong> ${t.mode}</div>
                   <div><strong style="color:#231c26;font-weight:600;">Experience:</strong> ${t.experience}</div>
+                  <div><strong style="color:#231c26;font-weight:600;">Fee:</strong> ${t.price}</div>
                 </div>
               </div>
               <a
-                href="/teacher/${slug}"
+                href="/teacher/${t.slug}"
                 class="hg-dir-profile-btn"
+                data-tutor-slug="${t.slug}"
                 data-tutor-name="${t.name}"
                 data-tutor-avatar="${t.avatar}"
                 data-tutor-subjects="${t.subjects.join("|")}"
                 data-tutor-exp="${t.experience}"
                 data-tutor-rating="${t.rating}"
                 data-tutor-price="${t.price}"
-                data-tutor-bio="${t.bio}"
+                data-tutor-lang="${t.lang}"
+                data-tutor-bio="${t.bio.replace(/"/g, "&quot;")}"
                 style="display:flex;align-items:center;justify-content:center;width:100%;padding:10px 14px;border-radius:999px;background:#ffffff;color:#231c26;border:1px solid #e4e1dd;font-size:13px;font-weight:600;text-decoration:none;transition:background 0.2s ease,border-color 0.2s ease;"
               >
                 View tutor profile
               </a>
             </div>
-          `;
-        })
+          `
+        )
         .join("")}
     </div>
   `;
@@ -594,7 +575,7 @@ function buildTutorDirectorySection(pathname: string): HTMLElement {
     });
     btn.addEventListener("click", () => {
       const name = btn.dataset.tutorName || "Verified Tutor";
-      const slug = slugifyName(name);
+      const slug = btn.dataset.tutorSlug || slugifyName(name);
       const subjects = (btn.dataset.tutorSubjects || "").split("|").filter(Boolean);
       try {
         sessionStorage.setItem(
@@ -605,10 +586,10 @@ function buildTutorDirectorySection(pathname: string): HTMLElement {
             img: btn.dataset.tutorAvatar || "",
             subjects,
             rating: btn.dataset.tutorRating || "4.9",
-            exp: btn.dataset.tutorExp || "6 years",
-            lang: "English, Hindi",
+            exp: btn.dataset.tutorExp || "",
+            lang: btn.dataset.tutorLang || "English, Hindi",
             desc: btn.dataset.tutorBio || "",
-            price: btn.dataset.tutorPrice || "₹550/hr",
+            price: btn.dataset.tutorPrice || "",
           })
         );
       } catch {
@@ -706,6 +687,15 @@ function buildUnifiedHeroSection({
   return section;
 }
 
+function isSubjectOrTutorPopupRoute(pathname: string | null): boolean {
+  if (!pathname || !isTutorLandingRoute(pathname)) return false;
+  if (pathname === "/tutors" || pathname === "/teach") return false;
+  if (pathname.startsWith("/teach-")) return false;
+  if (pathname.includes("-jobs")) return false;
+  if (pathname.startsWith("/homeguru-vs-")) return false;
+  return true;
+}
+
 export default function MirroredPageEnhancer({
   children,
 }: {
@@ -714,6 +704,56 @@ export default function MirroredPageEnhancer({
   const rootRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
   const pathname = usePathname();
+
+  const [showSignupPopup, setShowSignupPopup] = useState(false);
+  const [role, setRole] = useState<"student" | "tutor">("student");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPass, setShowPass] = useState(false);
+  const [formError, setFormError] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    const isFreeDemo = pathname === "/free-demo";
+    if (!isSubjectOrTutorPopupRoute(pathname) && !isFreeDemo) {
+      setShowSignupPopup(false);
+      return;
+    }
+    if (isFreeDemo) {
+      setRole("student");
+    }
+    setSubmitted(false);
+    setFormError("");
+    const timer = setTimeout(() => {
+      setShowSignupPopup(true);
+    }, 550);
+    return () => clearTimeout(timer);
+  }, [pathname]);
+
+  const handlePopupSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setFormError("");
+    if (!firstName.trim() || !lastName.trim() || !email.trim() || !phone.trim() || !password.trim()) {
+      setFormError("Please fill in all required fields.");
+      return;
+    }
+    if (!/^\d{10}$/.test(phone.trim())) {
+      setFormError("Phone number must be exactly 10 digits.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.com$/i.test(email.trim())) {
+      setFormError("Please enter a valid email address ending with .com.");
+      return;
+    }
+    if (password.length < 8) {
+      setFormError("Password must be at least 8 characters.");
+      return;
+    }
+    setSubmitted(true);
+  };
 
   useEffect(() => {
     const root = rootRef.current;
@@ -766,62 +806,48 @@ export default function MirroredPageEnhancer({
       }
     }
 
-    // 0b. Insert clean tutor directory cards (before "Choose Your City" on /subjects/*, or at top of main content on city/board/exam pages)
+    // 0b. Insert clean tutor directory cards & remove right-panel form on subject/city/board/exam pages
+    if (isSubjectOrTutorPopupRoute(pathname) && pathname) {
+      // Remove right-panel form sidebars and mobile lead forms
+      root
+        .querySelectorAll<HTMLElement>(
+          ".subj-right, .subj-mobile-form, .tp-hero-right, .tp-mob-form, .tutor-sidebar, .ep-aside, .ep-mob-form"
+        )
+        .forEach((el) => el.remove());
+
+      root.querySelectorAll<HTMLElement>("aside").forEach((aside) => {
+        if (aside.querySelector("form, input, .lf-btn")) {
+          aside.remove();
+        }
+      });
+
+      // Expand main left content cleanly now that the right form column is removed
+      const subjLeft = root.querySelector<HTMLElement>(".subj-left");
+      if (subjLeft) {
+        subjLeft.style.borderRight = "none";
+        subjLeft.style.borderBottom = "none";
+        subjLeft.style.maxWidth = "1160px";
+        subjLeft.style.margin = "0 auto";
+        subjLeft.style.padding = "32px 24px 64px";
+      }
+      root
+        .querySelectorAll<HTMLElement>(".ep-two-col, .tutor-layout-container, .tp-two-col")
+        .forEach((grid) => {
+          grid.style.display = "block";
+          grid.style.maxWidth = "1160px";
+          grid.style.margin = "0 auto";
+        });
+    }
+
     if (
       pathname &&
-      isTutorLandingRoute(pathname) &&
-      pathname !== "/tutors" &&
-      pathname !== "/teach" &&
-      !pathname.startsWith("/teach-") &&
-      !pathname.includes("-jobs") &&
-      !pathname.startsWith("/homeguru-vs-") &&
+      isSubjectOrTutorPopupRoute(pathname) &&
       !root.querySelector("[data-hg-tutor-directory='1']")
     ) {
-      const directory = buildTutorDirectorySection(pathname);
-
-      if (pathname.startsWith("/subjects/")) {
-        const subjLeft = root.querySelector<HTMLElement>(".subj-left");
-        const chooseCityLabel = Array.from(root.querySelectorAll<HTMLElement>("p")).find((p) =>
-          p.textContent?.toLowerCase().includes("choose your city")
-        );
-        if (subjLeft && chooseCityLabel) {
-          subjLeft.insertBefore(directory, chooseCityLabel);
-        } else if (subjLeft) {
-          subjLeft.appendChild(directory);
-        }
-      } else {
-        // Find all "Top ... Tutors" sections or legacy tutor grids
-        const legacyTutorSections = new Set<HTMLElement>();
-        root.querySelectorAll<HTMLElement>(".ep-tutor-grid, .tutor-grid, .tc-card").forEach((el) => {
-          const sec = el.closest("section");
-          if (sec) legacyTutorSections.add(sec);
-        });
-        root.querySelectorAll<HTMLElement>("h2, .tp-sec-ttl, .ep-sec-ttl").forEach((ttl) => {
-          const txt = ttl.textContent?.trim() || "";
-          if (/^top\s+.*\btutor/i.test(txt)) {
-            const sec = ttl.closest("section");
-            if (sec) legacyTutorSections.add(sec);
-          }
-        });
-
-        const sectionsArr = Array.from(legacyTutorSections);
-        if (sectionsArr.length > 0) {
-          sectionsArr[0].replaceWith(directory);
-          for (let i = 1; i < sectionsArr.length; i++) {
-            sectionsArr[i].remove();
-          }
-        } else {
-          const mainTarget =
-            root.querySelector<HTMLElement>(".tp-main") ||
-            root.querySelector<HTMLElement>(".ep-main") ||
-            root.querySelector<HTMLElement>(".tutor-main-content") ||
-            (root.querySelector<HTMLElement>(".hg-unified-tutor-hero")?.nextElementSibling
-              ?.firstElementChild as HTMLElement | null);
-
-          if (mainTarget) {
-            mainTarget.prepend(directory);
-          }
-        }
+      const { section: realTutorSection, heading, tutors } = extractRealTutorsFromDom(root);
+      if (realTutorSection && tutors.length > 0) {
+        const directory = buildRealTutorDirectorySection(heading, tutors);
+        realTutorSection.replaceWith(directory);
       }
     }
 
@@ -969,7 +995,7 @@ export default function MirroredPageEnhancer({
       });
     }
 
-    // 6b. Upgrade /free-demo: form attached on complete right side, subject logos, landing-page How It Works & FAQs
+    // 6b. Upgrade /free-demo: remove side form (student signup popup handles it), subject logos, landing-page How It Works & FAQs
     if (pathname === "/free-demo") {
       const mainEl = root.querySelector<HTMLElement>("main");
       const asideEl = root.querySelector<HTMLElement>("aside");
@@ -977,7 +1003,11 @@ export default function MirroredPageEnhancer({
       const leftCol = splitWrap?.firstElementChild as HTMLElement | null;
       const breadcrumbWrap = mainEl?.firstElementChild as HTMLElement | null;
 
-      if (mainEl && asideEl && splitWrap && leftCol && splitWrap.dataset.hgFreeDemoUpgraded !== "1") {
+      if (asideEl) {
+        asideEl.remove();
+      }
+
+      if (mainEl && splitWrap && leftCol && splitWrap.dataset.hgFreeDemoUpgraded !== "1") {
         splitWrap.dataset.hgFreeDemoUpgraded = "1";
         mainEl.style.background = "#ffffff";
 
@@ -986,24 +1016,9 @@ export default function MirroredPageEnhancer({
           breadcrumbWrap.style.padding = "16px clamp(20px, 4vw, 48px) 0";
         }
 
-        splitWrap.classList.add("hg-fd-split");
         splitWrap.style.cssText =
-          "max-width:1320px;margin:0 auto;padding:32px clamp(20px,4vw,48px) 56px;display:flex;gap:clamp(24px,3.5vw,48px);align-items:flex-start;justify-content:space-between;";
-        leftCol.style.cssText = "flex:1;min-width:0;display:flex;flex-direction:column;gap:32px;";
-        asideEl.classList.add("hg-fd-aside");
-        asideEl.style.cssText = "width:clamp(320px,34vw,420px);flex-shrink:0;margin-left:auto;position:sticky;top:88px;";
-
-        if (!root.querySelector("#hg-fd-responsive-style")) {
-          const styleTag = document.createElement("style");
-          styleTag.id = "hg-fd-responsive-style";
-          styleTag.textContent = `
-            @media (max-width: 767px) {
-              .hg-fd-split { flex-direction: column !important; gap: 32px !important; }
-              .hg-fd-aside { width: 100% !important; position: static !important; margin-left: 0 !important; }
-            }
-          `;
-          root.appendChild(styleTag);
-        }
+          "max-width:1320px;margin:0 auto;padding:32px clamp(20px,4vw,48px) 56px;display:flex;flex-direction:column;gap:32px;";
+        leftCol.style.cssText = "width:100%;min-width:0;display:flex;flex-direction:column;gap:32px;";
 
         // Add subject logos to "Popular Subjects for Free Demo"
         const sections = Array.from(leftCol.querySelectorAll<HTMLElement>(":scope > section"));
@@ -1104,8 +1119,29 @@ export default function MirroredPageEnhancer({
       });
     }
 
-    // 6d. Upgrade /how-it-works: full landing-page step flow for For Students & rich 4-step content for For Tutors
+    // 6d. Upgrade /how-it-works: editorial hero (screenshot-matched), step flow for For Students & Teachable-style cards for For Tutors
     if (pathname === "/how-it-works") {
+      const mainEl = root.querySelector<HTMLElement>("main");
+      if (mainEl) {
+        mainEl.style.paddingTop = "76px";
+        mainEl.style.background = "#ffffff";
+      }
+      const heroH1 = root.querySelector<HTMLElement>("h1");
+      const heroSec = heroH1?.closest("section") as HTMLElement | null;
+      if (heroSec && heroSec.dataset.hgHowHeroUpgraded !== "1") {
+        heroSec.dataset.hgHowHeroUpgraded = "1";
+        const heroSub = heroSec.querySelector("p")?.textContent?.trim() || "Find a verified tutor, book a free demo, and start learning 1-on-1 — all in under 5 minutes.";
+        heroSec.style.cssText =
+          "background:#ffffff;border-bottom:1px solid #e4e1dd;padding:clamp(72px,8vw,112px) 20px clamp(56px,6.5vw,88px);text-align:center;";
+        heroSec.innerHTML = `
+          <div style="max-width:780px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:20px;">
+            <span style="font-size:13px;font-weight:500;color:#4b4752;letter-spacing:0.01em;">— How HomeGuru works</span>
+            <h1 class="pl-display" style="margin:0;font-size:clamp(2.5rem,5.4vw,4.25rem);line-height:1.06;letter-spacing:-0.03em;font-weight:400;color:#111111;">${heroH1?.innerHTML || "How HomeGuru Works"}</h1>
+            <p style="margin:0;max-width:580px;font-size:clamp(0.95rem,1.5vw,1.0625rem);line-height:1.6;color:#4b4752;">${heroSub}</p>
+            <a href="/find-tutor" style="margin-top:6px;display:inline-flex;align-items:center;justify-content:center;background:#d9911e;color:#111111;font-size:14px;font-weight:600;padding:13px 28px;border-radius:999px;text-decoration:none;border:1px solid rgba(17,17,17,0.12);transition:transform 0.2s ease,background 0.2s ease;">Find a Tutor</a>
+          </div>
+        `;
+      }
       const sections = Array.from(root.querySelectorAll<HTMLElement>("section"));
       sections.forEach((sec) => {
         if (sec.dataset.hgHowPageUpgraded === "1") return;
@@ -1132,33 +1168,35 @@ export default function MirroredPageEnhancer({
         } else if (title === "for tutors") {
           sec.dataset.hgHowPageUpgraded = "1";
           const tutorSteps = [
-            { n: "01", title: "Create Your Tutor Profile", desc: "Sign up in 5 minutes, list your subjects, boards, qualifications, and teaching style, and set your own hourly fee (₹500–₹3,000+/hr)." },
-            { n: "02", title: "Complete Verification & Demo", desc: "Upload your ID and academic certificates, pass a quick subject check, and complete a short live demo evaluation to earn the HomeGuru Verified badge." },
-            { n: "03", title: "Teach 1-on-1 Live Online", desc: "Receive pre-matched student requests with zero cold calls or bidding wars. Teach from anywhere using built-in HD video, shared whiteboard, and Guru AI." },
-            { n: "04", title: "Get Paid Weekly, On Time", desc: "Track every completed session in your dashboard and receive reliable weekly payouts directly to your bank account." },
+            { title: "Create Your Tutor Profile", desc: "Sign up in 5 minutes, list your subjects, boards, qualifications, and teaching style, and set your own hourly fee (₹500–₹3,000+/hr)." },
+            { title: "Complete Verification & Demo", desc: "Upload your ID and academic certificates, pass a quick subject check, and complete a short live demo evaluation to earn the HomeGuru Verified badge." },
+            { title: "Teach 1-on-1 Live Online", desc: "Receive pre-matched student requests with zero cold calls or bidding wars. Teach from anywhere using built-in HD video, shared whiteboard, and Guru AI." },
+            { title: "Get Paid Weekly, On Time", desc: "Track every completed session in your dashboard and receive reliable weekly payouts directly to your bank account." },
           ];
-          const highlights = ["₹40k–₹1.2L+/mo Earning Potential", "100% Remote & Flexible", "Zero Batch Noise", "Guaranteed Weekly Payouts"];
 
           sec.innerHTML = `
-            <div style="padding:clamp(32px,5vw,56px) 0;">
-              <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px;">
+            <div style="padding:clamp(48px,6.5vw,84px) 0;">
+              <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:36px;">
                 <div>
-                  <p style="margin:0 0 8px;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6b6b6b;">For Tutors</p>
-                  <h2 style="margin:0;font-weight:400;font-size:clamp(1.75rem,3.2vw,2.5rem);line-height:1.1;letter-spacing:-0.03em;color:#111111;">Teach on your own terms, from anywhere.</h2>
+                  <p style="margin:0 0 10px;font-size:13px;font-weight:500;color:#4b4752;letter-spacing:0.01em;">— For Tutors</p>
+                  <h2 class="pl-display" style="margin:0;font-weight:400;font-size:clamp(2rem,3.8vw,3rem);line-height:1.08;letter-spacing:-0.025em;color:#111111;">Teach on your own terms, from anywhere.</h2>
                 </div>
                 <a href="/become-a-tutor" style="display:inline-flex;align-items:center;gap:8px;background:#111111;color:#ffffff;font-size:14px;font-weight:500;padding:12px 24px;border-radius:999px;text-decoration:none;">Become a Tutor →</a>
               </div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;">
-                ${highlights.map((h) => `<span style="font-size:12px;font-weight:500;color:#111111;background:#f7f6f4;border:1px solid rgba(17,17,17,0.08);padding:6px 12px;border-radius:999px;">✓ ${h}</span>`).join("")}
-              </div>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px;">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:18px;">
                 ${tutorSteps
                   .map(
-                    (s) => `
-                  <div style="background:#ffffff;border:1px solid rgba(17,17,17,0.1);border-radius:16px;padding:24px 22px;display:flex;flex-direction:column;gap:12px;">
-                    <span style="font-family:ui-monospace,monospace;font-size:12px;font-weight:600;letter-spacing:0.08em;color:#d9911e;">[ ${s.n} ]</span>
-                    <h3 style="margin:0;font-size:1.1rem;font-weight:600;color:#111111;line-height:1.3;">${s.title}</h3>
-                    <p style="margin:0;font-size:13.5px;color:#5d5562;line-height:1.65;">${s.desc}</p>
+                    (s, idx) => `
+                  <div
+                    data-hg-tutor-card
+                    data-hg-card-idx="${idx}"
+                    style="background:#f3f3f1;border-radius:14px;padding:28px 24px 36px;min-height:290px;display:flex;flex-direction:column;justify-content:flex-start;will-change:transform;transition:transform 0.12s linear;"
+                  >
+                    <span aria-hidden="true" style="width:24px;height:24px;border-radius:999px;background:#111111;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;margin-bottom:28px;flex-shrink:0;">
+                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L4.9 8.6L9.5 3.6" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <h3 class="pl-display" style="margin:0 0 12px;font-size:1.3rem;font-weight:400;color:#111111;line-height:1.25;letter-spacing:-0.015em;">${s.title}</h3>
+                    <p style="margin:0;font-size:13.5px;color:#4b4752;line-height:1.6;">${s.desc}</p>
                   </div>
                 `
                   )
@@ -1166,6 +1204,45 @@ export default function MirroredPageEnhancer({
               </div>
             </div>
           `;
+
+          const cards = Array.from(sec.querySelectorAll<HTMLElement>("[data-hg-tutor-card]"));
+          const startOffsets = [28, 112, 28, 112];
+          let rafId = 0;
+
+          const updateCardsOnScroll = () => {
+            rafId = 0;
+            if (window.innerWidth < 768) {
+              cards.forEach((card) => {
+                card.style.transform = "translate3d(0, 0px, 0)";
+              });
+              return;
+            }
+            const rect = sec.getBoundingClientRect();
+            const vh = window.innerHeight || 800;
+            // progress = 0 when section enters bottom of viewport; 1 when section top reaches ~32% from top
+            const startY = vh * 0.92;
+            const endY = vh * 0.28;
+            const raw = (startY - rect.top) / (startY - endY);
+            const progress = Math.max(0, Math.min(1, raw));
+            // smooth ease-out curve so cards settle cleanly into a straight line
+            const eased = 1 - Math.pow(1 - progress, 2);
+
+            cards.forEach((card, idx) => {
+              const offset = startOffsets[idx % startOffsets.length];
+              const currentY = offset * (1 - eased);
+              card.style.transform = `translate3d(0, ${currentY.toFixed(2)}px, 0)`;
+            });
+          };
+
+          const onScroll = () => {
+            if (!rafId) {
+              rafId = window.requestAnimationFrame(updateCardsOnScroll);
+            }
+          };
+
+          updateCardsOnScroll();
+          window.addEventListener("scroll", onScroll, { passive: true });
+          window.addEventListener("resize", onScroll, { passive: true });
         }
       });
     }
@@ -2043,6 +2120,469 @@ export default function MirroredPageEnhancer({
   return (
     <div ref={rootRef} className="hg-mirrored-root pl">
       {children}
+
+      {showSignupPopup && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Create your HomeGuru account"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowSignupPopup(false);
+          }}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 99999,
+            background: "rgba(17, 17, 17, 0.45)",
+            backdropFilter: "blur(4px)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "16px",
+          }}
+        >
+          <div
+            style={{
+              position: "relative",
+              width: "100%",
+              maxWidth: 500,
+              maxHeight: "92vh",
+              overflowY: "auto",
+              background: "#faf9f6",
+              borderRadius: 28,
+              border: "1px solid #e4e1dd",
+              boxShadow: "0 28px 70px rgba(17, 17, 17, 0.24)",
+              padding: "clamp(24px, 4vw, 34px) clamp(20px, 4vw, 32px) 22px",
+            }}
+          >
+            {/* Close button */}
+            <button
+              type="button"
+              aria-label="Close signup popup"
+              onClick={() => setShowSignupPopup(false)}
+              style={{
+                position: "absolute",
+                top: 18,
+                right: 18,
+                width: 32,
+                height: 32,
+                borderRadius: "999px",
+                border: "none",
+                background: "transparent",
+                color: "#8c8591",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                cursor: "pointer",
+              }}
+            >
+              <X size={18} />
+            </button>
+
+            {/* Top Toggle Pill (hidden on /free-demo which is Student-only) */}
+            {pathname !== "/free-demo" && (
+              <div style={{ display: "flex", justifyContent: "center", marginBottom: 18 }}>
+                <div
+                  style={{
+                    display: "inline-flex",
+                    background: "#f1efe9",
+                    borderRadius: 999,
+                    padding: 4,
+                    gap: 4,
+                  }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setRole("student")}
+                    style={{
+                      padding: "7px 22px",
+                      borderRadius: 999,
+                      border: "none",
+                      fontSize: "0.8125rem",
+                      fontWeight: 600,
+                      cursor: "pointer",
+                      background: role === "student" ? "#111111" : "transparent",
+                      color: role === "student" ? "#ffffff" : "#5d5562",
+                      transition: "all 0.15s ease",
+                    }}
+                  >
+                    Student
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRole("tutor")}
+                    style={{
+                      padding: "7px 22px",
+                      borderRadius: 999,
+                      border: "none",
+                      fontSize: "0.8125rem",
+                      fontWeight: 600,
+                      cursor: "pointer",
+                      background: role === "tutor" ? "#111111" : "transparent",
+                      color: role === "tutor" ? "#ffffff" : "#5d5562",
+                      transition: "all 0.15s ease",
+                    }}
+                  >
+                    Tutor
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Heading */}
+            <div style={{ marginBottom: 20 }}>
+              <h2
+                className="pl-display"
+                style={{
+                  margin: "0 0 6px",
+                  fontSize: "clamp(1.65rem, 3.2vw, 2.05rem)",
+                  color: "#231c26",
+                  fontWeight: 400,
+                  letterSpacing: "-0.03em",
+                  lineHeight: 1.1,
+                }}
+              >
+                {role === "student" ? "Start learning today" : "Start teaching today"}
+              </h2>
+              <p style={{ margin: 0, fontSize: "0.875rem", color: "#5d5562" }}>
+                {role === "student"
+                  ? "Create your student account — it's free"
+                  : "Create your tutor account — ₹599 (incl. GST) / year"}
+              </p>
+            </div>
+
+            {submitted ? (
+              <div
+                style={{
+                  background: "#fdf1d8",
+                  border: "1px solid rgba(217, 145, 30, 0.35)",
+                  borderRadius: 16,
+                  padding: "22px 18px",
+                  textAlign: "center",
+                }}
+              >
+                <CheckCircle2 size={30} style={{ color: "#d9911e", margin: "0 auto 10px" }} />
+                <p style={{ margin: "0 0 6px", fontSize: "1.05rem", fontWeight: 600, color: "#231c26" }}>
+                  Welcome to HomeGuru, {firstName}!
+                </p>
+                <p style={{ margin: "0 0 16px", fontSize: "0.84rem", color: "#5d5562", lineHeight: 1.55 }}>
+                  Your {role} account request has been received. Our team will reach out on{" "}
+                  <strong>{phone}</strong> shortly.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setShowSignupPopup(false)}
+                  style={{
+                    padding: "10px 22px",
+                    borderRadius: 999,
+                    border: "none",
+                    background: "#111111",
+                    color: "#ffffff",
+                    fontSize: "0.84rem",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  Continue browsing
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handlePopupSubmit} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                {/* PERSONAL INFO */}
+                <div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
+                    <span
+                      style={{
+                        fontSize: "0.6875rem",
+                        fontWeight: 700,
+                        letterSpacing: "0.08em",
+                        textTransform: "uppercase",
+                        color: "#231c26",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      Personal Info
+                    </span>
+                    <span style={{ flex: 1, height: 1, background: "#e4e1dd" }} />
+                  </div>
+
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 10 }}>
+                    <div>
+                      <label
+                        style={{
+                          display: "block",
+                          fontSize: "0.65rem",
+                          fontWeight: 600,
+                          letterSpacing: "0.06em",
+                          textTransform: "uppercase",
+                          color: "#8c8591",
+                          marginBottom: 4,
+                        }}
+                      >
+                        First Name
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="Ravi"
+                        value={firstName}
+                        onChange={(e) => setFirstName(e.target.value)}
+                        style={{
+                          width: "100%",
+                          padding: "10px 12px",
+                          borderRadius: 10,
+                          border: "1px solid #e4e1dd",
+                          background: "#ffffff",
+                          fontSize: "0.875rem",
+                          color: "#231c26",
+                          outline: "none",
+                        }}
+                      />
+                    </div>
+                    <div>
+                      <label
+                        style={{
+                          display: "block",
+                          fontSize: "0.65rem",
+                          fontWeight: 600,
+                          letterSpacing: "0.06em",
+                          textTransform: "uppercase",
+                          color: "#8c8591",
+                          marginBottom: 4,
+                        }}
+                      >
+                        Last Name
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="Sharma"
+                        value={lastName}
+                        onChange={(e) => setLastName(e.target.value)}
+                        style={{
+                          width: "100%",
+                          padding: "10px 12px",
+                          borderRadius: 10,
+                          border: "1px solid #e4e1dd",
+                          background: "#ffffff",
+                          fontSize: "0.875rem",
+                          color: "#231c26",
+                          outline: "none",
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+                    <div>
+                      <label
+                        style={{
+                          display: "block",
+                          fontSize: "0.65rem",
+                          fontWeight: 600,
+                          letterSpacing: "0.06em",
+                          textTransform: "uppercase",
+                          color: "#8c8591",
+                          marginBottom: 4,
+                        }}
+                      >
+                        Email Address
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        placeholder="ravi@example.com"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        style={{
+                          width: "100%",
+                          padding: "10px 12px",
+                          borderRadius: 10,
+                          border: "1px solid #e4e1dd",
+                          background: "#ffffff",
+                          fontSize: "0.875rem",
+                          color: "#231c26",
+                          outline: "none",
+                        }}
+                      />
+                    </div>
+                    <div>
+                      <label
+                        style={{
+                          display: "block",
+                          fontSize: "0.65rem",
+                          fontWeight: 600,
+                          letterSpacing: "0.06em",
+                          textTransform: "uppercase",
+                          color: "#8c8591",
+                          marginBottom: 4,
+                        }}
+                      >
+                        Phone Number
+                      </label>
+                      <input
+                        type="tel"
+                        required
+                        maxLength={10}
+                        inputMode="numeric"
+                        placeholder="98765 43210"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
+                        style={{
+                          width: "100%",
+                          padding: "10px 12px",
+                          borderRadius: 10,
+                          border: "1px solid #e4e1dd",
+                          background: "#ffffff",
+                          fontSize: "0.875rem",
+                          color: "#231c26",
+                          outline: "none",
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* SECURITY */}
+                <div style={{ marginTop: 2 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
+                    <span
+                      style={{
+                        fontSize: "0.6875rem",
+                        fontWeight: 700,
+                        letterSpacing: "0.08em",
+                        textTransform: "uppercase",
+                        color: "#231c26",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      Security
+                    </span>
+                    <span style={{ flex: 1, height: 1, background: "#e4e1dd" }} />
+                  </div>
+
+                  <label
+                    style={{
+                      display: "block",
+                      fontSize: "0.65rem",
+                      fontWeight: 600,
+                      letterSpacing: "0.06em",
+                      textTransform: "uppercase",
+                      color: "#8c8591",
+                      marginBottom: 4,
+                    }}
+                  >
+                    Password
+                  </label>
+                  <div style={{ position: "relative" }}>
+                    <input
+                      type={showPass ? "text" : "password"}
+                      required
+                      minLength={8}
+                      placeholder="Min. 8 characters"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      style={{
+                        width: "100%",
+                        padding: "10px 40px 10px 12px",
+                        borderRadius: 10,
+                        border: "1px solid #e4e1dd",
+                        background: "#ffffff",
+                        fontSize: "0.875rem",
+                        color: "#231c26",
+                        outline: "none",
+                      }}
+                    />
+                    <button
+                      type="button"
+                      aria-label={showPass ? "Hide password" : "Show password"}
+                      onClick={() => setShowPass(!showPass)}
+                      style={{
+                        position: "absolute",
+                        right: 10,
+                        top: "50%",
+                        transform: "translateY(-50%)",
+                        background: "none",
+                        border: "none",
+                        cursor: "pointer",
+                        color: "#8c8591",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
+                    </button>
+                  </div>
+                </div>
+
+                {formError && (
+                  <div
+                    style={{
+                      padding: "9px 12px",
+                      borderRadius: 8,
+                      background: "#fef2f2",
+                      border: "1px solid #fecaca",
+                      color: "#b91c1c",
+                      fontSize: "0.78rem",
+                      fontWeight: 500,
+                    }}
+                  >
+                    {formError}
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  style={{
+                    width: "100%",
+                    marginTop: 4,
+                    padding: "12px 18px",
+                    borderRadius: 10,
+                    border: "none",
+                    background: "#111111",
+                    color: "#ffffff",
+                    fontSize: "0.9rem",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  Create Account →
+                </button>
+
+                <p style={{ margin: 0, textAlign: "center", fontSize: "0.74rem", color: "#8c8591" }}>
+                  By signing up you agree to our{" "}
+                  <Link href="/terms-of-use" style={{ color: "#5d5562", textDecoration: "underline" }}>
+                    Terms
+                  </Link>{" "}
+                  &amp;{" "}
+                  <Link href="/privacy-policy" style={{ color: "#5d5562", textDecoration: "underline" }}>
+                    Privacy Policy
+                  </Link>
+                </p>
+              </form>
+            )}
+
+            {/* Bottom Brand Strip matching first screenshot */}
+            <div
+              style={{
+                marginTop: 18,
+                paddingTop: 14,
+                borderTop: "1px solid #e4e1dd",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 10,
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.webp" alt="HomeGuru" style={{ height: 22, width: "auto" }} />
+              <span style={{ color: "#d4d0c8" }}>|</span>
+              <span style={{ fontSize: "0.78rem", color: "#5d5562" }}>Learn without limits.</span>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

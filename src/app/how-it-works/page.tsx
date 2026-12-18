@@ -1,17 +1,25 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import MirroredPage from "@/components/MirroredPage";
-import { fetchMirroredPage } from "@/lib/liveMirror";
+import PageShell from "@/components/PageShell";
+import HowItWorksClient from "./HowItWorksClient";
 
-export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "How HomeGuru Works — 1-on-1 Online Tutoring | HomeGuru",
+  description:
+    "Find a verified tutor, book a free demo, and start learning 1-on-1 — all in under 5 minutes on HomeGuru.",
+};
 
-export async function generateMetadata(): Promise<Metadata> {
-  const data = await fetchMirroredPage("/how-it-works");
-  return { title: data?.title || "How It Works | HomeGuru", description: data?.description };
-}
-
-export default async function HowItWorksPage() {
-  const data = await fetchMirroredPage("/how-it-works");
-  if (!data) notFound();
-  return <MirroredPage data={data} />;
+export default function HowItWorksPage() {
+  return (
+    <PageShell>
+      <main
+        className="pl flex-1"
+        style={{
+          background: "var(--pl-paper)",
+          minHeight: "100vh",
+        }}
+      >
+        <HowItWorksClient />
+      </main>
+    </PageShell>
+  );
 }

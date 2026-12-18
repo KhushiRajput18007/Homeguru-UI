@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import PageShell from "@/components/PageShell";
-import FindTutorClient from "./FindTutorClient";
+import { notFound } from "next/navigation";
+import MirroredPage from "@/components/MirroredPage";
+import { fetchMirroredPage } from "@/lib/liveMirror";
 
-export const metadata: Metadata = {
-  title: "Find Your Perfect Tutor — 10,000+ Verified 1-on-1 Tutors | HomeGuru",
-  description:
-    "Search and book verified 1-on-1 online tutors for Maths, Physics, Chemistry, Biology, English, Coding, Music, Hindi & more.",
-};
+export const dynamic = "force-dynamic";
 
-export default function FindTutorPage() {
-  return (
-    <PageShell>
-      <Suspense fallback={<div className="min-h-screen bg-white" />}>
-        <FindTutorClient />
-      </Suspense>
-    </PageShell>
-  );
+export async function generateMetadata(): Promise<Metadata> {
+  const data = await fetchMirroredPage("/find-tutor");
+  return { title: data?.title || "Find Your Perfect Tutor | HomeGuru", description: data?.description };
+}
+
+export default async function FindTutorPage() {
+  const data = await fetchMirroredPage("/find-tutor");
+  if (!data) notFound();
+  return <MirroredPage data={data} />;
 }
