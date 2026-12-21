@@ -105,7 +105,7 @@ export default function FocusInsightsModal({
               label: "Tasks Done",
             },
             {
-              icon: <Trophy className="w-4 h-4 text-[#F59E0B]" />,
+              icon: <Trophy className="w-4 h-4 text-[#f47523]" />,
               value: `#${yourRank}`,
               label: "Your Rank",
             },
@@ -193,7 +193,7 @@ export default function FocusInsightsModal({
                         style={{
                           height: `${heightPct}%`,
                           background: isToday
-                            ? "linear-gradient(180deg, #231c26 0%, #d9911e 100%)"
+                            ? "linear-gradient(180deg, #231c26 0%, #f47523 100%)"
                             : day.mins > 0
                             ? "#D9D3F8"
                             : "#e4e1dd",
@@ -219,7 +219,7 @@ export default function FocusInsightsModal({
                 key={entry.name}
                 className="flex items-center justify-between px-4 py-3 rounded-2xl"
                 style={{
-                  background: entry.isYou ? "#fdf1d8" : "#ffffff",
+                  background: entry.isYou ? "#fff1e6" : "#ffffff",
                   border: entry.isYou
                     ? "1.5px solid #231c26"
                     : "1px solid #e4e1dd",
@@ -235,7 +235,7 @@ export default function FocusInsightsModal({
                           : idx === 1
                           ? "#F1F5F9"
                           : idx === 2
-                          ? "#fdf1d8"
+                          ? "#fff1e6"
                           : "#F4F4F5",
                       color:
                         idx === 0

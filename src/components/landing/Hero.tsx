@@ -32,7 +32,7 @@ export default function Hero() {
                 fontSize: "clamp(2.35rem, 4.6vw, 3.9rem)",
               }}
             >
-              Learn anything, 1 <span style={{ color: "#f59e0b" }}>on</span> 1 with the right tutor.
+              Learn anything, 1 <span style={{ color: "#f47523" }}>on</span> 1 with the right tutor.
             </h1>
           </div>
 

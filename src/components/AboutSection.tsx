@@ -27,7 +27,7 @@ export default function AboutSection() {
         <div className="flex flex-col gap-5">
           {/* Eyebrow */}
           <div className="inline-flex items-center gap-2.5 w-fit">
-            <span className="w-7 h-7 rounded-full bg-[#fdf1d8] border border-[#231c26]/15 flex items-center justify-center text-[#231c26] shrink-0">
+            <span className="w-7 h-7 rounded-full bg-[#fff1e6] border border-[#231c26]/15 flex items-center justify-center text-[#231c26] shrink-0">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="14"
@@ -91,7 +91,7 @@ export default function AboutSection() {
                 className="flex flex-col items-center text-center justify-center gap-1.5 px-2.5 py-3.5 rounded-2xl bg-white border border-[#e4e1dd] transition-all duration-200 hover:border-[#ddd] hover:shadow-[0_6px_20px_rgba(0,0,0,0.05)] hover:-translate-y-0.5"
               >
                 <div className="flex items-center justify-center gap-1.5">
-                  <span className="w-6 h-6 rounded-full bg-[#fdf1d8] text-[#231c26] flex items-center justify-center shrink-0">
+                  <span className="w-6 h-6 rounded-full bg-[#fff1e6] text-[#231c26] flex items-center justify-center shrink-0">
                     <Icon className="w-3 h-3" strokeWidth={2.2} />
                   </span>
                   <span className="font-season-mix text-[19px] xl:text-[21px] text-[#111] leading-none tracking-tight whitespace-nowrap">
@@ -128,7 +128,7 @@ export default function AboutSection() {
               />
             </svg>
 
-            <div className="relative w-full aspect-[460/360] overflow-hidden rounded-[28px] border border-[#e4e1dd] bg-[#fdf1d8] shadow-[0_12px_32px_rgba(0,0,0,0.06)]">
+            <div className="relative w-full aspect-[460/360] overflow-hidden rounded-[28px] border border-[#e4e1dd] bg-[#fff1e6] shadow-[0_12px_32px_rgba(0,0,0,0.06)]">
               <img loading="lazy" decoding="async"
                 src="/videocall-new.webp"
                 alt="HomeGuru tutor guiding a student during a personalised 1-on-1 session"

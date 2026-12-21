@@ -154,8 +154,8 @@ export default function FindTutorClient() {
               letterSpacing: "0.14em",
               textTransform: "uppercase",
               color: "#231c26",
-              background: "#fdf1d8",
-              border: "1px solid #fdf1d8",
+              background: "#fff1e6",
+              border: "1px solid #fff1e6",
               padding: "5px 12px",
               borderRadius: 999,
               marginBottom: 14,
@@ -241,7 +241,7 @@ export default function FindTutorClient() {
                     fontWeight: 500,
                     cursor: "pointer",
                     border: selectedSubject === sub ? "1px solid #231c26" : "1px solid #e4e1dd",
-                    background: selectedSubject === sub ? "#fdf1d8" : "#fff",
+                    background: selectedSubject === sub ? "#fff1e6" : "#fff",
                     color: selectedSubject === sub ? "#231c26" : "#5d5562",
                   }}
                 >

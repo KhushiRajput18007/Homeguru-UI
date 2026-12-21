@@ -19,10 +19,10 @@ const C = {
   inkFaint:  "#8c8591",   // pl-ink-faint
   line:      "#e4e1dd",   // pl-line
   accent:    "#231c26",   // dark ink pill (matches site buttons)
-  accentBg:  "#fdf1d8",   // pl-honey-soft
-  honey:     "#d9911e",   // pl-honey-deep
+  accentBg:  "#fff1e6",   // pl-honey-soft
+  honey:     "#f47523",   // pl-honey-deep
   success:   "#231c26",   // ink — primary accent for active/progress states
-  successBg: "#fdf1d8",  // honey-soft tint
+  successBg: "#fff1e6",  // honey-soft tint
 };
 
 /* ─── Types ─── */

@@ -24,13 +24,13 @@ export const CATEGORY_META: Record<
   stem: {
     label: "Maths & Science",
     dot: "#231c26",
-    bg: "#fdf1d8",
+    bg: "#fff1e6",
     text: "#4A38BD",
   },
   languages: {
     label: "Languages & Humanities",
     dot: "#231c26",
-    bg: "#fdf1d8",
+    bg: "#fff1e6",
     text: "#231c26",
   },
   exam: {

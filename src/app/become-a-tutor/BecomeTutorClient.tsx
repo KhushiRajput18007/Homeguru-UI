@@ -135,7 +135,7 @@ export default function BecomeTutorClient() {
           height: 26px;
           border-radius: 50%;
           border: 2.5px solid #fde6c4;
-          border-top-color: #d9911e;
+          border-top-color: #f47523;
           animation: journeySpinner 0.7s linear infinite;
           flex-shrink: 0;
         }
@@ -149,8 +149,8 @@ export default function BecomeTutorClient() {
           position: absolute;
           inset: 0;
           background-image:
-            linear-gradient(to right, rgba(217, 145, 30, 0.14) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(217, 145, 30, 0.14) 1px, transparent 1px);
+            linear-gradient(to right, rgba(244, 117, 35, 0.14) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(244, 117, 35, 0.14) 1px, transparent 1px);
           background-size: 48px 48px;
           background-position: 24px 24px;
           animation: gridReveal 2500ms cubic-bezier(0.22, 1, 0.36, 1) 0s 1 normal forwards;
@@ -184,7 +184,7 @@ export default function BecomeTutorClient() {
           cursor: pointer;
         }
         .context-item:hover {
-          background: #fdf1d8;
+          background: #fff1e6;
         }
         .progress-check-item {
           display: flex;
@@ -273,7 +273,7 @@ export default function BecomeTutorClient() {
           {submitted ? (
             <div style={{ background: "var(--pl-honey-soft)", border: "1px solid var(--pl-line)", borderRadius: 16, padding: "24px 20px" }}>
               <div className="flex items-center gap-2 mb-2">
-                <CheckCircle2 size={20} style={{ color: "#d9911e" }} />
+                <CheckCircle2 size={20} style={{ color: "#f47523" }} />
                 <p style={{ fontSize: "1.0625rem", fontWeight: 600, color: "#111111", margin: 0 }}>
                   Welcome to HomeGuru, {firstName}!
                 </p>
@@ -414,7 +414,7 @@ export default function BecomeTutorClient() {
             position: "relative",
             borderRadius: 24,
             background: "linear-gradient(160deg, #fdf7eb 0%, #faf1df 100%)",
-            border: "1px solid rgba(217, 145, 30, 0.16)",
+            border: "1px solid rgba(244, 117, 35, 0.16)",
             padding: "clamp(24px, 3.2vw, 36px)",
             display: "flex",
             flexDirection: "column",
@@ -436,7 +436,7 @@ export default function BecomeTutorClient() {
                 padding: "5px 12px",
                 borderRadius: 999,
                 background: "#ffffff",
-                border: "1px solid rgba(217, 145, 30, 0.25)",
+                border: "1px solid rgba(244, 117, 35, 0.25)",
                 fontSize: "0.6875rem",
                 fontWeight: 600,
                 letterSpacing: "0.08em",
@@ -461,7 +461,7 @@ export default function BecomeTutorClient() {
               Become a Tutor
               <br />
               on <span style={{ color: "#0A2156", fontWeight: 500 }}>Home</span>
-              <span style={{ color: "#d9911e", fontWeight: 500 }}>Guru</span>
+              <span style={{ color: "#f47523", fontWeight: 500 }}>Guru</span>
             </h2>
             <p style={{ margin: 0, fontSize: "0.875rem", color: "#5d5562", lineHeight: 1.6 }}>
               Join 10,000+ verified tutors teaching 1-on-1 across India.
@@ -521,7 +521,7 @@ export default function BecomeTutorClient() {
                       width: 20,
                       height: 20,
                       borderRadius: 4,
-                      background: "#d9911e",
+                      background: "#f47523",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -579,9 +579,9 @@ export default function BecomeTutorClient() {
                         <svg width="28" height="28" viewBox="0 0 40 40" fill="none" aria-hidden="true">
                           <path
                             d="M7.03516 6.5H16.4238C17.0868 6.5 17.7226 6.76367 18.1914 7.23242L18.9346 7.97461C19.5909 8.63094 20.481 8.99994 21.4092 9H33C34.3807 9 35.5 10.1193 35.5 11.5V14.5C35.5 15.8807 34.3807 17 33 17H7.09961C5.73032 17 4.61565 15.8985 4.59961 14.5293L4.53516 9.0293C4.51894 7.63729 5.64306 6.5 7.03516 6.5Z"
-                            fill="#fdf1d8"
+                            fill="#fff1e6"
                           />
-                          <rect x="4" y="13" width="32" height="20" rx="4" fill="#ffc565" stroke="#d9911e" strokeWidth="1.5" />
+                          <rect x="4" y="13" width="32" height="20" rx="4" fill="#f47523" stroke="#f47523" strokeWidth="1.5" />
                         </svg>
                       </div>
                       <span style={{ fontSize: 10.5, fontWeight: 500, color: "#3f3f46", textAlign: "center", lineHeight: 1.25 }}>
@@ -603,7 +603,7 @@ export default function BecomeTutorClient() {
                   }}
                 >
                   <span>Help</span>
-                  <span style={{ color: "#d9911e", fontWeight: 600 }}>Add</span>
+                  <span style={{ color: "#f47523", fontWeight: 600 }}>Add</span>
                 </div>
               </div>
             </div>
@@ -668,7 +668,7 @@ export default function BecomeTutorClient() {
                               width: 26,
                               height: 26,
                               borderRadius: "50%",
-                              background: "#fdf1d8",
+                              background: "#fff1e6",
                               border: "1.5px solid #ede8e3",
                               display: "flex",
                               alignItems: "center",
@@ -678,7 +678,7 @@ export default function BecomeTutorClient() {
                           >
                             <svg width="13" height="13" viewBox="0 0 20 20" aria-hidden="true">
                               <path
-                                fill="#b8740f"
+                                fill="#d85e10"
                                 d="M15.188 5.11a.5.5 0 0 1 .752.626l-.056.084-7.5 9a.5.5 0 0 1-.738.033l-3.5-3.5-.064-.078a.501.501 0 0 1 .693-.693l.078.064 3.113 3.113 7.15-8.58z"
                               />
                             </svg>
@@ -780,7 +780,7 @@ export default function BecomeTutorClient() {
                           width: 28,
                           height: 28,
                           borderRadius: 8,
-                          background: "#fdf1d8",
+                          background: "#fff1e6",
                           border: "1px solid #ede8e3",
                           display: "flex",
                           alignItems: "center",
@@ -788,7 +788,7 @@ export default function BecomeTutorClient() {
                           flexShrink: 0,
                         }}
                       >
-                        <Icon size={14} color="#d9911e" />
+                        <Icon size={14} color="#f47523" />
                       </div>
                       <span style={{ fontSize: 12.5, color: "#555555", flex: 1 }}>{name}</span>
                     </div>

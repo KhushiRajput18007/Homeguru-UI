@@ -154,7 +154,7 @@ function Stars({ count }: { count: number }) {
           width="14"
           height="14"
           viewBox="0 0 24 24"
-          fill={i < count ? "#f59e0b" : "#e4e1dd"}
+          fill={i < count ? "#f47523" : "#e4e1dd"}
         >
           <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
         </svg>
@@ -481,7 +481,7 @@ function StoryRail({ onPlay }: { onPlay: (v: VideoItem) => void }) {
           display: inline-flex; align-items: center; justify-content: center;
           cursor: pointer; transition: border-color .2s, background .2s, opacity .2s;
         }
-        .sr-arrow:hover:not(:disabled) { border-color: #231c26; background: #fdf1d8; }
+        .sr-arrow:hover:not(:disabled) { border-color: #231c26; background: #fff1e6; }
         .sr-arrow:disabled { opacity: .35; cursor: default; }
 
         .sr-rail {
@@ -607,7 +607,7 @@ export default function TestimonialSection({
         <div className="flex flex-col items-center text-center gap-4">
           <div
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full"
-            style={{ background: "#fdf1d8", border: "1px solid #FDDCBB" }}
+            style={{ background: "#fff1e6", border: "1px solid #FDDCBB" }}
           >
             <Stars count={5} />
             <span className="font-matter text-xs font-semibold text-orange-500">4.6 / 5 on Google</span>

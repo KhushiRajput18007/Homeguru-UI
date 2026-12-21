@@ -110,7 +110,7 @@ export default function FlashcardLibrary() {
         {/* Header */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 16, marginBottom: 28 }}>
           <div>
-            <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "#d9911e", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 8 }}>
+            <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "#f47523", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 8 }}>
               Active Recall
             </div>
             <h1

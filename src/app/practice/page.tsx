@@ -251,7 +251,7 @@ function PracticeContent() {
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <span className="text-xs font-semibold text-[#4A38BD] bg-[#fdf1d8] border border-[#e4e1dd] px-3 py-1.5 rounded-full">
+            <span className="text-xs font-semibold text-[#4A38BD] bg-[#fff1e6] border border-[#e4e1dd] px-3 py-1.5 rounded-full">
               Round {activeRound}/100
             </span>
             <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#b42318] bg-[#fff1f0] border border-[#fecaca] px-3 py-1.5 rounded-full">
@@ -276,7 +276,7 @@ function PracticeContent() {
                   initial={{ rotate: -15, scale: 0.6 }}
                   animate={{ rotate: 0, scale: 1 }}
                   transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.1 }}
-                  className="w-16 h-16 rounded-2xl bg-[#fdf1d8] text-[#231c26] flex items-center justify-center"
+                  className="w-16 h-16 rounded-2xl bg-[#fff1e6] text-[#231c26] flex items-center justify-center"
                 >
                   {passed ? <Trophy className="w-8 h-8" /> : <CircleCheck className="w-8 h-8" />}
                 </motion.div>
@@ -295,7 +295,7 @@ function PracticeContent() {
                     <button
                       type="button"
                       onClick={() => startRound(activeRound + 1)}
-                      className="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#d9911e] to-[#231c26] hover:from-[#231c26] hover:to-[#4A38BD] text-white font-semibold text-sm cursor-pointer shadow-[0_4px_0_#4A38BD,0_10px_24px_rgba(91, 71, 214,0.4)] active:translate-y-0.5 transition-all"
+                      className="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#f47523] to-[#231c26] hover:from-[#231c26] hover:to-[#4A38BD] text-white font-semibold text-sm cursor-pointer shadow-[0_4px_0_#4A38BD,0_10px_24px_rgba(91, 71, 214,0.4)] active:translate-y-0.5 transition-all"
                     >
                       Next Level (Round {activeRound + 1}) →
                     </button>
@@ -320,7 +320,7 @@ function PracticeContent() {
                   className="flex flex-col gap-6"
                 >
                   <div className="flex flex-col gap-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-[2.5px] text-[#d9911e]">
+                    <span className="text-[11px] font-semibold uppercase tracking-[2.5px] text-[#f47523]">
                       {currentQ.topic} · {currentQ.difficultyLabel}
                     </span>
                     <h1 className="font-season-mix text-2xl sm:text-3xl text-[#1a1a1a] leading-snug m-0">
@@ -343,7 +343,7 @@ function PracticeContent() {
                         }
                       } else if (isSel) {
                         borderColor = "#231c26";
-                        bg = "#fdf1d8";
+                        bg = "#fff1e6";
                       }
 
                       return (
@@ -445,7 +445,7 @@ function PracticeContent() {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-2.5">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold bg-[#fdf1d8] border border-[#e4e1dd] text-[#4A38BD] px-3 py-1.5 rounded-full">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold bg-[#fff1e6] border border-[#e4e1dd] text-[#4A38BD] px-3 py-1.5 rounded-full">
               <Flame className="w-3.5 h-3.5 text-[#4A38BD]" />
               {streak} Day Streak
             </span>
@@ -497,7 +497,7 @@ function PracticeContent() {
             <select
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              className="text-xs font-semibold bg-[#fdf1d8] border border-[#e4e1dd] rounded-full px-3.5 py-1.5 text-[#4A38BD] cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#231c26]"
+              className="text-xs font-semibold bg-[#fff1e6] border border-[#e4e1dd] rounded-full px-3.5 py-1.5 text-[#4A38BD] cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#231c26]"
             >
               {Array.from(new Set([subject, ...subjectsForClass])).map((s) => (
                 <option key={s} value={s}>
@@ -520,7 +520,7 @@ function PracticeContent() {
                   className="px-3 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer shrink-0 border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#231c26]"
                   style={{
                     background: isSelected
-                      ? "linear-gradient(90deg, #d9911e, #231c26)"
+                      ? "linear-gradient(90deg, #f47523, #231c26)"
                       : isUnitUnlocked
                       ? "#ffffff"
                       : "#f5f4f1",

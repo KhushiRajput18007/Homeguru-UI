@@ -113,7 +113,7 @@ export default function DeckDetails() {
           <div style={{ display: "flex", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
             <div style={{ flex: 1, minWidth: 260 }}>
               <div style={{ display: "flex", gap: 8, marginBottom: 12, flexWrap: "wrap" }}>
-                <span style={{ background: "#fdf1d8", color: "#d9911e", borderRadius: 999, padding: "4px 12px", fontSize: "0.75rem", fontWeight: 600 }}>
+                <span style={{ background: "#fff1e6", color: "#f47523", borderRadius: 999, padding: "4px 12px", fontSize: "0.75rem", fontWeight: 600 }}>
                   {deck.subject}
                 </span>
                 <span style={{ background: "#f4f3f1", color: "#5d5562", borderRadius: 999, padding: "4px 12px", fontSize: "0.75rem", fontWeight: 600 }}>
@@ -180,7 +180,7 @@ export default function DeckDetails() {
               onClick={() => toggleBookmark(deck.id)}
               style={{
                 border: "1px solid #e4e1dd", background: "transparent",
-                color: isBookmarked(deck.id) ? "#d9911e" : "#231c26",
+                color: isBookmarked(deck.id) ? "#f47523" : "#231c26",
                 borderRadius: 999, padding: "12px 22px", cursor: "pointer",
                 fontWeight: 600, fontSize: "0.85rem",
               }}

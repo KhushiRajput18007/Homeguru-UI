@@ -169,7 +169,7 @@ export default function FreeDemoClient() {
                     width: 48,
                     height: 48,
                     borderRadius: "50%",
-                    background: "#fdf1d8",
+                    background: "#fff1e6",
                     color: "#231c26",
                     display: "inline-flex",
                     alignItems: "center",

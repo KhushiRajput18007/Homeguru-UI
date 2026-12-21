@@ -97,7 +97,7 @@ export default function SocialProofStrip() {
           {/* Monitor screen inner */}
           <rect x="216" y="74" width="148" height="70" rx="5" fill="#f8fafc"/>
           {/* Screen content — tiny line chart */}
-          <polyline points="224,128 240,112 258,118 276,98 294,104 312,88 328,96 344,80 358,86" stroke="#d9911e" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+          <polyline points="224,128 240,112 258,118 276,98 294,104 312,88 328,96 344,80 358,86" stroke="#f47523" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
           <line x1="224" y1="135" x2="358" y2="135" stroke="#e4e1dd" strokeWidth="1"/>
           <line x1="224" y1="80" x2="224" y2="135" stroke="#e4e1dd" strokeWidth="1"/>
           {/* Monitor dots row */}
@@ -145,7 +145,7 @@ export default function SocialProofStrip() {
           {[
             [427, 90, 10, 32, "#fde68a"],
             [439, 94, 8, 28, "#c7d2fe"],
-            [449, 90, 12, 32, "#d9911e"],
+            [449, 90, 12, 32, "#f47523"],
             [463, 93, 9, 29, "#a7f3d0"],
             [474, 90, 10, 32, "#f9a8d4"],
             [486, 94, 8, 28, "#e4e1dd"],
@@ -156,7 +156,7 @@ export default function SocialProofStrip() {
           {[
             [427, 128, 11, 30, "#bfdbfe"],
             [440, 130, 9, 28, "#fca5a5"],
-            [451, 127, 13, 31, "#d9911e"],
+            [451, 127, 13, 31, "#f47523"],
             [466, 130, 8, 28, "#6ee7b7"],
             [476, 128, 10, 30, "#f0abfc"],
             [488, 130, 8, 28, "#e4e1dd"],
@@ -169,7 +169,7 @@ export default function SocialProofStrip() {
             [443, 166, 9, 23, "#fef3c7"],
             [454, 164, 11, 25, "#231c26"],
             [467, 166, 10, 23, "#f4f3f1"],
-            [479, 164, 12, 25, "#d9911e"],
+            [479, 164, 12, 25, "#f47523"],
             [493, 166, 5, 23, "#e4e1dd"],
           ].map(([x,y,w,h,c],i)=>(
             <rect key={i} x={x} y={y} width={w} height={h} rx="1.5" fill={c as string} stroke="#d9cfc5" strokeWidth="0.8"/>

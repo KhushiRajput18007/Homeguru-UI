@@ -287,7 +287,7 @@ export default function ExamsClient() {
           paddingTop: "clamp(100px, 10vw, 132px)",
           paddingBottom: "clamp(56px, 7vw, 92px)",
           background:
-            "linear-gradient(135deg, #fdf1d8 0%, #f4f3f1 45%, #ffffff 100%)",
+            "linear-gradient(135deg, #fff1e6 0%, #f4f3f1 45%, #ffffff 100%)",
           borderBottom: "1px solid var(--pl-line, #e4e1dd)",
         }}
       >
@@ -296,7 +296,7 @@ export default function ExamsClient() {
             <span className="pl-chip">
               <Sparkles
                 className="w-3.5 h-3.5"
-                style={{ color: "var(--pl-honey-deep, #d9911e)" }}
+                style={{ color: "var(--pl-honey-deep, #f47523)" }}
               />
               Competitive Exam Prep · 1-on-1
             </span>
@@ -372,9 +372,9 @@ export default function ExamsClient() {
                 <span
                   className="px-3 py-1 rounded-full text-xs font-semibold"
                   style={{
-                    background: "var(--pl-honey-soft, #fdf1d8)",
+                    background: "var(--pl-honey-soft, #fff1e6)",
                     color: "var(--pl-ink, #231c26)",
-                    border: "1px solid rgba(217, 145, 30, 0.3)",
+                    border: "1px solid rgba(244, 117, 35, 0.3)",
                   }}
                 >
                   ★ 4.9/5 Student Rating
@@ -397,7 +397,7 @@ export default function ExamsClient() {
           <div className="max-w-2xl">
             <p
               className="m-0 mb-2 text-xs font-semibold uppercase tracking-widest"
-              style={{ color: "var(--pl-honey, #ffc565)" }}
+              style={{ color: "var(--pl-honey, #f47523)" }}
             >
               The HomeGuru Exam Advantage
             </p>
@@ -428,15 +428,15 @@ export default function ExamsClient() {
                   <span
                     className="w-10 h-10 rounded-xl flex items-center justify-center"
                     style={{
-                      background: "rgba(255, 197, 101, 0.16)",
-                      color: "var(--pl-honey, #ffc565)",
+                      background: "rgba(244, 117, 35, 0.16)",
+                      color: "var(--pl-honey, #f47523)",
                     }}
                   >
                     <Icon className="w-5 h-5" />
                   </span>
                   <span
                     className="font-mono text-xs font-semibold"
-                    style={{ color: "var(--pl-honey, #ffc565)" }}
+                    style={{ color: "var(--pl-honey, #f47523)" }}
                   >
                     {n}
                   </span>
@@ -531,7 +531,7 @@ export default function ExamsClient() {
                   <div>
                     <div
                       className="text-xs font-semibold uppercase tracking-wider mb-1"
-                      style={{ color: "var(--pl-honey-deep, #d9911e)" }}
+                      style={{ color: "var(--pl-honey-deep, #f47523)" }}
                     >
                       {exam.tagline}
                     </div>
@@ -559,7 +559,7 @@ export default function ExamsClient() {
                       >
                         <CheckCircle2
                           className="w-4 h-4 shrink-0 mt-0.5"
-                          style={{ color: "var(--pl-honey-deep, #d9911e)" }}
+                          style={{ color: "var(--pl-honey-deep, #f47523)" }}
                         />
                         <span>{point}</span>
                       </li>
@@ -612,7 +612,7 @@ export default function ExamsClient() {
       {/* 4. READY TO START + 3 PREP TIPS (Teachable "Ready to become..." honey/mist section) */}
       <section
         style={{
-          background: "var(--pl-honey-soft, #fdf1d8)",
+          background: "var(--pl-honey-soft, #fff1e6)",
           borderTop: "1px solid var(--pl-line, #e4e1dd)",
           borderBottom: "1px solid var(--pl-line, #e4e1dd)",
           paddingBlock: "clamp(64px, 8vw, 96px)",
@@ -654,7 +654,7 @@ export default function ExamsClient() {
               >
                 <span
                   className="font-mono text-xs font-bold"
-                  style={{ color: "var(--pl-honey-deep, #d9911e)" }}
+                  style={{ color: "var(--pl-honey-deep, #f47523)" }}
                 >
                   {tip.n}
                 </span>

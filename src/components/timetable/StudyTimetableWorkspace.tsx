@@ -42,11 +42,11 @@ import {
 } from "lucide-react";
 
 const STUDY_SUBJECTS = {
-  maths: { label: "Maths & Science", color: "#d9911e", code: "MS" },
+  maths: { label: "Maths & Science", color: "#f47523", code: "MS" },
   languages: { label: "Languages", color: "#0EA5E9", code: "LG" },
   exam: { label: "Exam & PYQs", color: "#EA580C", code: "EX" },
   coding: { label: "Coding & Music", color: "#10B981", code: "CM" },
-  revision: { label: "Revision", color: "#F59E0B", code: "RV" },
+  revision: { label: "Revision", color: "#f47523", code: "RV" },
 } as const;
 
 type SubjectCategory = keyof typeof STUDY_SUBJECTS;
@@ -302,7 +302,7 @@ export default function StudyTimetableWorkspace() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 px-1">
             <div>
               <div className="inline-flex items-center gap-2 mb-2">
-                <span className="w-6 h-6 rounded-full bg-[#fdf1d8] border border-[#e4e1dd] flex items-center justify-center text-[#231c26]">
+                <span className="w-6 h-6 rounded-full bg-[#fff1e6] border border-[#e4e1dd] flex items-center justify-center text-[#231c26]">
                   <CalendarDays className="w-3.5 h-3.5" />
                 </span>
                 <span className="text-[11px] font-semibold tracking-[2.5px] uppercase text-[#666]">
@@ -390,7 +390,7 @@ export default function StudyTimetableWorkspace() {
                   >
                     {kpi.value}
                   </span>
-                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#fdf1d8] text-[#231c26]">
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#fff1e6] text-[#231c26]">
                     {kpi.badge}
                   </span>
                 </div>

@@ -240,7 +240,7 @@ export default function HeroPlenora() {
                 key={activeSubject}
                 style={{
                   display: "inline-block",
-                  color: "#f5a524",
+                  color: "#f47523",
                   animation: "heroWordIn 0.42s cubic-bezier(0.22, 1, 0.36, 1)",
                 }}
               >
@@ -249,7 +249,7 @@ export default function HeroPlenora() {
             </span>
             <span style={{ display: "block" }}>
               {renderAnimatedText("1")}{"\u00A0"}
-              <span style={{ color: "#f59e0b" }}>{renderAnimatedText("on")}</span>
+              <span style={{ color: "#f47523" }}>{renderAnimatedText("on")}</span>
               {"\u00A0"}{renderAnimatedText("1 With the Right Tutor.")}
             </span>
           </h1>

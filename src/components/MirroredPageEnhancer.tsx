@@ -16,8 +16,8 @@ function getSubjectIconSvg(name: string): string {
   const n = name.toLowerCase();
   const s = 'width="40" height="40" viewBox="0 0 40 40" fill="none" stroke-linecap="round" stroke-linejoin="round"';
   const ink = "#231c26";
-  const accent = "#d9911e";
-  const soft = "#fdf1d8";
+  const accent = "#f47523";
+  const soft = "#fff1e6";
 
   if (n.includes("math")) {
     return `<svg ${s}><rect x="8" y="5" width="24" height="30" rx="3.5" fill="#ffffff" stroke="${ink}" stroke-width="1.8"/><rect x="12" y="9" width="16" height="6" rx="1.5" fill="${accent}" stroke="${ink}" stroke-width="1.4"/><circle cx="14" cy="20" r="1.4" fill="${ink}"/><circle cx="20" cy="20" r="1.4" fill="${ink}"/><circle cx="26" cy="20" r="1.4" fill="${accent}"/><circle cx="14" cy="25" r="1.4" fill="${ink}"/><circle cx="20" cy="25" r="1.4" fill="${ink}"/><circle cx="26" cy="25" r="1.4" fill="${accent}"/><circle cx="14" cy="30" r="1.4" fill="${ink}"/><path d="M19 30h8" stroke="${accent}" stroke-width="2"/></svg>`;
@@ -149,12 +149,12 @@ function renderLandingFlowHtml({
     : "Four simple steps from your first search to confident, personalised 1-on-1 mastery.";
 
   const cardIcons = [
-    `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d9911e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>`,
+    `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f47523" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>`,
     `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
     `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>`,
-    `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d9911e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>`,
+    `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f47523" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>`,
   ];
-  const cardBgTints = ["#fdf1d8", "#ecfdf5", "#eff6ff", "#fdf1d8"];
+  const cardBgTints = ["#fff1e6", "#ecfdf5", "#eff6ff", "#fff1e6"];
 
   return `
     <style>
@@ -195,8 +195,8 @@ function renderLandingFlowHtml({
                     <h3 class="hg-flow-title" style="margin:0;font-weight:500;font-size:clamp(1.15rem,1.8vw,1.4rem);letter-spacing:-0.02em;line-height:1.25;color:${i === 0 ? "#231c26" : "#a1a1aa"};transition:color 0.2s ease;">${s.title}</h3>
                   </div>
                   <div class="hg-flow-body" style="display:${i === 0 ? "flex" : "none"};flex-wrap:wrap;align-items:flex-start;gap:8px 12px;padding:12px 0 4px 34px;">
-                    <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#d9911e;white-space:nowrap;margin-top:2px;">
-                      <span style="width:6px;height:6px;border-radius:999px;background:#d9911e;display:inline-block;"></span>
+                    <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#f47523;white-space:nowrap;margin-top:2px;">
+                      <span style="width:6px;height:6px;border-radius:999px;background:#f47523;display:inline-block;"></span>
                       With HomeGuru
                     </span>
                     <p style="margin:0;font-size:14px;line-height:1.6;color:#5d5562;flex:1;min-width:200px;">${s.desc}</p>
@@ -228,7 +228,7 @@ function renderLandingFlowHtml({
 
               <div style="position:relative;z-index:2;display:flex;flex-direction:column;gap:16px;width:100%;max-width:440px;margin:0 auto;">
                 <div style="align-self:center;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.96);color:#231c26;padding:8px 16px;border-radius:999px;font-size:12.5px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,0.2);">
-                  <span style="width:8px;height:8px;border-radius:999px;background:#d9911e;display:inline-block;"></span>
+                  <span style="width:8px;height:8px;border-radius:999px;background:#f47523;display:inline-block;"></span>
                   ${promptText}
                 </div>
 
@@ -253,7 +253,7 @@ function renderLandingFlowHtml({
                           Step ${s.n} · Verified 1-on-1 Flow
                         </div>
                       </div>
-                      <span style="font-family:ui-monospace,monospace;font-size:11px;font-weight:600;color:#d9911e;flex-shrink:0;">
+                      <span style="font-family:ui-monospace,monospace;font-size:11px;font-weight:600;color:#f47523;flex-shrink:0;">
                         ${s.n}
                       </span>
                     </div>
@@ -504,7 +504,7 @@ function buildRealTutorDirectorySection(heading: string, tutors: RealHtmlTutor[]
               <div>
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
                   <div style="display:flex;align-items:center;gap:12px;min-width:0;">
-                    <div style="width:48px;height:48px;border-radius:12px;background:#fdf1d8;border:1px solid rgba(217,145,30,0.25);overflow:hidden;position:relative;flex-shrink:0;">
+                    <div style="width:48px;height:48px;border-radius:12px;background:#fff1e6;border:1px solid rgba(244, 117, 35,0.25);overflow:hidden;position:relative;flex-shrink:0;">
                       ${
                         t.avatar
                           ? `<img
@@ -517,7 +517,7 @@ function buildRealTutorDirectorySection(heading: string, tutors: RealHtmlTutor[]
                             />`
                           : ""
                       }
-                      <div style="display:${t.avatar ? "none" : "flex"};width:100%;height:100%;align-items:center;justify-content:center;color:#b8740f;font-weight:700;font-size:15px;">
+                      <div style="display:${t.avatar ? "none" : "flex"};width:100%;height:100%;align-items:center;justify-content:center;color:#d85e10;font-weight:700;font-size:15px;">
                         ${t.initials}
                       </div>
                     </div>
@@ -530,7 +530,7 @@ function buildRealTutorDirectorySection(heading: string, tutors: RealHtmlTutor[]
                       </div>
                     </div>
                   </div>
-                  <span style="display:inline-flex;align-items:center;gap:3px;padding:4px 8px;border-radius:999px;background:#fdf1d8;border:1px solid rgba(217,145,30,0.25);color:#b8740f;font-size:12px;font-weight:700;flex-shrink:0;">
+                  <span style="display:inline-flex;align-items:center;gap:3px;padding:4px 8px;border-radius:999px;background:#fff1e6;border:1px solid rgba(244, 117, 35,0.25);color:#d85e10;font-size:12px;font-weight:700;flex-shrink:0;">
                     ★ ${t.rating}
                   </span>
                 </div>
@@ -566,8 +566,8 @@ function buildRealTutorDirectorySection(heading: string, tutors: RealHtmlTutor[]
 
   wrapper.querySelectorAll<HTMLAnchorElement>(".hg-dir-profile-btn").forEach((btn) => {
     btn.addEventListener("mouseenter", () => {
-      btn.style.background = "#fdf1d8";
-      btn.style.borderColor = "#d9911e";
+      btn.style.background = "#fff1e6";
+      btn.style.borderColor = "#f47523";
     });
     btn.addEventListener("mouseleave", () => {
       btn.style.background = "#ffffff";
@@ -642,13 +642,13 @@ function buildUnifiedHeroSection({
     <div
       class="hg-hero-grid-glow"
       aria-hidden="true"
-      style="position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 0.25s ease;background-image:linear-gradient(to right, rgba(217,145,30,0.28) 1px, transparent 1px),linear-gradient(to bottom, rgba(217,145,30,0.28) 1px, transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(240px circle at var(--hg-mx, -999px) var(--hg-my, -999px), #000 0%, transparent 100%);mask-image:radial-gradient(240px circle at var(--hg-mx, -999px) var(--hg-my, -999px), #000 0%, transparent 100%);"
+      style="position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 0.25s ease;background-image:linear-gradient(to right, rgba(244, 117, 35,0.28) 1px, transparent 1px),linear-gradient(to bottom, rgba(244, 117, 35,0.28) 1px, transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(240px circle at var(--hg-mx, -999px) var(--hg-my, -999px), #000 0%, transparent 100%);mask-image:radial-gradient(240px circle at var(--hg-mx, -999px) var(--hg-my, -999px), #000 0%, transparent 100%);"
     ></div>
     <div style="position:relative;z-index:1;max-width:960px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:18px;">
       ${
         badgeText
           ? `<span class="pl-chip" style="display:inline-flex;align-items:center;gap:8px;border:1px solid #e4e1dd;border-radius:999px;padding:7px 14px;font-size:0.8125rem;color:#5d5562;background:#ffffff;">
-              <span style="width:7px;height:7px;border-radius:999px;background:#d9911e;display:inline-block;"></span>
+              <span style="width:7px;height:7px;border-radius:999px;background:#f47523;display:inline-block;"></span>
               ${badgeText}
             </span>`
           : ""
@@ -1099,7 +1099,7 @@ export default function MirroredPageEnhancer({
             a.removeAttribute("onmouseout");
             a.style.cssText =
               "display:flex;flex-direction:column;gap:10px;padding:10px;border-radius:12px;background:#ffffff;border:1px solid rgba(17,17,17,0.08);text-decoration:none;color:#111111;transition:border-color 0.2s,box-shadow 0.2s;";
-            a.innerHTML = `${getCityGraphicSvg(city)}<div style="padding:0 4px 4px;font-size:13px;font-weight:600;color:#111111;">${subject} <span style="font-weight:400;color:#6b6b6b;">in</span> <span style="color:#d9911e;">${city}</span></div>`;
+            a.innerHTML = `${getCityGraphicSvg(city)}<div style="padding:0 4px 4px;font-size:13px;font-weight:600;color:#111111;">${subject} <span style="font-weight:400;color:#6b6b6b;">in</span> <span style="color:#f47523;">${city}</span></div>`;
           });
         } else if (title.includes("browse by city")) {
           sec.dataset.hgTutorsUpgraded = "1";
@@ -1138,7 +1138,7 @@ export default function MirroredPageEnhancer({
             <span style="font-size:13px;font-weight:500;color:#4b4752;letter-spacing:0.01em;">— How HomeGuru works</span>
             <h1 class="pl-display" style="margin:0;font-size:clamp(2.5rem,5.4vw,4.25rem);line-height:1.06;letter-spacing:-0.03em;font-weight:400;color:#111111;">${heroH1?.innerHTML || "How HomeGuru Works"}</h1>
             <p style="margin:0;max-width:580px;font-size:clamp(0.95rem,1.5vw,1.0625rem);line-height:1.6;color:#4b4752;">${heroSub}</p>
-            <a href="/find-tutor" style="margin-top:6px;display:inline-flex;align-items:center;justify-content:center;background:#d9911e;color:#111111;font-size:14px;font-weight:600;padding:13px 28px;border-radius:999px;text-decoration:none;border:1px solid rgba(17,17,17,0.12);transition:transform 0.2s ease,background 0.2s ease;">Find a Tutor</a>
+            <a href="/find-tutor" style="margin-top:6px;display:inline-flex;align-items:center;justify-content:center;background:#f47523;color:#111111;font-size:14px;font-weight:600;padding:13px 28px;border-radius:999px;text-decoration:none;border:1px solid rgba(17,17,17,0.12);transition:transform 0.2s ease,background 0.2s ease;">Find a Tutor</a>
           </div>
         `;
       }
@@ -1317,7 +1317,7 @@ export default function MirroredPageEnhancer({
 
         const statusSquare = (val: string, isHg: boolean) => {
           if (isHg) {
-            return `<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:5px;background:#d9911e;color:#ffffff;font-size:12px;font-weight:700;">✓</span>`;
+            return `<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:5px;background:#f47523;color:#ffffff;font-size:12px;font-weight:700;">✓</span>`;
           }
           if (val === "✓") {
             return `<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:5px;background:#e7e5df;color:#231c26;font-size:12px;font-weight:700;">✓</span>`;
@@ -1443,7 +1443,7 @@ export default function MirroredPageEnhancer({
                     ${platformRows
                       .map((row) => {
                         const rowBg = row.isHg
-                          ? "#fdf1d8"
+                          ? "#fff1e6"
                           : (row as { isCombined?: boolean }).isCombined
                           ? "#eceae2"
                           : "#ffffff";
@@ -1457,7 +1457,7 @@ export default function MirroredPageEnhancer({
                             ${row.tags
                               .map(
                                 (tag) => `
-                              <span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;border:1px solid ${row.isHg ? "rgba(217,145,30,0.35)" : "#e4e1dd"};background:${row.isHg ? "rgba(255,255,255,0.65)" : "#ffffff"};font-size:11px;font-weight:500;color:#5d5562;">
+                              <span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;border:1px solid ${row.isHg ? "rgba(244, 117, 35,0.35)" : "#e4e1dd"};background:${row.isHg ? "rgba(255,255,255,0.65)" : "#ffffff"};font-size:11px;font-weight:500;color:#5d5562;">
                                 ${tag}
                               </span>
                             `
@@ -1671,7 +1671,7 @@ export default function MirroredPageEnhancer({
               <div style="background:#ffffff;border:1px solid rgba(17,17,17,0.08);border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
                 <div>
                   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-                    <span style="color:#f59e0b;font-size:13px;letter-spacing:1px;">★★★★★</span>
+                    <span style="color:#f47523;font-size:13px;letter-spacing:1px;">★★★★★</span>
                     <span style="font-size:11px;color:#9ca3af;">${r.time}</span>
                   </div>
                   <p style="margin:0;font-size:13.5px;line-height:1.6;color:#3f3f46;">&ldquo;${r.quote}&rdquo;</p>
@@ -2254,14 +2254,14 @@ export default function MirroredPageEnhancer({
             {submitted ? (
               <div
                 style={{
-                  background: "#fdf1d8",
-                  border: "1px solid rgba(217, 145, 30, 0.35)",
+                  background: "#fff1e6",
+                  border: "1px solid rgba(244, 117, 35, 0.35)",
                   borderRadius: 16,
                   padding: "22px 18px",
                   textAlign: "center",
                 }}
               >
-                <CheckCircle2 size={30} style={{ color: "#d9911e", margin: "0 auto 10px" }} />
+                <CheckCircle2 size={30} style={{ color: "#f47523", margin: "0 auto 10px" }} />
                 <p style={{ margin: "0 0 6px", fontSize: "1.05rem", fontWeight: 600, color: "#231c26" }}>
                   Welcome to HomeGuru, {firstName}!
                 </p>

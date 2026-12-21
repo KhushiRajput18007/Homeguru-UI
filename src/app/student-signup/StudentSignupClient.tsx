@@ -308,7 +308,7 @@ export default function StudentSignupClient() {
             flex: 1,
             borderRadius: 24,
             background: "linear-gradient(160deg, #fdf7eb 0%, #faf1df 100%)",
-            border: "1px solid rgba(217, 145, 30, 0.16)",
+            border: "1px solid rgba(244, 117, 35, 0.16)",
             padding: "clamp(20px, 3vw, 32px)",
             display: "flex",
             flexDirection: "column",

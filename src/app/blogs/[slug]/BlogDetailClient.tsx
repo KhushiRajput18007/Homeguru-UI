@@ -92,7 +92,7 @@ export default function BlogDetailClient({
           font-weight: 600;
         }
         .hg-article-prose a {
-          color: #d9911e;
+          color: #f47523;
           text-decoration: underline;
           text-underline-offset: 3px;
         }
@@ -108,7 +108,7 @@ export default function BlogDetailClient({
           margin: 1.75em 0;
           padding: 16px 20px;
           background: #f5f4f0;
-          border-left: 3px solid #d9911e;
+          border-left: 3px solid #f47523;
           border-radius: 0 12px 12px 0;
           color: #231c26;
         }
@@ -222,7 +222,7 @@ export default function BlogDetailClient({
                 className="font-matter text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 p-0 text-left"
                 style={{ color: "var(--pl-ink)" }}
               >
-                {copied ? <Check size={14} color="#d9911e" /> : <Link2 size={14} />}
+                {copied ? <Check size={14} color="#f47523" /> : <Link2 size={14} />}
                 <span>{copied ? "Copied!" : "Copy link"}</span>
               </button>
             </div>
@@ -459,7 +459,7 @@ export default function BlogDetailClient({
                       color: "#111111",
                     }}
                   >
-                    <Check size={16} color="#d9911e" />
+                    <Check size={16} color="#f47523" />
                     <span>You&apos;re subscribed! Thanks for joining the HomeGuru digest.</span>
                   </div>
                 ) : (

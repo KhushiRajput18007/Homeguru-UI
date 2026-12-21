@@ -63,7 +63,7 @@ export default function FlashcardDashboard() {
       <div style={{ maxWidth: 1060, margin: "0 auto" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 16, marginBottom: 28 }}>
           <div>
-            <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "#d9911e", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 8 }}>
+            <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "#f47523", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 8 }}>
               Learning Dashboard
             </div>
             <h1 style={{ fontFamily: '"Season Mix", Georgia, serif', fontSize: "2.4rem", color: "#231c26", margin: 0, lineHeight: 1.1 }}>
@@ -115,7 +115,7 @@ export default function FlashcardDashboard() {
                       </span>
                     </div>
                     <div style={{ height: 8, borderRadius: 999, background: "#f4f3f1", overflow: "hidden" }}>
-                      <div style={{ width: `${pct}%`, height: "100%", background: pct >= 80 ? "#3e7c3a" : "#d9911e", transition: "width 0.4s" }} />
+                      <div style={{ width: `${pct}%`, height: "100%", background: pct >= 80 ? "#3e7c3a" : "#f47523", transition: "width 0.4s" }} />
                     </div>
                   </div>
                 );
@@ -148,7 +148,7 @@ export default function FlashcardDashboard() {
                       <div style={{ color: "#231c26", fontWeight: 600, fontSize: "0.88rem" }}>{deck.title}</div>
                       <div style={{ color: "#8c8591", fontSize: "0.75rem" }}>{deck.subject}</div>
                     </div>
-                    <span style={{ background: "#fdf1d8", color: "#d9911e", borderRadius: 999, padding: "4px 12px", fontSize: "0.75rem", fontWeight: 700 }}>
+                    <span style={{ background: "#fff1e6", color: "#f47523", borderRadius: 999, padding: "4px 12px", fontSize: "0.75rem", fontWeight: 700 }}>
                       {due} due
                     </span>
                   </a>

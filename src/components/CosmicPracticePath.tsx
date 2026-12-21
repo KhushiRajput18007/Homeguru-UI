@@ -23,7 +23,7 @@ export default function CosmicPracticePath({ unit, unlockedRound, starsMap, just
           <div className="absolute left-0 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#231c26]" />
           <div className="absolute right-0 top-1/2 h-2 w-2 translate-x-1/2 -translate-y-1/2 rounded-full bg-[#231c26]" />
           {justUnlocked && justUnlocked > unit.startRound && justUnlocked <= unit.endRound && <motion.div key={`flight-${justUnlocked}`} initial={{ left: `${flightStart}%`, opacity: 0, scale: 0.75 }} animate={{ left: `${flightEnd}%`, opacity: [0, 1, 1, 0], scale: [0.75, 1, 1, 0.85] }} transition={{ duration: 1.35, ease: "easeInOut", times: [0, 0.12, 0.8, 1] }} className="absolute top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 text-[#231c26]">
-            <Plane className="h-5 w-5 -rotate-12 fill-[#fdf1d8]" strokeWidth={1.8} />
+            <Plane className="h-5 w-5 -rotate-12 fill-[#fff1e6]" strokeWidth={1.8} />
           </motion.div>}
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute bottom-[8%] left-1/2 top-[8%] w-3 -translate-x-1/2 sm:hidden">
@@ -31,12 +31,12 @@ export default function CosmicPracticePath({ unit, unlockedRound, starsMap, just
           <div className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 rounded-full bg-[#231c26]" />
           <div className="absolute bottom-0 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#231c26]" />
           {justUnlocked && justUnlocked > unit.startRound && justUnlocked <= unit.endRound && <motion.div key={`mobile-flight-${justUnlocked}`} initial={{ top: `${flightStart}%`, opacity: 0, scale: 0.75 }} animate={{ top: `${flightEnd}%`, opacity: [0, 1, 1, 0], scale: [0.75, 1, 1, 0.85] }} transition={{ duration: 1.35, ease: "easeInOut", times: [0, 0.12, 0.8, 1] }} className="absolute left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 text-[#231c26]">
-            <Plane className="h-5 w-5 rotate-90 fill-[#fdf1d8]" strokeWidth={1.8} />
+            <Plane className="h-5 w-5 rotate-90 fill-[#fff1e6]" strokeWidth={1.8} />
           </motion.div>}
         </div>
         {rounds.map((round, index) => { const isDone = round < unlockedRound; const isCurrent = round === unlockedRound; const isLocked = round > unlockedRound; const score = starsMap[round] || (isDone ? 3 : 0); return <motion.div key={round} initial={justUnlocked === round ? { opacity: 0, y: 12 } : false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: index * 0.035 }} className="relative flex flex-col items-center text-center">
           {isCurrent ? <span className="mb-2 border-b border-[#231c26] pb-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#4A38BD]">Continue here</span> : <span className="mb-2 h-[21px]" />}
-          <button type="button" disabled={isLocked} onClick={() => onSelectRound(round)} aria-label={`Open round ${round}`} className={`group flex h-14 w-14 items-center justify-center rounded-full border text-lg font-semibold transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#231c26] ${isLocked ? "cursor-not-allowed border-[#e3e1dc] bg-[#f5f4f1] text-[#aaa6a0]" : isCurrent ? "border-[#231c26] bg-[#231c26] text-white shadow-[0_0_0_6px_#fdf1d8] hover:-translate-y-1" : "border-[#1a1a1a] bg-white text-[#1a1a1a] hover:-translate-y-1 hover:bg-[#1a1a1a] hover:text-white"}`}>{isLocked ? <LockKeyhole className="h-4 w-4" /> : isDone ? <Check className="h-5 w-5" /> : round}</button>
+          <button type="button" disabled={isLocked} onClick={() => onSelectRound(round)} aria-label={`Open round ${round}`} className={`group flex h-14 w-14 items-center justify-center rounded-full border text-lg font-semibold transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#231c26] ${isLocked ? "cursor-not-allowed border-[#e3e1dc] bg-[#f5f4f1] text-[#aaa6a0]" : isCurrent ? "border-[#231c26] bg-[#231c26] text-white shadow-[0_0_0_6px_#fff1e6] hover:-translate-y-1" : "border-[#1a1a1a] bg-white text-[#1a1a1a] hover:-translate-y-1 hover:bg-[#1a1a1a] hover:text-white"}`}>{isLocked ? <LockKeyhole className="h-4 w-4" /> : isDone ? <Check className="h-5 w-5" /> : round}</button>
           <span className="mt-3 text-[11px] font-medium text-[#706b65]">Round {round}</span><div className="mt-1 flex gap-0.5" aria-label={`${score} out of 3 stars`}>{[1, 2, 3].map((mark) => <span key={mark} className={`h-1.5 w-1.5 rounded-full ${mark <= score ? "bg-[#231c26]" : "bg-[#dedbd5]"}`} />)}</div>
         </motion.div>; })}
       </div>

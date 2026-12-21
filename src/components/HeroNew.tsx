@@ -234,7 +234,7 @@ export default function HeroNew() {
             alignItems: "center",
             gap: 8,
             border: "1px solid rgba(91, 71, 214,0.2)",
-            background: "#fdf1d8",
+            background: "#fff1e6",
             borderRadius: 999,
             padding: "7px 16px",
             marginBottom: 28,

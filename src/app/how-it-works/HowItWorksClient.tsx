@@ -286,10 +286,10 @@ export default function HowItWorksClient() {
               }}
             >
               <span style={{ display: "block" }}>
-                Elevate Your <span style={{ color: "#f5a524" }}>1 on 1</span>
+                Elevate Your <span style={{ color: "#f47523" }}>1 on 1</span>
               </span>
               <span style={{ display: "block" }}>
-                Learning <span style={{ color: "#f59e0b" }}>Experience.</span>
+                Learning <span style={{ color: "#f47523" }}>Experience.</span>
               </span>
             </h1>
 
@@ -393,10 +393,10 @@ export default function HowItWorksClient() {
                   className="text-left rounded-2xl p-5 flex gap-4 cursor-pointer transition-all"
                   style={{
                     background: active
-                      ? "var(--pl-honey-soft, #fdf1d8)"
+                      ? "var(--pl-honey-soft, #fff1e6)"
                       : "var(--pl-mist, #f4f3f1)",
                     border: active
-                      ? "1.5px solid var(--pl-honey-deep, #d9911e)"
+                      ? "1.5px solid var(--pl-honey-deep, #f47523)"
                       : "1px solid var(--pl-line, #e4e1dd)",
                   }}
                 >
@@ -404,7 +404,7 @@ export default function HowItWorksClient() {
                     className="font-mono text-xs font-bold pt-1 shrink-0"
                     style={{
                       color: active
-                        ? "var(--pl-honey-deep, #d9911e)"
+                        ? "var(--pl-honey-deep, #f47523)"
                         : "var(--pl-ink-faint, #8c8591)",
                     }}
                   >
@@ -458,7 +458,7 @@ export default function HowItWorksClient() {
                 </span>
                 <span
                   className="text-xs font-mono font-semibold shrink-0"
-                  style={{ color: "var(--pl-honey-deep, #d9911e)" }}
+                  style={{ color: "var(--pl-honey-deep, #f47523)" }}
                 >
                   Step {currentStep.n} / 04
                 </span>
@@ -518,8 +518,8 @@ export default function HowItWorksClient() {
                         <span
                           className="w-5 h-5 rounded-full inline-flex items-center justify-center shrink-0 mt-0.5"
                           style={{
-                            background: "var(--pl-honey-soft, #fdf1d8)",
-                            color: "var(--pl-honey-deep, #d9911e)",
+                            background: "var(--pl-honey-soft, #fff1e6)",
+                            color: "var(--pl-honey-deep, #f47523)",
                           }}
                         >
                           <Check className="w-3 h-3" />
@@ -713,7 +713,7 @@ export default function HowItWorksClient() {
                     {[0, 1, 2, 3, 4].map((s) => (
                       <Star
                         key={s}
-                        className="w-3.5 h-3.5 fill-[#d9911e] text-[#d9911e]"
+                        className="w-3.5 h-3.5 fill-[#f47523] text-[#f47523]"
                       />
                     ))}
                   </div>

@@ -50,7 +50,7 @@ export default function BackToTopButton() {
         transition: "opacity 0.22s ease, transform 0.22s ease, background-color 0.2s ease",
       }}
       onMouseEnter={(e) => {
-        e.currentTarget.style.background = "#d9911e";
+        e.currentTarget.style.background = "#f47523";
         e.currentTarget.style.color = "#111111";
       }}
       onMouseLeave={(e) => {

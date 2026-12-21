@@ -12,7 +12,7 @@ interface MirroredPageProps {
   Unifies all mirrored Astro pages with the landing page's clean editorial design system:
   - Plus Jakarta Sans (--font-site-sans) + Season Mix display headings
   - White paper (#ffffff), warm mist (#f7f6f4), hairline borders (#e4e1dd)
-  - Amber (#d9911e) + dark ink (#111111) CTAs
+  - Amber (#f47523) + dark ink (#111111) CTAs
   - Full mobile responsiveness (overflow-x: clip, fluid media & tables)
 */
 const UNIFIED_THEME_OVERRIDE = `
@@ -28,10 +28,10 @@ const UNIFIED_THEME_OVERRIDE = `
   .hg-mirrored-root *,
   .hg-mirrored-root *::before,
   .hg-mirrored-root *::after {
-    --accent: #d9911e !important;
-    --brand: #d9911e !important;
-    --color-primary: #d9911e !important;
-    --orange: #d9911e !important;
+    --accent: #f47523 !important;
+    --brand: #f47523 !important;
+    --color-primary: #f47523 !important;
+    --orange: #f47523 !important;
     box-sizing: border-box;
   }
 
@@ -77,7 +77,7 @@ const UNIFIED_THEME_OVERRIDE = `
   .hg-mirrored-root [style*="color: #f97316"],
   .hg-mirrored-root [style*="color:#F97316"],
   .hg-mirrored-root [style*="color:#f97316"] {
-    color: #d9911e !important;
+    color: #f47523 !important;
   }
 
   /* background colours */
@@ -96,13 +96,13 @@ const UNIFIED_THEME_OVERRIDE = `
   .hg-mirrored-root [style*="border-color: #f97316"],
   .hg-mirrored-root [style*="border-color:#F97316"],
   .hg-mirrored-root [style*="border-color:#f97316"] {
-    border-color: #d9911e !important;
+    border-color: #f47523 !important;
   }
 
   /* catch-all orange utility classes */
   .hg-mirrored-root .text-orange-500,
   .hg-mirrored-root .text-orange-400,
-  .hg-mirrored-root .text-orange-600 { color: #d9911e !important; }
+  .hg-mirrored-root .text-orange-600 { color: #f47523 !important; }
 
   .hg-mirrored-root .bg-orange-500,
   .hg-mirrored-root .bg-orange-400,
@@ -112,7 +112,7 @@ const UNIFIED_THEME_OVERRIDE = `
   .hg-mirrored-root .border-orange-400 { border-color: #e4e1dd !important; }
 
   .hg-mirrored-root a { color: inherit; }
-  .hg-mirrored-root a:hover { color: #d9911e; }
+  .hg-mirrored-root a:hover { color: #f47523; }
 
   .hg-mirrored-root button[class*="orange"][class*="bg"],
   .hg-mirrored-root a[class*="orange"][class*="bg"] {

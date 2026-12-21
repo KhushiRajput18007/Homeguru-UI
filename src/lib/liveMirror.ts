@@ -40,18 +40,18 @@ function rewriteMissingLocalAssets(html: string): string {
 
 /**
  * Replace all instances of the old orange accent (#F97316 and variants)
- * with the site's amber (#d9911e) directly in the HTML/CSS string.
+ * with the site's amber (#f47523) directly in the HTML/CSS string.
  * This covers inline style attributes, Tailwind classes, and stylesheet rules.
  */
 function rewriteOrangeToAmber(text: string): string {
   return text
     // hex — all case variants
-    .replace(/#[Ff]97316/g, "#d9911e")
-    .replace(/#[Ee][Aa]580[Cc]/g, "#b8740f")   // orange-600
+    .replace(/#[Ff]97316/g, "#f47523")
+    .replace(/#[Ee][Aa]580[Cc]/g, "#d85e10")   // orange-600
     .replace(/#[Cc]2410[Cc]/g, "#9a5f0a")        // orange-700
-    .replace(/#[Ff][Bb]923[Cc]/g, "#e8a830")     // orange-400
+    .replace(/#[Ff][Bb]923[Cc]/g, "#f47523")     // orange-400
     // rgb/rgba variants
-    .replace(/rgba?\(\s*249\s*,\s*115\s*,\s*22\s*([,)][^)]*)/g, "rgba(217,145,30$1")
+    .replace(/rgba?\(\s*249\s*,\s*115\s*,\s*22\s*([,)][^)]*)/g, "rgba(244, 117, 35$1")
     // Tailwind class names (orange-500 → amber)
     .replace(/\btext-orange-500\b/g, "text-amber-600")
     .replace(/\btext-orange-400\b/g, "text-amber-500")

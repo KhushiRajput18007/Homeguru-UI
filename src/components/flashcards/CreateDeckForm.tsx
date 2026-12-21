@@ -325,7 +325,7 @@ export default function CreateDeckForm() {
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {validCards.map((c, i) => (
                   <div key={c.key} style={{ border: "1px solid #e4e1dd", borderRadius: 12, padding: "14px 18px" }}>
-                    <div style={{ color: "#d9911e", fontSize: "0.72rem", fontWeight: 700, marginBottom: 6 }}>CARD {i + 1}</div>
+                    <div style={{ color: "#f47523", fontSize: "0.72rem", fontWeight: 700, marginBottom: 6 }}>CARD {i + 1}</div>
                     <div style={{ color: "#231c26", fontWeight: 600 }}>{c.front}</div>
                     <div style={{ color: "#5d5562", marginTop: 6, fontSize: "0.9rem" }}>{c.back}</div>
                   </div>
@@ -340,7 +340,7 @@ export default function CreateDeckForm() {
               {cards.map((c, i) => (
                 <div key={c.key} style={{ border: "1px solid #e4e1dd", borderRadius: 14, background: "#fff", padding: 18 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-                    <span style={{ fontSize: "0.75rem", fontWeight: 700, color: "#d9911e", letterSpacing: "0.06em" }}>
+                    <span style={{ fontSize: "0.75rem", fontWeight: 700, color: "#f47523", letterSpacing: "0.06em" }}>
                       CARD {i + 1}
                     </span>
                     <button
@@ -389,7 +389,7 @@ export default function CreateDeckForm() {
               <button
                 onClick={addCard}
                 style={{
-                  border: "1px dashed #d9911e", background: "#fdf9f0", color: "#d9911e",
+                  border: "1px dashed #f47523", background: "#fdf9f0", color: "#f47523",
                   borderRadius: 14, padding: "14px 20px", cursor: "pointer", fontWeight: 700, fontSize: "0.9rem",
                 }}
               >

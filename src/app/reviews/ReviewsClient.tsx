@@ -201,8 +201,8 @@ function StarRow({ count, size = 14 }: { count: number; size?: number }) {
         <Star
           key={i}
           size={size}
-          fill={i < count ? "#d9911e" : "#e4e1dd"}
-          color={i < count ? "#d9911e" : "#e4e1dd"}
+          fill={i < count ? "#f47523" : "#e4e1dd"}
+          color={i < count ? "#f47523" : "#e4e1dd"}
         />
       ))}
     </div>
@@ -717,7 +717,7 @@ export default function ReviewsClient() {
                   border: "1px solid var(--pl-honey)",
                 }}
               >
-                <CheckCircle2 size={16} color="#d9911e" className="shrink-0" />
+                <CheckCircle2 size={16} color="#f47523" className="shrink-0" />
                 <span>
                   Thank you! Your review has been added to the community list above.
                 </span>
@@ -779,8 +779,8 @@ export default function ReviewsClient() {
                     >
                       <Star
                         size={20}
-                        fill={value <= stars ? "#d9911e" : "#e4e1dd"}
-                        color={value <= stars ? "#d9911e" : "#e4e1dd"}
+                        fill={value <= stars ? "#f47523" : "#e4e1dd"}
+                        color={value <= stars ? "#f47523" : "#e4e1dd"}
                       />
                     </button>
                   ))}

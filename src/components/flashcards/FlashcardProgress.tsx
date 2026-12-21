@@ -50,7 +50,7 @@ export default function FlashcardProgress({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="#d9911e"
+          stroke="#f47523"
           strokeWidth={thickness}
           strokeDasharray={`${(circumference * pct) / 100} ${circumference}`}
           strokeDashoffset={0}
@@ -73,7 +73,7 @@ export default function FlashcardProgress({
       {showLabel && (
         <div style={{ fontSize: "0.75rem", color: "#8c8591", lineHeight: 1.5 }}>
           <div style={{ color: "#5d5562" }}>
-            <span style={{ color: "#d9911e", fontWeight: 600 }}>{progress.mastered}</span> mastered
+            <span style={{ color: "#f47523", fontWeight: 600 }}>{progress.mastered}</span> mastered
             <span style={{ color: "#e4e1dd", margin: "0 4px" }}>·</span>
             <span style={{ fontWeight: 600 }}>{progress.learning}</span> learning
           </div>
@@ -106,8 +106,8 @@ export function ProgressBar({ progress }: { progress: DeckProgressSummary }): Re
       aria-valuemin={0}
       aria-valuemax={100}
     >
-      <div style={{ width: `${masteredW}%`, background: "#d9911e", transition: "width 0.4s" }} />
-      <div style={{ width: `${learningW}%`, background: "#ffc565", transition: "width 0.4s" }} />
+      <div style={{ width: `${masteredW}%`, background: "#f47523", transition: "width 0.4s" }} />
+      <div style={{ width: `${learningW}%`, background: "#f47523", transition: "width 0.4s" }} />
     </div>
   );
 }

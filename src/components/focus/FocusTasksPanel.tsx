@@ -120,7 +120,7 @@ export default function FocusTasksPanel({
                   background: isPinned
                     ? theme.isDark
                       ? "rgba(91, 71, 214,0.16)"
-                      : "#fdf1d8"
+                      : "#fff1e6"
                     : theme.isDark
                     ? "rgba(255,255,255,0.04)"
                     : "rgba(0,0,0,0.025)",

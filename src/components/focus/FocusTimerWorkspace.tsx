@@ -109,8 +109,8 @@ const T = {
   inkFaint: "#8c8591",
   line: "#e4e1dd",
   accent: "#231c26",
-  accentBg: "#fdf1d8",
-  honey: "#d9911e",
+  accentBg: "#fff1e6",
+  honey: "#f47523",
 };
 
 /* ─── Sidebar nav items ─── */

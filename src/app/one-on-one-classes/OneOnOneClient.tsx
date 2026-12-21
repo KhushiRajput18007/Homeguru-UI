@@ -271,10 +271,10 @@ export default function OneOnOneClient() {
               }}
             >
               <span style={{ display: "block" }}>
-                Learn <span style={{ color: "#f5a524" }}>1 on 1,</span>
+                Learn <span style={{ color: "#f47523" }}>1 on 1,</span>
               </span>
               <span style={{ display: "block" }}>
-                Not From <span style={{ color: "#f59e0b" }}>Apps</span> Alone.
+                Not From <span style={{ color: "#f47523" }}>Apps</span> Alone.
               </span>
             </h1>
 
@@ -353,7 +353,7 @@ export default function OneOnOneClient() {
               <div className="flex items-center gap-3">
                 <span
                   className="pl-display text-2xl font-normal"
-                  style={{ color: "var(--pl-honey-deep, #d9911e)" }}
+                  style={{ color: "var(--pl-honey-deep, #f47523)" }}
                 >
                   2×
                 </span>
@@ -493,7 +493,7 @@ export default function OneOnOneClient() {
                     className="w-14 h-12 rounded-md flex items-center justify-center text-[10px] font-bold uppercase tracking-wider shrink-0"
                     style={{
                       background: "var(--pl-ink, #231c26)",
-                      color: "var(--pl-honey, #ffc565)",
+                      color: "var(--pl-honey, #f47523)",
                     }}
                   >
                     1-on-1
@@ -571,7 +571,7 @@ export default function OneOnOneClient() {
                   <div
                     className="rounded-md py-1.5 text-center text-[11px] font-semibold"
                     style={{
-                      background: "var(--pl-honey, #ffc565)",
+                      background: "var(--pl-honey, #f47523)",
                       color: "var(--pl-ink, #231c26)",
                     }}
                   >
@@ -597,7 +597,7 @@ export default function OneOnOneClient() {
                   <span
                     className="rounded py-1.5"
                     style={{
-                      background: "var(--pl-honey-soft, #fdf1d8)",
+                      background: "var(--pl-honey-soft, #fff1e6)",
                       color: "var(--pl-ink, #231c26)",
                     }}
                   >
@@ -656,15 +656,15 @@ export default function OneOnOneClient() {
               className="rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-6"
               style={{
                 background: "var(--pl-paper, #ffffff)",
-                border: "1.5px solid var(--pl-honey-deep, #d9911e)",
-                boxShadow: "0 14px 36px rgba(217, 145, 30, 0.08)",
+                border: "1.5px solid var(--pl-honey-deep, #f47523)",
+                boxShadow: "0 14px 36px rgba(244, 117, 35, 0.08)",
               }}
             >
               <div className="flex flex-col gap-4">
                 <span
                   className="inline-flex w-fit items-center px-3 py-1 rounded-full text-xs font-semibold"
                   style={{
-                    background: "var(--pl-honey-soft, #fdf1d8)",
+                    background: "var(--pl-honey-soft, #fff1e6)",
                     color: "var(--pl-ink, #231c26)",
                   }}
                 >
@@ -695,7 +695,7 @@ export default function OneOnOneClient() {
                     >
                       <Check
                         className="w-4 h-4 shrink-0 mt-0.5"
-                        style={{ color: "var(--pl-honey-deep, #d9911e)" }}
+                        style={{ color: "var(--pl-honey-deep, #f47523)" }}
                       />
                       <span>{item}</span>
                     </li>
@@ -786,7 +786,7 @@ export default function OneOnOneClient() {
                   <th
                     className="text-left px-6 py-4 font-semibold"
                     style={{
-                      background: "var(--pl-honey-soft, #fdf1d8)",
+                      background: "var(--pl-honey-soft, #fff1e6)",
                       color: "var(--pl-ink, #231c26)",
                     }}
                   >
@@ -827,7 +827,7 @@ export default function OneOnOneClient() {
                       <span className="inline-flex items-center gap-2 font-medium">
                         <Check
                           className="w-4 h-4 shrink-0"
-                          style={{ color: "var(--pl-honey-deep, #d9911e)" }}
+                          style={{ color: "var(--pl-honey-deep, #f47523)" }}
                         />
                         {row.homeguru}
                       </span>
@@ -907,7 +907,7 @@ export default function OneOnOneClient() {
                 >
                   <span
                     className="font-mono text-xs font-bold shrink-0 pt-0.5"
-                    style={{ color: "var(--pl-honey-deep, #d9911e)" }}
+                    style={{ color: "var(--pl-honey-deep, #f47523)" }}
                   >
                     {step.n}
                   </span>
@@ -998,7 +998,7 @@ export default function OneOnOneClient() {
                     {[0, 1, 2, 3, 4].map((s) => (
                       <Star
                         key={s}
-                        className="w-3.5 h-3.5 fill-[#d9911e] text-[#d9911e]"
+                        className="w-3.5 h-3.5 fill-[#f47523] text-[#f47523]"
                       />
                     ))}
                   </div>
@@ -1013,7 +1013,7 @@ export default function OneOnOneClient() {
                   <div
                     className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-semibold"
                     style={{
-                      background: "var(--pl-honey-soft, #fdf1d8)",
+                      background: "var(--pl-honey-soft, #fff1e6)",
                       color: "var(--pl-ink, #231c26)",
                     }}
                   >
@@ -1137,11 +1137,11 @@ export default function OneOnOneClient() {
                 >
                   <span
                     className="flex-1"
-                    style={{ borderTop: "1.5px dashed var(--pl-honey-deep, #d9911e)" }}
+                    style={{ borderTop: "1.5px dashed var(--pl-honey-deep, #f47523)" }}
                   />
                   <span
                     className="w-2 h-2 rounded-full shrink-0"
-                    style={{ background: "var(--pl-honey-deep, #d9911e)" }}
+                    style={{ background: "var(--pl-honey-deep, #f47523)" }}
                   />
                 </div>
 
@@ -1282,7 +1282,7 @@ export default function OneOnOneClient() {
             <div
               className="lg:col-span-3 rounded-xl p-6 lg:mt-14"
               style={{
-                background: "var(--pl-honey, #ffc565)",
+                background: "var(--pl-honey, #f47523)",
                 border: "1px solid rgba(35, 28, 38, 0.14)",
                 opacity: toolsVisible ? 1 : 0,
                 transform: toolsVisible ? "translate3d(0, 0, 0)" : "translate3d(0, 56px, 0)",
@@ -1295,7 +1295,7 @@ export default function OneOnOneClient() {
                   className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
                   style={{
                     background: "var(--pl-ink, #231c26)",
-                    color: "var(--pl-honey, #ffc565)",
+                    color: "var(--pl-honey, #f47523)",
                   }}
                 >
                   <TrendingUp className="w-4 h-4" />

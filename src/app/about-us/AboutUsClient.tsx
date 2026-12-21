@@ -172,7 +172,7 @@ function MatrixGlobe() {
 /* ───────────────────────────────────────────────────────────────────────────
    2. SCRAMBLE HERO HEADLINE (Colorful letter-scramble entrance like video)
 ─────────────────────────────────────────────────────────────────────────── */
-const SCRAMBLE_COLORS = ["#e05d44", "#3b82f6", "#10b981", "#f59e0b", "#8b5cf6"];
+const SCRAMBLE_COLORS = ["#f47523"];
 const SCRAMBLE_CHARS = "abcdefghijklmnopqrstuvwxyz";
 
 function ScrambleHeadline({ lines }: { lines: string[] }) {
@@ -353,12 +353,6 @@ const BENEFITS = [
   },
 ];
 
-const LIFE_PHOTOS = [
-  { src: "/assets/life-team.jpg", alt: "HomeGuru team with 100,000+ Teaching Experts banner", rotate: -3.5 },
-  { src: "/assets/life-founder-stage.jpg", alt: "Vikram Ahuja speaking at HomeGuru event", rotate: 3 },
-  { src: "/assets/founders.webp", alt: "Vikram Ahuja and Vansh Ahuja, Founders of HomeGuru", rotate: -2 },
-];
-
 const RECOGNITIONS = [
   { src: "/dpiitstartupindia.png", alt: "DPIIT Startup India", label: "Startup India" },
   { src: "/istart_logo.png", alt: "iStart Rajasthan", label: "iStart Rajasthan" },
@@ -370,7 +364,6 @@ const RECOGNITIONS = [
 ─────────────────────────────────────────────────────────────────────────── */
 export default function AboutUsClient() {
   const [quoteIdx, setQuoteIdx] = useState(0);
-  const [lifeIdx, setLifeIdx] = useState(0);
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -629,51 +622,6 @@ export default function AboutUsClient() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          LIFE AT HOMEGURU (Gradient Headline + Centered Stacked Photo Deck)
-      ═══════════════════════════════════════════════════════════════════ */}
-      <section className="about-section about-life-section">
-        <div className="about-container">
-          <h2 className="about-life-title">Life at HomeGuru</h2>
-
-          <div
-            className="about-photo-stack"
-            role="button"
-            tabIndex={0}
-            aria-label="Cycle through HomeGuru life photos"
-            onClick={() => setLifeIdx((prev) => (prev + 1) % LIFE_PHOTOS.length)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                setLifeIdx((prev) => (prev + 1) % LIFE_PHOTOS.length);
-              }
-            }}
-          >
-            {LIFE_PHOTOS.map((photo, idx) => {
-              const offset = (idx - lifeIdx + LIFE_PHOTOS.length) % LIFE_PHOTOS.length;
-              const isFront = offset === 0;
-              const zIndex = LIFE_PHOTOS.length - offset;
-              const rot = isFront ? -1.5 : photo.rotate;
-              const shiftX = offset === 0 ? 0 : offset === 1 ? 10 : -10;
-              const shiftY = offset * 6;
-              return (
-                <div
-                  key={photo.src}
-                  className={`about-stack-card${isFront ? " is-front" : ""}`}
-                  style={{
-                    transform: `translate(${shiftX}px, ${shiftY}px) rotate(${rot}deg) scale(${isFront ? 1 : 1 - offset * 0.03})`,
-                    zIndex,
-                  }}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img loading="lazy" decoding="async" src={photo.src} alt={photo.alt} />
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════════════
           RECOGNISED & BACKED BY (Logo Grid)
       ═══════════════════════════════════════════════════════════════════ */}
       <section className="about-section about-section-last">
@@ -781,6 +729,10 @@ export default function AboutUsClient() {
           font-family: "Season Mix", Georgia, "Times New Roman", serif !important;
         }
 
+        .about-hero-serif-char {
+          transition: color 0.25s ease;
+        }
+
         .about-hero-serif {
           margin: 0 0 18px;
           font-weight: 400;
@@ -875,11 +827,11 @@ export default function AboutUsClient() {
 
         /* ── SECTIONS & 2-COL GRID ────────────────────────────────────── */
         .about-section {
-          padding-block: clamp(64px, 8vw, 108px);
+          padding-block: clamp(36px, 4.5vw, 56px);
         }
 
         .about-section-last {
-          padding-bottom: clamp(88px, 10vw, 136px);
+          padding-bottom: clamp(56px, 7vw, 88px);
         }
 
         .about-two-col {
@@ -891,11 +843,21 @@ export default function AboutUsClient() {
 
         .about-col-label {
           margin: 0;
-          font-size: 17px;
-          font-weight: 500;
-          line-height: 1.4;
-          letter-spacing: -0.015em;
+          font-size: clamp(1.5rem, 2.4vw, 2rem);
+          font-weight: 600;
+          line-height: 1.2;
+          letter-spacing: -0.025em;
           color: #181716;
+        }
+
+        .about-col-label::before {
+          content: "";
+          display: block;
+          width: 28px;
+          height: 3px;
+          border-radius: 2px;
+          background: #f47523;
+          margin-bottom: 10px;
         }
 
         .about-prose {
@@ -929,7 +891,7 @@ export default function AboutUsClient() {
 
         /* ── STATS ────────────────────────────────────────────────────── */
         .about-stats-header {
-          margin-bottom: 24px;
+          margin-bottom: 16px;
         }
 
         .about-stats-list {
@@ -941,7 +903,7 @@ export default function AboutUsClient() {
           grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
           gap: clamp(24px, 5vw, 80px);
           align-items: center;
-          padding-block: clamp(22px, 3vw, 34px);
+          padding-block: clamp(16px, 2.2vw, 24px);
           border-bottom: 1px solid rgba(24, 23, 22, 0.08);
         }
 
@@ -1132,55 +1094,6 @@ export default function AboutUsClient() {
           font-size: 14px;
           line-height: 1.55;
           color: #6b6966;
-        }
-
-        /* ── LIFE AT HOMEGURU (Centered Stacked Deck) ─────────────────── */
-        .about-life-section {
-          text-align: center;
-          padding-block: clamp(72px, 9vw, 120px);
-        }
-
-        .about-life-title {
-          margin: 0 0 clamp(36px, 5vw, 56px);
-          font-size: clamp(2rem, 3.6vw, 2.75rem);
-          font-weight: 500;
-          letter-spacing: -0.03em;
-          background: linear-gradient(90deg, #e05d44 0%, #d9911e 35%, #3b82f6 70%, #10b981 100%);
-          -webkit-background-clip: text;
-          background-clip: text;
-          color: transparent;
-          display: inline-block;
-        }
-
-        .about-photo-stack {
-          position: relative;
-          width: min(440px, 88vw);
-          height: clamp(260px, 34vw, 340px);
-          margin-inline: auto;
-          cursor: pointer;
-          user-select: none;
-        }
-
-        .about-stack-card {
-          position: absolute;
-          inset: 0;
-          border-radius: 4px;
-          overflow: hidden;
-          box-shadow: 0 18px 44px rgba(24, 23, 22, 0.16);
-          transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-          background: #eae7e0;
-        }
-
-        .about-photo-stack:hover .about-stack-card.is-front {
-          box-shadow: 0 24px 56px rgba(24, 23, 22, 0.22);
-        }
-
-        .about-stack-card img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          object-position: center;
-          display: block;
         }
 
         /* ── LOGO GRID & CTA ──────────────────────────────────────────── */

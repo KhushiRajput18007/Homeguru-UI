@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from "react";
 
 /* Brand tokens */
 const NAVY = "#1e3162"; // HomeGuru logo blue
-const ORANGE = "#f59e0b"; // accent
+const ORANGE = "#f47523"; // accent
 
 type ServiceItem = {
   id: string;
@@ -333,7 +333,7 @@ export default function WhatWeProvideSection() {
           color: var(--wwp-navy);
         }
         .wwp-highlight {
-          background: linear-gradient(transparent 64%, rgba(245, 158, 11, 0.45) 64%, rgba(245, 158, 11, 0.45) 92%, transparent 92%);
+          background: linear-gradient(transparent 64%, rgba(244, 117, 35, 0.45) 64%, rgba(244, 117, 35, 0.45) 92%, transparent 92%);
           padding-inline: 0.04em;
         }
 

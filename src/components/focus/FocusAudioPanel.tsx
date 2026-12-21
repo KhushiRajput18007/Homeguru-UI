@@ -131,7 +131,7 @@ export default function FocusAudioPanel({
                 background: isSelected
                   ? theme.isDark
                     ? "rgba(91, 71, 214,0.18)"
-                    : "#fdf1d8"
+                    : "#fff1e6"
                   : theme.isDark
                   ? "rgba(255,255,255,0.04)"
                   : "rgba(0,0,0,0.03)",
@@ -195,7 +195,7 @@ export default function FocusAudioPanel({
               background: s.enabled
                 ? theme.isDark
                   ? "rgba(91, 71, 214,0.14)"
-                  : "#fdf1d8"
+                  : "#fff1e6"
                 : theme.isDark
                 ? "rgba(255,255,255,0.04)"
                 : "rgba(0,0,0,0.03)",

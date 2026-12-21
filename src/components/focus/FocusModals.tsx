@@ -146,7 +146,7 @@ export function SettingsModal({
                 type="button"
                 onClick={() => onTestAlert(settings.alertSound, settings.alertVolume)}
                 title="Test alert sound"
-                className="px-2.5 rounded-xl border border-[#e4e1dd] bg-[#fdf1d8] text-[#231c26] cursor-pointer"
+                className="px-2.5 rounded-xl border border-[#e4e1dd] bg-[#fff1e6] text-[#231c26] cursor-pointer"
               >
                 <Volume2 className="w-4 h-4" />
               </button>

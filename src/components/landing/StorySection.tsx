@@ -79,7 +79,7 @@ export default function StorySection() {
           width: "120%",
           height: 300,
           background:
-            "radial-gradient(ellipse 65% 55% at 50% 0%, rgba(217, 145, 30, 0.08) 0%, rgba(35, 28, 38, 0.02) 48%, rgba(255, 255, 255, 0) 75%)",
+            "radial-gradient(ellipse 65% 55% at 50% 0%, rgba(244, 117, 35, 0.08) 0%, rgba(35, 28, 38, 0.02) 48%, rgba(255, 255, 255, 0) 75%)",
           pointerEvents: "none",
         }}
       />

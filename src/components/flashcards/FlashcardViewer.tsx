@@ -205,7 +205,7 @@ export default function FlashcardViewer() {
             {[
               { label: "Cards studied", value: stats.cardsStudied, tone: "#231c26" },
               { label: "Knew it", value: stats.correct, tone: "#3e7c3a" },
-              { label: "Almost", value: stats.learning, tone: "#d9911e" },
+              { label: "Almost", value: stats.learning, tone: "#f47523" },
               { label: "Didn't know", value: stats.didntKnow, tone: "#c0392b" },
             ].map((s) => (
               <div key={s.label} style={{ border: "1px solid #e4e1dd", borderRadius: 14, padding: "18px 12px" }}>
@@ -218,7 +218,7 @@ export default function FlashcardViewer() {
           <div style={{ marginBottom: 28 }}>
             <div style={{ fontSize: "0.8rem", color: "#8c8591", marginBottom: 6 }}>Accuracy {pct}%</div>
             <div style={{ height: 8, borderRadius: 999, background: "#f4f3f1", overflow: "hidden" }}>
-              <div style={{ width: `${pct}%`, height: "100%", background: "#d9911e" }} />
+              <div style={{ width: `${pct}%`, height: "100%", background: "#f47523" }} />
             </div>
           </div>
 
@@ -266,7 +266,7 @@ export default function FlashcardViewer() {
           <div
             style={{
               width: `${((index + 1) / queue.length) * 100}%`,
-              height: "100%", background: "#d9911e", transition: "width 0.4s",
+              height: "100%", background: "#f47523", transition: "width 0.4s",
             }}
           />
         </div>
@@ -302,7 +302,7 @@ export default function FlashcardViewer() {
                 boxShadow: "0 12px 32px rgba(35,28,38,0.06)",
               }}
             >
-              <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "#d9911e", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 18 }}>
+              <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "#f47523", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 18 }}>
                 Question
               </div>
               <div
@@ -320,14 +320,14 @@ export default function FlashcardViewer() {
               {current?.hint && preferences.showHints && (
                 <div style={{ marginTop: 20 }}>
                   {showHint ? (
-                    <div style={{ background: "#fdf1d8", color: "#d9911e", borderRadius: 12, padding: "10px 16px", fontSize: "0.82rem" }}>
+                    <div style={{ background: "#fff1e6", color: "#f47523", borderRadius: 12, padding: "10px 16px", fontSize: "0.82rem" }}>
                       💡 {current.hint}
                     </div>
                   ) : (
                     <button
                       onClick={(e) => { e.stopPropagation(); setShowHint(true); }}
                       style={{
-                        border: "1px dashed #ffc565", background: "transparent", color: "#d9911e",
+                        border: "1px dashed #f47523", background: "transparent", color: "#f47523",
                         borderRadius: 999, padding: "8px 18px", cursor: "pointer", fontSize: "0.8rem", fontWeight: 600,
                       }}
                     >
@@ -346,7 +346,7 @@ export default function FlashcardViewer() {
             <div
               className="fc-card-face fc-card-back"
               style={{
-                border: "1px solid #d9911e",
+                border: "1px solid #f47523",
                 borderRadius: 20,
                 background: "#fffaf0",
                 minHeight: 340,
@@ -356,10 +356,10 @@ export default function FlashcardViewer() {
                 justifyContent: "center",
                 alignItems: "center",
                 textAlign: "center",
-                boxShadow: "0 12px 32px rgba(217,145,30,0.12)",
+                boxShadow: "0 12px 32px rgba(244, 117, 35,0.12)",
               }}
             >
-              <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "#d9911e", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 18 }}>
+              <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "#f47523", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 18 }}>
                 Answer
               </div>
               <div
@@ -389,7 +389,7 @@ export default function FlashcardViewer() {
             }}
             style={{
               border: "1px solid #e4e1dd", background: "#fff",
-              color: isBookmarked ? "#d9911e" : "#5d5562",
+              color: isBookmarked ? "#f47523" : "#5d5562",
               borderRadius: 999, padding: "8px 18px", cursor: "pointer", fontSize: "0.8rem", fontWeight: 600,
             }}
           >
@@ -458,7 +458,7 @@ export default function FlashcardViewer() {
           <button
             onClick={() => gradeCard("almost")}
             style={{
-              background: "transparent", border: "1.5px solid #d9911e", color: "#d9911e",
+              background: "transparent", border: "1.5px solid #f47523", color: "#f47523",
               borderRadius: 999, padding: "13px 26px", cursor: "pointer", fontWeight: 700, fontSize: "0.9rem",
             }}
           >

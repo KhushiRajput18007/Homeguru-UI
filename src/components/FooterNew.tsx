@@ -36,7 +36,7 @@ export default function FooterNew() {
         @media(max-width:400px) { .fn-main { grid-template-columns: 1fr; } }
         .fn-col-title { font-size: 11px; font-weight: 700; color: #1a1a1a; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 12px; }
         .fn-link { font-size: 13px; color: #666; text-decoration: none; line-height: 1.5; display: block; margin-bottom: 7px; }
-        .fn-link:hover { color: #d9911e; }
+        .fn-link:hover { color: #f47523; }
         .fn-badges { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; padding: 24px 0; }
         .fn-bottom { display: flex; justify-content: space-between; align-items: center; padding: 16px 0 28px; flex-wrap: wrap; gap: 10px; border-top: 1px solid #e4e1dd; }
         .fn-copy { font-size: 12px; color: #bbb; }
@@ -49,13 +49,13 @@ export default function FooterNew() {
         @media(max-width:1024px) { .fn-seo-grid { grid-template-columns: repeat(3, 1fr); } }
         @media(max-width:640px) { .fn-seo-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
         .fn-seo-link { font-size: 12px; color: #666; text-decoration: none; line-height: 1.5; display: block; margin-bottom: 6px; }
-        .fn-seo-link:hover { color: #d9911e; }
+        .fn-seo-link:hover { color: #f47523; }
         .fn-pills { display: flex; flex-wrap: wrap; gap: 7px; }
         .fn-pill { font-size: 11px; color: #555; background: #F7F7F7; border: 1px solid #E8E8E8; padding: 4px 11px; border-radius: 999px; text-decoration: none; white-space: nowrap; }
-        .fn-pill:hover { color: #d9911e; border-color: #d9911e; }
+        .fn-pill:hover { color: #f47523; border-color: #f47523; }
         .fn-social { display: flex; gap: 8px; }
         .fn-social-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid #e4e1dd; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: border-color 0.15s; }
-        .fn-social-btn:hover { border-color: #d9911e; }
+        .fn-social-btn:hover { border-color: #f47523; }
       `}</style>
 
       <div className="fn-wrap">

@@ -90,7 +90,6 @@ const MORE_ITEMS = [
   { label: "Educational News", href: "/educational-news" },
   { label: "PYQs", href: "/pyqs" },
   { label: "Quiz", href: "/quiz" },
-  { label: "Study Path", href: "/study-path" },
   { label: "Study Time Table", href: "/study-timetable" },
   { label: "Flash Cards", href: "/flashcards" },
   { label: "Focus Time", href: "/focus-time" },
@@ -458,7 +457,7 @@ export default function HeaderNew({
                         width: 32,
                         height: 32,
                         borderRadius: "50%",
-                        background: "#d9911e",
+                        background: "#f47523",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -488,7 +487,7 @@ export default function HeaderNew({
                           width: 14,
                           height: 14,
                           borderRadius: "50%",
-                          background: "#d9911e",
+                          background: "#f47523",
                           flexShrink: 0,
                         }}
                       />
@@ -531,7 +530,7 @@ export default function HeaderNew({
                                 width: 38,
                                 height: 38,
                                 borderRadius: "50%",
-                                background: "#d9911e",
+                                background: "#f47523",
                                 display: "flex",
                                 alignItems: "center",
                                 justifyContent: "center",
@@ -583,7 +582,7 @@ export default function HeaderNew({
                               fontFamily: fontMatter,
                               fontSize: 15,
                               fontWeight: 700,
-                              color: "#d9911e",
+                              color: "#f47523",
                             }}
                           >
                             <span
@@ -591,7 +590,7 @@ export default function HeaderNew({
                                 width: 14,
                                 height: 14,
                                 borderRadius: "50%",
-                                background: "#d9911e",
+                                background: "#f47523",
                                 flexShrink: 0,
                               }}
                             />
@@ -931,7 +930,7 @@ export default function HeaderNew({
                             style={{
                               ...labelStyle,
                               cursor: "pointer",
-                              color: "#d9911e",
+                              color: "#f47523",
                               padding: 0,
                               marginBottom: 0,
                             }}
@@ -1474,7 +1473,7 @@ export default function HeaderNew({
                             fontFamily: fontMatter,
                             fontSize: 13,
                             fontWeight: 500,
-                            color: "#d9911e",
+                            color: "#f47523",
                             textDecoration: "none",
                             padding: "8px 12px",
                           }}
@@ -1522,8 +1521,8 @@ export default function HeaderNew({
                                     fontWeight: 500,
                                     padding: "2px 8px",
                                     borderRadius: 6,
-                                    color: "#d9911e",
-                                    background: "#fdf1d8",
+                                    color: "#f47523",
+                                    background: "#fff1e6",
                                   }}
                                 >
                                   {news.tag}
@@ -1550,7 +1549,7 @@ export default function HeaderNew({
                             fontFamily: fontMatter,
                             fontSize: 13,
                             fontWeight: 500,
-                            color: "#d9911e",
+                            color: "#f47523",
                             textDecoration: "none",
                             padding: "8px 12px",
                           }}
@@ -1848,7 +1847,7 @@ export default function HeaderNew({
                                   style={{
                                     ...labelStyle,
                                     cursor: "pointer",
-                                    color: "#d9911e",
+                                    color: "#f47523",
                                     padding: 0,
                                     marginBottom: 0,
                                   }}
@@ -1929,7 +1928,7 @@ export default function HeaderNew({
                                   fontSize: 13,
                                   fontWeight: 600,
                                   color: "#fff",
-                                  background: "#d9911e",
+                                  background: "#f47523",
                                   padding: "9px 18px",
                                   borderRadius: 999,
                                   textDecoration: "none",
@@ -1944,8 +1943,7 @@ export default function HeaderNew({
                     );
                   })()}
 
-                  {(moreItem === "Study Path" ||
-                    moreItem === "Study Time Table" ||
+                  {(moreItem === "Study Time Table" ||
                     moreItem === "Focus Time") && (
                     <div
                       style={{
@@ -1960,9 +1958,7 @@ export default function HeaderNew({
                       <span style={{ ...labelStyle, padding: 0, marginBottom: 0 }}>
                         {moreItem === "Focus Time"
                           ? "Pomodoro & Calm Study Music"
-                          : moreItem === "Study Time Table"
-                          ? "Daily Schedule Planner"
-                          : "Guided Learning Roadmap"}
+                          : "Daily Schedule Planner"}
                       </span>
                       <h3
                         style={{
@@ -1976,9 +1972,7 @@ export default function HeaderNew({
                       >
                         {moreItem === "Focus Time"
                           ? "Stay in deep focus with Pomodoro & calm ambient music."
-                          : moreItem === "Study Time Table"
-                          ? "Balance classes, revision, and breaks with a study timetable."
-                          : "Follow a clear step-by-step study path tailored to your goal."}
+                          : "Balance classes, revision, and breaks with a study timetable."}
                       </h3>
                       <p
                         style={{
@@ -1992,18 +1986,14 @@ export default function HeaderNew({
                       >
                         {moreItem === "Focus Time"
                           ? "Run 25-minute focus blocks with 5-minute breaks and gentle ambient study sounds."
-                          : moreItem === "Study Time Table"
-                          ? "Organise your weekly subjects, homework, and exam prep without burnout."
-                          : "Track syllabus milestones across CBSE, ICSE, IB, IGCSE, and competitive exams."}
+                          : "Organise your weekly subjects, homework, and exam prep without burnout."}
                       </p>
                       <div style={{ marginTop: 6 }}>
                         <a
                           href={
                             moreItem === "Focus Time"
                               ? "/focus-time"
-                              : moreItem === "Study Time Table"
-                              ? "/study-timetable"
-                              : "/study-path"
+                              : "/study-timetable"
                           }
                           style={{
                             display: "inline-flex",
@@ -2013,7 +2003,7 @@ export default function HeaderNew({
                             fontSize: 13.5,
                             fontWeight: 600,
                             color: "#fff",
-                            background: "#d9911e",
+                            background: "#f47523",
                             padding: "10px 22px",
                             borderRadius: 999,
                             textDecoration: "none",
@@ -2021,9 +2011,7 @@ export default function HeaderNew({
                         >
                           {moreItem === "Focus Time"
                             ? "Launch Focus Timer →"
-                            : moreItem === "Study Time Table"
-                            ? "Open Study Time Table →"
-                            : "Explore Study Path →"}
+                            : "Open Study Time Table →"}
                         </a>
                       </div>
                     </div>
@@ -2060,7 +2048,6 @@ export default function HeaderNew({
                     { label: "Educational News", href: "/educational-news" },
                     { label: "PYQs", href: "/pyqs" },
                     { label: "Quiz", href: "/quiz" },
-                    { label: "Study Path", href: "/study-path" },
                     { label: "Study Time Table", href: "/study-timetable" },
                     { label: "Flash Cards", href: "/flashcards" },
                     { label: "Focus Time", href: "/focus-time" },
@@ -2139,7 +2126,7 @@ export default function HeaderNew({
                               width: 34,
                               height: 34,
                               borderRadius: "50%",
-                              background: "#d9911e",
+                              background: "#f47523",
                               display: "flex",
                               alignItems: "center",
                               justifyContent: "center",
@@ -2173,7 +2160,7 @@ export default function HeaderNew({
                               fontFamily: fontMatter,
                               fontSize: 13,
                               fontWeight: 700,
-                              color: "#d9911e",
+                              color: "#f47523",
                             }}
                           >
                             <span
@@ -2181,7 +2168,7 @@ export default function HeaderNew({
                                 width: 12,
                                 height: 12,
                                 borderRadius: "50%",
-                                background: "#d9911e",
+                                background: "#f47523",
                               }}
                             />
                             {userPoints.toLocaleString()}

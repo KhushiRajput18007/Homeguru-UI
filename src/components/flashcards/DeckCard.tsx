@@ -14,7 +14,7 @@ interface DeckCardProps {
 
 const DIFFICULTY_TONE: Record<string, { bg: string; color: string }> = {
   Easy: { bg: "#e8f2e6", color: "#3e7c3a" },
-  Medium: { bg: "#fdf1d8", color: "#d9911e" },
+  Medium: { bg: "#fff1e6", color: "#f47523" },
   Hard: { bg: "#fde8e4", color: "#c0392b" },
 };
 
@@ -54,8 +54,8 @@ export default function DeckCard({
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 8 }}>
         <span
           style={{
-            background: "#fdf1d8",
-            color: "#d9911e",
+            background: "#fff1e6",
+            color: "#f47523",
             borderRadius: 999,
             padding: "4px 12px",
             fontSize: "0.75rem",
@@ -78,7 +78,7 @@ export default function DeckCard({
             fontSize: "1.15rem",
             lineHeight: 1,
             padding: 4,
-            color: isBookmarked ? "#d9911e" : "#8c8591",
+            color: isBookmarked ? "#f47523" : "#8c8591",
             transition: "color 0.2s, transform 0.2s",
           }}
           onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.15)")}

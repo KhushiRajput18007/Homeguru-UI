@@ -64,7 +64,7 @@ export default function ContactClient() {
           <a
             href="#contact-support-form"
             style={{
-              color: "#d9911e",
+              color: "#f47523",
               fontWeight: 600,
               textDecoration: "underline",
               textUnderlineOffset: "3px",
@@ -80,8 +80,8 @@ export default function ContactClient() {
           {/* Get Support Card */}
           <div
             style={{
-              background: "#fdf1d8",
-              border: "1px solid rgba(217, 145, 30, 0.25)",
+              background: "#fff1e6",
+              border: "1px solid rgba(244, 117, 35, 0.25)",
               borderRadius: 12,
               padding: "clamp(24px, 3vw, 34px)",
               display: "flex",
@@ -109,8 +109,8 @@ export default function ContactClient() {
                 </p>
               </div>
               <svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true" className="shrink-0">
-                <path d="M31 10l7 7-19 19H12v-7L31 10z" stroke="#d9911e" strokeWidth="2.2" strokeLinejoin="round" />
-                <path d="M27 14l7 7" stroke="#d9911e" strokeWidth="2.2" />
+                <path d="M31 10l7 7-19 19H12v-7L31 10z" stroke="#f47523" strokeWidth="2.2" strokeLinejoin="round" />
+                <path d="M27 14l7 7" stroke="#f47523" strokeWidth="2.2" />
               </svg>
             </div>
 
@@ -122,7 +122,7 @@ export default function ContactClient() {
                   alignItems: "center",
                   padding: "10px 20px",
                   borderRadius: 8,
-                  background: "#d9911e",
+                  background: "#f47523",
                   color: "#ffffff",
                   fontSize: "0.875rem",
                   fontWeight: 600,
@@ -136,7 +136,7 @@ export default function ContactClient() {
                 style={{
                   fontSize: "0.875rem",
                   fontWeight: 600,
-                  color: "#b8740f",
+                  color: "#d85e10",
                   textDecoration: "none",
                 }}
               >
@@ -175,9 +175,9 @@ export default function ContactClient() {
                 </p>
               </div>
               <svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true" className="shrink-0">
-                <rect x="8" y="10" width="32" height="22" rx="4" stroke="#d9911e" strokeWidth="2.2" />
-                <path d="M16 32l-4 7 9-7" stroke="#d9911e" strokeWidth="2.2" strokeLinejoin="round" />
-                <path d="M16 19h16M16 24h10" stroke="#d9911e" strokeWidth="2.2" strokeLinecap="round" />
+                <rect x="8" y="10" width="32" height="22" rx="4" stroke="#f47523" strokeWidth="2.2" />
+                <path d="M16 32l-4 7 9-7" stroke="#f47523" strokeWidth="2.2" strokeLinejoin="round" />
+                <path d="M16 19h16M16 24h10" stroke="#f47523" strokeWidth="2.2" strokeLinecap="round" />
               </svg>
             </div>
 
@@ -209,28 +209,28 @@ export default function ContactClient() {
             {
               title: "Become a Tutor",
               bg: "#fff5eb",
-              border: "rgba(217, 145, 30, 0.22)",
+              border: "rgba(244, 117, 35, 0.22)",
               lines: [{ label: "Visit our tutors page", href: "/become-a-tutor" }],
               icon: (
                 <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                  <circle cx="14" cy="14" r="5" stroke="#d9911e" strokeWidth="2" />
-                  <circle cx="24" cy="16" r="4" stroke="#d9911e" strokeWidth="2" />
-                  <path d="M7 28c0-4 3.5-6.5 7-6.5s7 2.5 7 6.5" stroke="#d9911e" strokeWidth="2" strokeLinecap="round" />
+                  <circle cx="14" cy="14" r="5" stroke="#f47523" strokeWidth="2" />
+                  <circle cx="24" cy="16" r="4" stroke="#f47523" strokeWidth="2" />
+                  <path d="M7 28c0-4 3.5-6.5 7-6.5s7 2.5 7 6.5" stroke="#f47523" strokeWidth="2" strokeLinecap="round" />
                 </svg>
               ),
             },
             {
               title: "Schools & Exams",
-              bg: "#fdf1d8",
-              border: "rgba(217, 145, 30, 0.28)",
+              bg: "#fff1e6",
+              border: "rgba(244, 117, 35, 0.28)",
               lines: [
                 { label: "Explore competitive exams", href: "/exams" },
                 { label: "support@homeguruworld.com", href: "mailto:support@homeguruworld.com" },
               ],
               icon: (
                 <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                  <path d="M18 6l12 6-12 6-12-6 12-6z" stroke="#d9911e" strokeWidth="2" strokeLinejoin="round" />
-                  <path d="M10 15.5v7.5c0 2.5 3.6 4.5 8 4.5s8-2 8-4.5v-7.5" stroke="#d9911e" strokeWidth="2" />
+                  <path d="M18 6l12 6-12 6-12-6 12-6z" stroke="#f47523" strokeWidth="2" strokeLinejoin="round" />
+                  <path d="M10 15.5v7.5c0 2.5 3.6 4.5 8 4.5s8-2 8-4.5v-7.5" stroke="#f47523" strokeWidth="2" />
                 </svg>
               ),
             },
@@ -241,8 +241,8 @@ export default function ContactClient() {
               lines: [{ label: "Visit our careers page", href: "/careers" }],
               icon: (
                 <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                  <rect x="7" y="12" width="22" height="16" rx="3" stroke="#d9911e" strokeWidth="2" />
-                  <path d="M13 12V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3" stroke="#d9911e" strokeWidth="2" />
+                  <rect x="7" y="12" width="22" height="16" rx="3" stroke="#f47523" strokeWidth="2" />
+                  <path d="M13 12V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3" stroke="#f47523" strokeWidth="2" />
                 </svg>
               ),
             },
@@ -256,7 +256,7 @@ export default function ContactClient() {
               ],
               icon: (
                 <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                  <path d="M11 8h4l2 5-2.5 2a13 13 0 0 0 6.5 6.5L23 19l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 9 10.2 2 2 0 0 1 11 8z" stroke="#d9911e" strokeWidth="2" strokeLinejoin="round" />
+                  <path d="M11 8h4l2 5-2.5 2a13 13 0 0 0 6.5 6.5L23 19l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 9 10.2 2 2 0 0 1 11 8z" stroke="#f47523" strokeWidth="2" strokeLinejoin="round" />
                 </svg>
               ),
             },
@@ -296,7 +296,7 @@ export default function ContactClient() {
                         style={{
                           fontSize: "0.8rem",
                           fontWeight: 500,
-                          color: "#b8740f",
+                          color: "#d85e10",
                           textDecoration: "none",
                         }}
                       >
@@ -335,7 +335,7 @@ export default function ContactClient() {
           If your inquiry does not match one of the above departments, contact support using{" "}
           <a
             href="#contact-support-form"
-            style={{ color: "#d9911e", fontWeight: 600, textDecoration: "underline" }}
+            style={{ color: "#f47523", fontWeight: 600, textDecoration: "underline" }}
           >
             this form
           </a>{" "}
@@ -422,17 +422,17 @@ export default function ContactClient() {
                   textDecoration: "none",
                 }}
               >
-                <MapPin size={14} style={{ color: "#d9911e" }} />
+                <MapPin size={14} style={{ color: "#f47523" }} />
                 View on maps ›
               </a>
 
               <svg width="68" height="68" viewBox="0 0 72 72" fill="none" aria-hidden="true">
-                <rect x="20" y="18" width="32" height="44" rx="4" fill="#fdf1d8" stroke="#d9911e" strokeWidth="2" />
-                <rect x="27" y="26" width="6" height="6" rx="1" fill="#d9911e" />
-                <rect x="39" y="26" width="6" height="6" rx="1" fill="#d9911e" />
-                <rect x="27" y="37" width="6" height="6" rx="1" fill="#d9911e" />
-                <rect x="39" y="37" width="6" height="6" rx="1" fill="#d9911e" />
-                <path d="M32 62V50h8v12" fill="#ffc565" stroke="#d9911e" strokeWidth="2" />
+                <rect x="20" y="18" width="32" height="44" rx="4" fill="#fff1e6" stroke="#f47523" strokeWidth="2" />
+                <rect x="27" y="26" width="6" height="6" rx="1" fill="#f47523" />
+                <rect x="39" y="26" width="6" height="6" rx="1" fill="#f47523" />
+                <rect x="27" y="37" width="6" height="6" rx="1" fill="#f47523" />
+                <rect x="39" y="37" width="6" height="6" rx="1" fill="#f47523" />
+                <path d="M32 62V50h8v12" fill="#f47523" stroke="#f47523" strokeWidth="2" />
               </svg>
             </div>
           </div>
@@ -487,14 +487,14 @@ export default function ContactClient() {
                   textDecoration: "none",
                 }}
               >
-                <Phone size={14} style={{ color: "#d9911e" }} />
+                <Phone size={14} style={{ color: "#f47523" }} />
                 Browse tutors ›
               </Link>
 
               <svg width="68" height="68" viewBox="0 0 72 72" fill="none" aria-hidden="true">
-                <circle cx="36" cy="36" r="22" fill="#fdf1d8" stroke="#d9911e" strokeWidth="2" />
-                <ellipse cx="36" cy="36" rx="10" ry="22" stroke="#d9911e" strokeWidth="1.8" />
-                <path d="M14 36h44M18 25h36M18 47h36" stroke="#d9911e" strokeWidth="1.8" />
+                <circle cx="36" cy="36" r="22" fill="#fff1e6" stroke="#f47523" strokeWidth="2" />
+                <ellipse cx="36" cy="36" rx="10" ry="22" stroke="#f47523" strokeWidth="1.8" />
+                <path d="M14 36h44M18 25h36M18 47h36" stroke="#f47523" strokeWidth="1.8" />
               </svg>
             </div>
           </div>
@@ -527,8 +527,8 @@ export default function ContactClient() {
               {sent ? (
                 <div
                   style={{
-                    background: "#fdf1d8",
-                    border: "1px solid rgba(217, 145, 30, 0.35)",
+                    background: "#fff1e6",
+                    border: "1px solid rgba(244, 117, 35, 0.35)",
                     borderRadius: 14,
                     padding: "32px 24px",
                     textAlign: "center",
@@ -536,7 +536,7 @@ export default function ContactClient() {
                 >
                   <CheckCircle2
                     size={34}
-                    style={{ color: "#d9911e", margin: "0 auto 12px" }}
+                    style={{ color: "#f47523", margin: "0 auto 12px" }}
                   />
                   <h3 style={{ margin: "0 0 8px", fontSize: "1.2rem", color: "#231c26" }}>
                     Support request received!
@@ -614,8 +614,8 @@ export default function ContactClient() {
                         width: "100%",
                         minHeight: 110,
                         borderRadius: 10,
-                        border: "1px dashed rgba(217, 145, 30, 0.45)",
-                        background: "#fdf1d8",
+                        border: "1px dashed rgba(244, 117, 35, 0.45)",
+                        background: "#fff1e6",
                         color: "#5d5562",
                         display: "flex",
                         flexDirection: "column",
@@ -629,12 +629,12 @@ export default function ContactClient() {
                     >
                       {fileName ? (
                         <span className="flex items-center gap-2 font-medium" style={{ color: "#231c26" }}>
-                          <Paperclip size={15} style={{ color: "#d9911e" }} />
+                          <Paperclip size={15} style={{ color: "#f47523" }} />
                           {fileName}
                         </span>
                       ) : (
                         <>
-                          <Upload size={18} style={{ color: "#d9911e" }} />
+                          <Upload size={18} style={{ color: "#f47523" }} />
                           <span>Choose a file, or drag and drop here. Size limit: 5MB</span>
                         </>
                       )}
@@ -648,13 +648,13 @@ export default function ContactClient() {
                       required
                       checked={agreed}
                       onChange={(e) => setAgreed(e.target.checked)}
-                      style={{ accentColor: "#d9911e", width: 15, height: 15 }}
+                      style={{ accentColor: "#f47523", width: 15, height: 15 }}
                     />
                     <span>
                       I have read and agree to HomeGuru&apos;s{" "}
                       <Link
                         href="/privacy-policy"
-                        style={{ color: "#d9911e", textDecoration: "underline", fontWeight: 500 }}
+                        style={{ color: "#f47523", textDecoration: "underline", fontWeight: 500 }}
                       >
                         privacy notice
                       </Link>
@@ -670,15 +670,15 @@ export default function ContactClient() {
                       padding: "13px 20px",
                       borderRadius: 8,
                       border: "none",
-                      background: "#d9911e",
+                      background: "#f47523",
                       color: "#ffffff",
                       fontSize: "0.9375rem",
                       fontWeight: 600,
                       cursor: "pointer",
                       transition: "background 0.2s ease",
                     }}
-                    onMouseEnter={(e) => (e.currentTarget.style.background = "#b8740f")}
-                    onMouseLeave={(e) => (e.currentTarget.style.background = "#d9911e")}
+                    onMouseEnter={(e) => (e.currentTarget.style.background = "#d85e10")}
+                    onMouseLeave={(e) => (e.currentTarget.style.background = "#f47523")}
                   >
                     Submit
                   </button>
@@ -709,9 +709,9 @@ export default function ContactClient() {
                       <Link
                         href={item.href}
                         className="inline-flex items-center gap-2 text-sm font-medium"
-                        style={{ color: "#b8740f", textDecoration: "none" }}
+                        style={{ color: "#d85e10", textDecoration: "none" }}
                       >
-                        <ArrowRight size={14} style={{ color: "#d9911e" }} />
+                        <ArrowRight size={14} style={{ color: "#f47523" }} />
                         {item.label}
                       </Link>
                     </li>
@@ -722,15 +722,15 @@ export default function ContactClient() {
               {/* Warm Orange Theme Support Illustration */}
               <div className="flex justify-center md:justify-end pt-4">
                 <svg width="210" height="170" viewBox="0 0 220 180" fill="none" aria-hidden="true">
-                  <ellipse cx="110" cy="158" rx="82" ry="10" fill="#fdf1d8" />
-                  <rect x="74" y="54" width="20" height="96" rx="4" fill="#ffc565" stroke="#d9911e" strokeWidth="2" />
-                  <rect x="102" y="34" width="24" height="116" rx="4" fill="#fdf1d8" stroke="#d9911e" strokeWidth="2" />
-                  <rect x="134" y="68" width="20" height="82" rx="4" fill="#d9911e" />
-                  <path d="M84 54V32l14 6-14 6" fill="#d9911e" />
-                  <path d="M114 34V14l16 7-16 7" fill="#b8740f" />
-                  <circle cx="52" cy="128" r="14" fill="#fdf1d8" stroke="#d9911e" strokeWidth="2" />
-                  <path d="M46 128l4 4 8-8" stroke="#d9911e" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                  <circle cx="176" cy="116" r="16" fill="#ffc565" opacity="0.7" />
+                  <ellipse cx="110" cy="158" rx="82" ry="10" fill="#fff1e6" />
+                  <rect x="74" y="54" width="20" height="96" rx="4" fill="#f47523" stroke="#f47523" strokeWidth="2" />
+                  <rect x="102" y="34" width="24" height="116" rx="4" fill="#fff1e6" stroke="#f47523" strokeWidth="2" />
+                  <rect x="134" y="68" width="20" height="82" rx="4" fill="#f47523" />
+                  <path d="M84 54V32l14 6-14 6" fill="#f47523" />
+                  <path d="M114 34V14l16 7-16 7" fill="#d85e10" />
+                  <circle cx="52" cy="128" r="14" fill="#fff1e6" stroke="#f47523" strokeWidth="2" />
+                  <path d="M46 128l4 4 8-8" stroke="#f47523" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx="176" cy="116" r="16" fill="#f47523" opacity="0.7" />
                   <Mail x="167" y="107" size={18} color="#231c26" />
                 </svg>
               </div>
@@ -743,7 +743,7 @@ export default function ContactClient() {
       <section
         style={{
           borderTop: "1px solid #e4e1dd",
-          background: "linear-gradient(180deg, #ffffff 0%, #fdf1d8 100%)",
+          background: "linear-gradient(180deg, #ffffff 0%, #fff1e6 100%)",
           padding: "clamp(56px, 8vw, 96px) 20px",
           textAlign: "center",
         }}
@@ -756,7 +756,7 @@ export default function ContactClient() {
               fontWeight: 700,
               lineHeight: 0.95,
               letterSpacing: "-0.045em",
-              background: "linear-gradient(135deg, #ffc565 0%, #d9911e 48%, #9a5f0a 100%)",
+              background: "linear-gradient(135deg, #f47523 0%, #f47523 48%, #9a5f0a 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
               userSelect: "none",

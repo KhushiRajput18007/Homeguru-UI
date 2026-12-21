@@ -84,7 +84,7 @@ export default function RewardsClient() {
               letterSpacing: "0.14em",
               textTransform: "uppercase",
               color: "#231c26",
-              background: "#fdf1d8",
+              background: "#fff1e6",
               padding: "5px 12px",
               borderRadius: 999,
               marginBottom: 12,
@@ -120,7 +120,7 @@ export default function RewardsClient() {
                   fontWeight: 500,
                   cursor: "pointer",
                   border: filter === cat ? "1px solid #231c26" : "1px solid #e4e1dd",
-                  background: filter === cat ? "#fdf1d8" : "#fff",
+                  background: filter === cat ? "#fff1e6" : "#fff",
                   color: filter === cat ? "#231c26" : "#5d5562",
                 }}
               >
@@ -135,7 +135,7 @@ export default function RewardsClient() {
         {claimed && (
           <div
             style={{
-              background: "#fdf1d8",
+              background: "#fff1e6",
               border: "1px solid #e4e1dd",
               borderRadius: 14,
               padding: "14px 18px",
